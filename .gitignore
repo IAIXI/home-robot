@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Local diagnostics and secrets
+*.env
+.env
+*.local
+*host-check*.txt
+
+# Build artifacts
+build/
+.pio/
+managed_components/
+.vscode/.browse.c_cpp.db*
+
+# Generated logs and captures
+*.log
+*.tmp
+
+# Firmware outputs
+*.bin
+*.elf
+*.map
