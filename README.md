@@ -36,6 +36,7 @@
 - [`docs/t0-purchase-collaboration-flow.md`](docs/t0-purchase-collaboration-flow.md)：机器人采购协作流程
 - [`docs/t0-candidate-data-capture.md`](docs/t0-candidate-data-capture.md)：候选商品参数收集器
 - [`docs/t0-review-result-template.md`](docs/t0-review-result-template.md)：候选商品审核结果模板
+- [`docs/t0-next-action.md`](docs/t0-next-action.md)：T0 当前待办与采购入口
 - [`docs/t1-tracked-arrival-safety-check.md`](docs/t1-tracked-arrival-safety-check.md)：履带到货安全检查
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
