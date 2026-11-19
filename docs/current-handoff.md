@@ -51,7 +51,7 @@
 docs/d0-display-decision-sheet.md
 ```
 
-优先采用“屏幕朝上、透明四面结构放在屏幕上”的桌面测试方案 A；它只是验证样机，之后再改成机器人顶部屏幕朝下的方案 B。
+当前 D0-1 操作：使用 `docs/d0-1-screen-measurement-card.md` 测量候选屏幕有效显示区域。
 
 请确认：
 

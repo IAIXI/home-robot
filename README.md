@@ -26,6 +26,7 @@
 - [`docs/current-handoff.md`](docs/current-handoff.md)：当前状态与下一次交接
 - [`docs/display-first-roadmap-v1.1.md`](docs/display-first-roadmap-v1.1.md)：显示优先路线 V1.1
 - [`docs/d0-display-decision-sheet.md`](docs/d0-display-decision-sheet.md)：D0 显示结构决策表
+- [`docs/d0-1-screen-measurement-card.md`](docs/d0-1-screen-measurement-card.md)：D0-1 屏幕测量卡
 - [`display-prototype/README.md`](display-prototype/README.md)：反射显示和桌面角色测试说明
 - [`display-prototype/test-pattern.html`](display-prototype/test-pattern.html)：四面反射显示测试画面
 - [`display-prototype/desktop-character.html`](display-prototype/desktop-character.html)：桌面角色交互原型
