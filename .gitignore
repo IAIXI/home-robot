@@ -17,7 +17,6 @@ managed_components/
 *.log
 *.tmp
 
-# Firmware outputs
-*.bin
-*.elf
-*.map
+__pycache__/
+*.py[cod]
+
