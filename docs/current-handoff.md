@@ -44,7 +44,7 @@ T0：履带方案冻结与硬件盘点
 
 履带到货后检查表：`docs/t1-tracked-arrival-safety-check.md`。收到实物照片后先执行外观和线序核对，不能直接通电。
 
-候选参数收集器：`docs/t0-candidate-data-capture.md`。商品页面文字可以原样粘贴，不需要用户自行解释。
+审核结果模板：`docs/t0-review-result-template.md`。只有结论为“可以买”后才进入下单。
 
 ## 收到现场信息后的处理顺序
 
