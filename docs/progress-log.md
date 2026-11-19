@@ -23,7 +23,7 @@
 
 当前主线：履带底盘、语音、运动控制、安全、电源、避障和回充。
 
-- 已新增 `docs/t0-tracked-chassis-selection-guide.md`，明确先买成套履带底盘、先审参数、暂不买电池；
+- 已新增 `docs/t0-tracked-bom-template.md`，用于收集履带底盘商品参数和现有物料；
 
 等待现场硬件信息：
 

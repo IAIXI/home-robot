@@ -28,6 +28,7 @@
 - [`docs/tracked-robot-roadmap-v1.2.md`](docs/tracked-robot-roadmap-v1.2.md)：当前履带机器人主路线
 - [`docs/t0-tracked-sizing-card.md`](docs/t0-tracked-sizing-card.md)：T0 履带方案确认卡
 - [`docs/t0-tracked-chassis-selection-guide.md`](docs/t0-tracked-chassis-selection-guide.md)：履带底盘选型指南
+- [`docs/t0-tracked-bom-template.md`](docs/t0-tracked-bom-template.md)：履带实验采购表模板
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
 - [`docs/phase-1-motor-test-plan.md`](docs/phase-1-motor-test-plan.md)：阶段 1 电机实验台测试计划
