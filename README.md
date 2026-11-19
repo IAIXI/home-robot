@@ -30,6 +30,7 @@
 - [`docs/t0-tracked-chassis-selection-guide.md`](docs/t0-tracked-chassis-selection-guide.md)：履带底盘选型指南
 - [`docs/t0-tracked-bom-template.md`](docs/t0-tracked-bom-template.md)：履带实验采购表模板
 - [`docs/t0-default-profile-proposal.md`](docs/t0-default-profile-proposal.md)：T0 默认方案提案
+- [`docs/t0-chassis-candidate-review.md`](docs/t0-chassis-candidate-review.md)：履带底盘候选审核表
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
 - [`docs/phase-1-motor-test-plan.md`](docs/phase-1-motor-test-plan.md)：阶段 1 电机实验台测试计划
