@@ -26,6 +26,8 @@
 - [`docs/current-handoff.md`](docs/current-handoff.md)：当前状态与下一次交接
 - [`docs/display-first-roadmap-v1.1.md`](docs/display-first-roadmap-v1.1.md)：显示优先路线 V1.1
 - [`docs/d0-display-decision-sheet.md`](docs/d0-display-decision-sheet.md)：D0 显示结构决策表
+- [`display-prototype/README.md`](display-prototype/README.md)：反射显示测试说明
+- [`display-prototype/test-pattern.html`](display-prototype/test-pattern.html)：四面反射显示测试画面
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
 - [`docs/phase-1-motor-test-plan.md`](docs/phase-1-motor-test-plan.md)：阶段 1 电机实验台测试计划
