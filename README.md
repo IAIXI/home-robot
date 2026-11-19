@@ -24,6 +24,8 @@
 - [`docs/step-0.5-before-going-home.md`](docs/step-0.5-before-going-home.md)：回家前准备清单
 - [`docs/home-execution-card.md`](docs/home-execution-card.md)：回家后现场执行卡
 - [`docs/current-handoff.md`](docs/current-handoff.md)：当前状态与下一次交接
+- [`docs/display-first-roadmap-v1.1.md`](docs/display-first-roadmap-v1.1.md)：显示优先路线 V1.1
+- [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
 - [`docs/phase-1-motor-test-plan.md`](docs/phase-1-motor-test-plan.md)：阶段 1 电机实验台测试计划
 - [`docs/progress-log.md`](docs/progress-log.md)：项目进度日志
