@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人机器人 · 桌面角色原型</title>
+  <style>
+    :root { color-scheme: dark; --cyan: #75e5ff; --violet: #9e8cff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: radial-gradient(circle at 50% 18%, #182b48, #070912 60%); color: #eaf8ff; font: 15px system-ui, -apple-system, sans-serif; }
+    .app { width: min(900px, 94vw); min-height: 650px; display: grid; grid-template-columns: 1fr 300px; gap: 22px; padding: 22px; border: 1px solid #38516f; border-radius: 24px; background: rgba(5, 10, 20, .82); box-shadow: 0 24px 80px #0008; }
+    .stage { position: relative; min-height: 600px; display: grid; place-items: center; overflow: hidden; border: 1px solid #29405a; border-radius: 18px; background: #020409; }
+    .stage::before { content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, #5fdfff22, transparent 68%); filter: blur(10px); }
+    .floor { position: absolute; bottom: 75px; width: 240px; height: 35px; border-radius: 50%; background: #68ddff22; box-shadow: 0 0 50px #68ddff66; }
+    .avatar { position: relative; width: 180px; height: 360px; transition: transform .3s ease, filter .3s ease; }
+    .avatar[data-state="happy"] { transform: translateY(-12px) rotate(-2deg); filter: drop-shadow(0 0 25px #ffdf73); }
+    .avatar[data-state="curious"] { transform: rotate(5deg); filter: drop-shadow(0 0 25px #b794ff); }
+    .avatar[data-state="talking"] { animation: talk .42s ease-in-out infinite alternate; filter: drop-shadow(0 0 28px var(--cyan)); }
+    .head { position: absolute; left: 42px; top: 20px; width: 96px; height: 96px; border: 5px solid var(--cyan); border-radius: 45% 45% 50% 50%; background: linear-gradient(135deg, #dffbff, #77cfe9); box-shadow: inset -12px -12px 20px #2982a866; }
+    .eye { position: absolute; top: 40px; width: 13px; height: 20px; border-radius: 50%; background: #10243e; box-shadow: 0 0 10px #10243e; }
+    .eye.left { left: 25px; } .eye.right { right: 25px; }
+    .mouth { position: absolute; left: 39px; top: 67px; width: 18px; height: 8px; border-bottom: 3px solid #16334a; border-radius: 50%; }
+    [data-state="happy"] .mouth { width: 27px; height: 16px; left: 34px; border-bottom: 4px solid #16334a; }
+    [data-state="curious"] .mouth { transform: rotate(-12deg); }
+    .body { position: absolute; left: 32px; top: 125px; width: 116px; height: 168px; border: 5px solid var(--violet); border-radius: 55px 55px 28px 28px; background: linear-gradient(160deg, #e2dfff, #6b61bd); box-shadow: inset -18px -10px 24px #342b9066; }
+    .core { position: absolute; left: 42px; top: 55px; width: 28px; height: 28px; border: 4px solid #fff; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 20px var(--cyan); }
+    .arm, .leg { position: absolute; border-radius: 20px; background: var(--cyan); box-shadow: 0 0 12px #75e5ff88; }
+    .arm { top: 145px; width: 24px; height: 115px; } .arm.left { left: 9px; transform: rotate(17deg); } .arm.right { right: 9px; transform: rotate(-17deg); }
+    .leg { top: 276px; width: 29px; height: 82px; background: var(--violet); } .leg.left { left: 51px; transform: rotate(4deg); } .leg.right { right: 51px; transform: rotate(-4deg); }
+    @keyframes talk { from { transform: translateY(0) scaleY(1); } to { transform: translateY(-3px) scaleY(1.015); } }
+    .label { position: absolute; top: 18px; left: 20px; color: #8da9c1; letter-spacing: .08em; text-transform: uppercase; }
+    .panel { display: flex; flex-direction: column; gap: 14px; }
+    h1 { font-size: 20px; margin: 0; } h2 { font-size: 14px; margin: 10px 0 0; color: #a7bfd4; }
+    .state { padding: 11px 13px; border: 1px solid #34526d; border-radius: 12px; color: var(--cyan); background: #0b1b2a; }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button { padding: 10px 8px; border: 1px solid #3d6382; border-radius: 10px; color: #effbff; background: #102438; cursor: pointer; } button:hover { background: #193650; }
+    textarea { width: 100%; min-height: 100px; resize: vertical; border: 1px solid #3d6382; border-radius: 10px; padding: 10px; color: #effbff; background: #07111d; font: inherit; }
+    .note { margin-top: auto; color: #8295a8; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 720px) { .app { grid-template-columns: 1fr; } .stage { min-height: 480px; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="stage">
+      <div class="label">DESKTOP COMPANION / D1</div>
+      <div class="floor"></div>
+      <div class="avatar" id="avatar" data-state="idle" aria-label="桌面角色占位图">
+        <div class="head"><i class="eye left"></i><i class="eye right"></i><i class="mouth"></i></div>
+        <div class="body"><i class="core"></i></div>
+        <i class="arm left"></i><i class="arm right"></i><i class="leg left"></i><i class="leg right"></i>
+      </div>
+    </section>
+    <section class="panel">
+      <h1>桌面角色原型</h1>
+      <div class="state" id="state">当前状态：待机</div>
+      <h2>切换状态</h2>
+      <div class="buttons">
+        <button data-action="idle">待机</button>
+        <button data-action="happy">开心</button>
+        <button data-action="curious">疑惑</button>
+        <button data-action="talking">说话</button>
+      </div>
+      <h2>输入一句话</h2>
+      <textarea id="text" placeholder="例如：你好，今天准备先做显示原型。"></textarea>
+      <button id="speak">朗读并切换说话状态</button>
+      <div class="note">这是 D1 的交互占位版本。后续替换为 VRM/GLB 角色时，状态按钮、文字输入和语音入口可以保留。</div>
+    </section>
+  </main>
+<script>
+(() => {
+  const avatar = document.getElementById('avatar');
+  const state = document.getElementById('state');
+  const names = { idle: '待机', happy: '开心', curious: '疑惑', talking: '说话' };
+  function setState(next) {
+    avatar.dataset.state = next;
+    state.textContent = `当前状态：${names[next]}`;
+  }
+  document.querySelectorAll('[data-action]').forEach(button => {
+    button.addEventListener('click', () => setState(button.dataset.action));
+  });
+  document.getElementById('speak').addEventListener('click', () => {
+    const text = document.getElementById('text').value.trim();
+    if (!text) return;
+    setState('talking');
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.onend = () => setState('idle');
+      window.speechSynthesis.speak(utterance);
+    } else {
+      window.setTimeout(() => setState('idle'), 1800);
+    }
+  });
+})();
+</script>
+</body>
+</html>
