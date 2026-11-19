@@ -34,6 +34,7 @@
 - [`docs/t0-seller-parameter-request.md`](docs/t0-seller-parameter-request.md)：发给卖家的参数确认消息
 - [`docs/t0-chassis-scoring-rubric.md`](docs/t0-chassis-scoring-rubric.md)：候选底盘审核评分规则
 - [`docs/t0-purchase-collaboration-flow.md`](docs/t0-purchase-collaboration-flow.md)：机器人采购协作流程
+- [`docs/t0-candidate-data-capture.md`](docs/t0-candidate-data-capture.md)：候选商品参数收集器
 - [`docs/t1-tracked-arrival-safety-check.md`](docs/t1-tracked-arrival-safety-check.md)：履带到货安全检查
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
