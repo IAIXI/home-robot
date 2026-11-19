@@ -24,14 +24,9 @@
 - [`docs/step-0.5-before-going-home.md`](docs/step-0.5-before-going-home.md)：回家前准备清单
 - [`docs/home-execution-card.md`](docs/home-execution-card.md)：回家后现场执行卡
 - [`docs/current-handoff.md`](docs/current-handoff.md)：当前状态与下一次交接
-- [`docs/display-first-roadmap-v1.1.md`](docs/display-first-roadmap-v1.1.md)：已暂缓的显示优先路线
+- [`docs/display-first-roadmap-v1.1.md`](docs/display-first-roadmap-v1.1.md)：已归档的显示路线记录
 - [`docs/tracked-robot-roadmap-v1.2.md`](docs/tracked-robot-roadmap-v1.2.md)：当前履带机器人主路线
-- [`docs/d0-display-decision-sheet.md`](docs/d0-display-decision-sheet.md)：D0 显示结构决策表
-- [`docs/d0-1-screen-measurement-card.md`](docs/d0-1-screen-measurement-card.md)：已暂缓的 D0-1 屏幕测量卡
-- [`display-prototype/README.md`](display-prototype/README.md)：反射显示和桌面角色测试说明
-- [`display-prototype/test-pattern.html`](display-prototype/test-pattern.html)：四面反射显示测试画面
-- [`display-prototype/desktop-character.html`](display-prototype/desktop-character.html)：桌面角色交互原型
-- [`display-prototype/open-desktop-character.command`](display-prototype/open-desktop-character.command)：一键打开桌面角色
+- [`docs/t0-tracked-sizing-card.md`](docs/t0-tracked-sizing-card.md)：T0 履带方案确认卡
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
 - [`docs/phase-1-motor-test-plan.md`](docs/phase-1-motor-test-plan.md)：阶段 1 电机实验台测试计划
