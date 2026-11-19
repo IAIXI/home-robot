@@ -1,6 +1,6 @@
 # 个人机器人项目
 
-当前阶段：阶段 0——硬件盘点与项目初始化
+当前阶段：T0——履带方案冻结与硬件盘点
 
 ## 目录
 
@@ -37,6 +37,7 @@
 - [`docs/t0-candidate-data-capture.md`](docs/t0-candidate-data-capture.md)：候选商品参数收集器
 - [`docs/t0-review-result-template.md`](docs/t0-review-result-template.md)：候选商品审核结果模板
 - [`docs/t0-next-action.md`](docs/t0-next-action.md)：T0 当前待办与采购入口
+- [`docs/current-acceptance.md`](docs/current-acceptance.md)：当前版本验收记录
 - [`docs/t1-tracked-arrival-safety-check.md`](docs/t1-tracked-arrival-safety-check.md)：履带到货安全检查
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
