@@ -29,6 +29,7 @@
 - [`display-prototype/README.md`](display-prototype/README.md)：反射显示和桌面角色测试说明
 - [`display-prototype/test-pattern.html`](display-prototype/test-pattern.html)：四面反射显示测试画面
 - [`display-prototype/desktop-character.html`](display-prototype/desktop-character.html)：桌面角色交互原型
+- [`display-prototype/open-desktop-character.command`](display-prototype/open-desktop-character.command)：一键打开桌面角色
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
 - [`docs/phase-1-motor-test-plan.md`](docs/phase-1-motor-test-plan.md)：阶段 1 电机实验台测试计划

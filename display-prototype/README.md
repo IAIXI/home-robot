@@ -2,7 +2,16 @@
 
 这是一个不依赖任何库的浏览器测试页，用来验证黑底、四方向画面和透明反射片效果。
 
-## 桌面角色原型
+## 一键打开
+
+双击 `open-desktop-character.command`，或在终端执行：
+
+```bash
+./open-desktop-character.command
+```
+
+如果 macOS 第一次阻止运行，在 Finder 中右键该文件，选择“打开”。
+
 
 文件：`desktop-character.html`
 

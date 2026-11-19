@@ -38,6 +38,7 @@
 ## 已准备的显示原型
 
 - 桌面角色交互原型：`display-prototype/desktop-character.html`；
+- 一键打开脚本：`display-prototype/open-desktop-character.command`；
 - 四面反射测试画面：`display-prototype/test-pattern.html`；
 - 测试说明：`display-prototype/README.md`；
 - 当前画面是动画占位人物，不是最终 3D 模型；
