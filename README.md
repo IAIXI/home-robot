@@ -33,6 +33,7 @@
 - [`docs/t0-chassis-candidate-review.md`](docs/t0-chassis-candidate-review.md)：履带底盘候选审核表
 - [`docs/t0-seller-parameter-request.md`](docs/t0-seller-parameter-request.md)：发给卖家的参数确认消息
 - [`docs/t0-chassis-scoring-rubric.md`](docs/t0-chassis-scoring-rubric.md)：候选底盘审核评分规则
+- [`docs/t0-purchase-collaboration-flow.md`](docs/t0-purchase-collaboration-flow.md)：机器人采购协作流程
 - [`docs/hardware-beginner-guide.md`](docs/hardware-beginner-guide.md)：硬件新手入门
 - [`docs/host-info-script.md`](docs/host-info-script.md)：现场信息采集脚本说明
 - [`docs/phase-1-motor-test-plan.md`](docs/phase-1-motor-test-plan.md)：阶段 1 电机实验台测试计划
