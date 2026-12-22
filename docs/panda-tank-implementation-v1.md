@@ -3,6 +3,10 @@
 > 2026-12-22。在 [`robot-system-design-v2.0.md`](robot-system-design-v2.0.md) 的基础上，把"熊猫开坦克、熊猫可拆"落到具体尺寸、零件位置、接口、重量和制作步骤。
 > 尺寸单位 mm，高度以桌面为 0。电机、履带、模块尺寸按常见规格估算，到货后实测再修正。
 
+![熊猫开坦克概念渲染](images/panda-tank-render.png)
+
+概念渲染图由 `mechanical/concept/panda_tank_concept.py` 用 build123d 按本文尺寸建模生成（外观草模，不是可打印的结构件）。总尺寸 150 × 113 × 168mm。
+
 ![侧视图](images/panda-tank-side.svg)
 
 ![坦克俯视图](images/panda-tank-top.svg)

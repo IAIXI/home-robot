@@ -23,3 +23,6 @@ __pycache__/
 
 # 从 EDA 工程解压的中间数据，可重新生成
 hardware/*/extracted/
+
+# 概念模型导出的 STL，可用脚本重新生成
+mechanical/concept/out/

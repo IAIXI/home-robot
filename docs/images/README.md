@@ -12,3 +12,4 @@
 | `robot-style-options.svg` | 五种造型方向，最终选 C 熊猫开小坦克 | 决策 D15 |
 | `panda-tank-side.svg` | 熊猫开坦克侧视图，高度分层和零件位置 | 实施方案、决策 D17 |
 | `panda-tank-top.svg` | 坦克俯视图，180° 旋转对称布置 | 实施方案 |
+| `panda-tank-render.png` | 熊猫开坦克 3D 概念渲染（斜视、正面、侧面），由 `mechanical/concept/panda_tank_concept.py` 生成 | 实施方案 |
