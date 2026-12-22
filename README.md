@@ -1,6 +1,6 @@
-# Home Robot · 桌面熊猫机器人
+[![Home Robot · 从语音助手到桌面熊猫机器人的成长时间线](docs/images/panda-timeline.svg)](docs/timeline.md)
 
-[项目时间线](docs/timeline.md) · [12 月 22 日图文纪要](docs/2026-12-22.md) · [历代外观图库](mechanical/concept/orbit/) · [内部布局 PDF](mechanical/concept/orbit/layout/N3-B-layout-v0.1.pdf)
+**Home Robot · 桌面熊猫机器人**　[项目时间线](docs/timeline.md) · [12 月 22 日图文纪要](docs/2026-12-22.md) · [历代外观图库](mechanical/concept/orbit/) · [内部布局 PDF](mechanical/concept/orbit/layout/N3-B-layout-v0.1.pdf)
 
 | N3-B · 黑肩、黑臂、白腹 | 上身拆解 · 结构预排 |
 |:---:|:---:|
