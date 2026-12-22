@@ -11,6 +11,7 @@
 | 05 · 手势 | [N 分镜](round-5/N-storyboard.jpg) | [姿势与动画](round-5/) |
 | 06 · 每臂两轴 | [N1–N4](round-6/N1-N4.jpg) | [四种臂型](round-6/) |
 | 07 · N3 配色 | [白甲 / 原色 / 银杆](round-7/N3-colors.jpg) | [三色与侧面](round-7/) |
+| N3-B · 场景与结构 | [整机](round-7/N3-B-front.jpg) · [竹节电梯](round-7/N3-B-lift.jpg) | [上身拆解](round-7/N3-B-exploded.jpg) · [带标注版](layout/01-exploded.jpg) |
 | 屏幕与胸灯 | [四种表情](screen/compare.jpg) | [屏幕动图、底图与磁流体备选](screen/) |
 | N3-B 空间预排 | [上身拆解](layout/01-exploded.jpg) | [四张布局图与 PDF](layout/) |
 

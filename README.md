@@ -1,10 +1,16 @@
 [![Home Robot · 从语音助手到桌面熊猫机器人的成长时间线](docs/images/panda-timeline.svg)](docs/timeline.md)
 
-**Home Robot · 桌面熊猫机器人**　[项目时间线](docs/timeline.md) · [12 月 22 日图文纪要](docs/2026-12-22.md) · [历代外观图库](mechanical/concept/orbit/) · [内部布局 PDF](mechanical/concept/orbit/layout/N3-B-layout-v0.1.pdf)
+**Home Robot · 桌面熊猫机器人**　[项目时间线](docs/timeline.md) · [12 月 22 日图文纪要](docs/2026-12-22.md) · [历代外观图库](mechanical/concept/orbit/) · [拆解标注](mechanical/concept/orbit/layout/01-exploded.jpg) · [内部布局 PDF](mechanical/concept/orbit/layout/N3-B-layout-v0.1.pdf)
 
-| N3-B · 黑肩、黑臂、白腹 | 上身拆解 · 结构预排 |
-|:---:|:---:|
-| ![三角履带与外露双杆](mechanical/concept/orbit/round-7/N3-B-front.jpg) | ![屏幕、后置喇叭、肩肘及底盘](mechanical/concept/orbit/layout/01-exploded.jpg) |
+<table>
+  <tr>
+    <td rowspan="2" width="66%"><a href="mechanical/concept/orbit/round-7/N3-B-front.jpg"><img width="100%" src="mechanical/concept/orbit/round-7/N3-B-front.jpg" alt="N3-B 整机：三角履带与外露双杆机械臂"></a></td>
+    <td width="34%"><a href="mechanical/concept/orbit/round-7/N3-B-lift.jpg"><img width="100%" src="mechanical/concept/orbit/round-7/N3-B-lift.jpg" alt="N3-B 搭乘竹节电梯"></a></td>
+  </tr>
+  <tr>
+    <td><a href="mechanical/concept/orbit/round-7/N3-B-exploded.jpg"><img width="100%" src="mechanical/concept/orbit/round-7/N3-B-exploded.jpg" alt="N3-B 上身拆解：屏幕、喇叭、双臂与磁吸座"></a></td>
+  </tr>
+</table>
 
 目标是做一台能对话、在桌面移动、举掌呼叫竹节电梯并回充的机器人。熊猫上身靠磁吸定位，取下后用平底圈独立摆放，接背面 Type-C 供电。
 
