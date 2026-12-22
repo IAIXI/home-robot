@@ -1,10 +1,11 @@
 # 桌面履带机器人整体方案 V2.0
 
-> 2026-12-21。本文件汇总当天确定的方案，**取代** `tracked-robot-roadmap-v1.2.md` 和 `t0-default-profile-proposal.md` 中关于尺寸、屏幕、电池和回充的旧设定。
+> 2026-12-21。本文件汇总当天确定的方案，**取代** [履带路线 V1.2](archive/2026-11/tracked-robot-roadmap-v1.2.md) 和 [T0 提案](archive/2026-11/t0-default-profile-proposal.md) 中关于尺寸、屏幕、电池和回充的旧设定。
+> 后续变更：[底盘与翻板修订](panda-tank-implementation-v1.md) → [N3-B 上身布局与供电待核项](2026-12-22.md#layout)。旧尺寸与采购表不代表已定型。
 > 分项细节见：
-> - 主板：`../hardware/szpi-esp32s3/analysis/README.md`
-> - 底盘：`../hardware/chassis/README.md`
-> - 电梯充电座：`../hardware/elevator-dock/README.md`
+> - 主板：[硬件说明](../hardware/szpi-esp32s3/analysis/README.md)
+> - 底盘：[硬件说明](../hardware/chassis/README.md)
+> - 电梯充电座：[硬件说明](../hardware/elevator-dock/README.md)
 
 ## 1. 定位和能力
 

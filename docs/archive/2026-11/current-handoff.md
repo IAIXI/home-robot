@@ -6,7 +6,7 @@
 
 ## 当前已完成
 
-- 整体计划已保存到 `../个人机器人整体开发计划.md`；
+- 整体计划已保存到 [整体计划 V1.2](plan-v1.2.md)；
 - 项目 Git 仓库已建立；
 - 工作区无未提交改动；
 - 阶段 0 的盘点、采购决策、回家执行卡已建立；
@@ -14,7 +14,7 @@
 - 控制协议和固件架构蓝图已建立；
 - 现场采集脚本已验证可以运行。
 
-> **2026-12-22 更新**：路线已调整为桌面熊猫坦克机器人 + 电梯充电座，以 [`robot-system-design-v2.0.md`](robot-system-design-v2.0.md) 为准，决策过程见 [`design-decisions-2026-12.md`](design-decisions-2026-12.md)。下面的旧内容仅作历史参考。
+> **2026-12-22 更新**：路线已调整为桌面熊猫坦克机器人 + 电梯充电座，以 [`robot-system-design-v2.0.md`](../../robot-system-design-v2.0.md) 为准，决策过程见 [`design-decisions-2026-12.md`](../../design-decisions-2026-12.md)。下面的旧内容仅作历史参考。
 
 ## 当前阶段
 
@@ -44,13 +44,13 @@ T0：履带方案冻结与硬件盘点
 - 普通屏幕：暂缓，仅保留为后续可选状态显示模块；
 - 当前主线：履带底盘、语音、运动控制、安全和电源。
 
-履带到货后检查表：`docs/t1-tracked-arrival-safety-check.md`。收到实物照片后先执行外观和线序核对，不能直接通电。
+履带到货后检查表：[t1-tracked-arrival-safety-check.md](t1-tracked-arrival-safety-check.md)。收到实物照片后先执行外观和线序核对，不能直接通电。
 
-当前验收记录：`docs/current-acceptance.md`。项目已完成计划、审核模板和无硬件安全校验，但还没有具体底盘候选或真实硬件测试。
+当前验收记录：[current-acceptance.md](current-acceptance.md)。项目已完成计划、审核模板和无硬件安全校验，但还没有具体底盘候选或真实硬件测试。
 
 ## 收到现场信息后的处理顺序
 
-1. 将结果写入 `docs/hardware-inventory.md`；
+1. 将结果写入 [hardware-inventory.md](hardware-inventory.md)；
 2. 确认 ESP32 和 USB 串口；
 3. 根据履带电机额定电压、空载电流和堵转电流选择驱动；
 4. 将履带底盘采购草案改为最终清单；

@@ -1,6 +1,6 @@
 # 现场信息采集脚本
 
-脚本位置：[`../tools/collect-host-info.zsh`](../tools/collect-host-info.zsh)
+脚本位置：[`tools/collect-host-info.zsh`](../../../tools/collect-host-info.zsh)
 
 ## 用法
 
