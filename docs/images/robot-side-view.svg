@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-70.0 -185.0 330.0 205.0" width="660" height="410" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;color:#171717;background:#fff}
+h3{font-size:14px;margin:4px 0 6px;font-weight:600}
+.cap{font-size:12px;color:#666;margin:2px 0 16px;line-height:1.5}
+svg{width:100%;height:auto;display:block}
+.t{font-size:8px;fill:#171717}
+.s{font-size:6.5px;fill:#666}
+.dim{stroke:#888;stroke-width:.5}
+.shell{fill:none;stroke:#555;stroke-width:1;stroke-dasharray:3 2}
+.l1{fill:#10b981;fill-opacity:.35;stroke:#10b981}
+.l2{fill:#8b5cf6;fill-opacity:.25;stroke:#8b5cf6}
+.l3{fill:#2563eb;fill-opacity:.2;stroke:#2563eb}
+.l4{fill:#f59e0b;fill-opacity:.22;stroke:#f59e0b}
+.part{fill:#fff;stroke:#888;stroke-width:.6}
+.red{fill:#e74c3c}
+.box{fill:#fff;stroke:#ccc;stroke-width:1}
+.bt{font-size:10px;fill:#171717;font-weight:600}
+.bs{font-size:8.5px;fill:#666}
+.ln{stroke:#888;stroke-width:1.2;fill:none}
+.lk{font-size:8px;fill:#2563eb}
+</style>
+<rect x="-70.0" y="-185.0" width="330.0" height="205.0" fill="#ffffff"/>
+
+  <!-- layers: y = -z -->
+  <rect class="l1" x="0" y="-40" width="140" height="40" rx="18"/>
+  <rect class="l2" x="8" y="-65" width="124" height="25"/>
+  <rect class="l3" x="12" y="-110" width="116" height="45"/>
+  <rect class="l4" x="20" y="-165" width="100" height="55" rx="10"/>
+  <!-- parts -->
+  <circle class="part" cx="18" cy="-18" r="12"/><circle class="part" cx="122" cy="-18" r="12"/>
+  <rect class="part" x="40" y="-30" width="22" height="10"/><rect class="part" x="78" y="-30" width="22" height="10"/>
+  <text class="s" x="40" y="-33">N20</text><text class="s" x="80" y="-33">N20</text>
+  <rect class="red" x="2" y="-3" width="6" height="3"/><rect class="red" x="132" y="-3" width="6" height="3"/>
+  <rect x="50" y="-1.5" width="40" height="1.5" fill="#e6a700"/>
+  <rect class="part" x="25" y="-60" width="65" height="18" rx="9"/><text class="s" x="42" y="-49">18650</text>
+  <rect class="part" x="95" y="-62" width="30" height="5"/><text class="s" x="95" y="-64">底盘板</text>
+  <rect class="part" x="8" y="-58" width="6" height="8"/><rect class="part" x="126" y="-58" width="6" height="8"/>
+  <rect class="part" x="20" y="-100" width="60" height="5"/><text class="s" x="22" y="-102">主板</text>
+  <circle class="part" cx="105" cy="-85" r="14"/><text class="s" x="96" y="-83">喇叭</text>
+  <rect class="part" x="26" y="-158" width="88" height="40" rx="4"/><text class="t" x="44" y="-135">2 寸屏 · 表情</text>
+  <rect class="part" x="64" y="-164" width="12" height="5"/>
+  <circle cx="35" cy="-165" r="2" fill="#333"/><circle cx="105" cy="-165" r="2" fill="#333"/>
+  <!-- right labels -->
+  <text class="t" x="150" y="-20">履带层 0–40</text>
+  <text class="s" x="150" y="-11">N20×2、橡胶履带、四角防跌落、肚皮焊盘</text>
+  <text class="t" x="150" y="-55">底盘层 40–65</text>
+  <text class="s" x="150" y="-46">电池在最底中间、底盘板、前后 ToF</text>
+  <text class="t" x="150" y="-90">躯干层 65–110</text>
+  <text class="s" x="150" y="-81">主板、喇叭腔（朝前下）、排线</text>
+  <text class="t" x="150" y="-142">头部 110–165</text>
+  <text class="s" x="150" y="-133">屏幕（脸）、上方摄像头、顶部双麦</text>
+  <!-- left dims -->
+  <line class="dim" x1="-12" y1="0" x2="-12" y2="-170"/>
+  <line class="dim" x1="-16" y1="-170" x2="-8" y2="-170"/><line class="dim" x1="-16" y1="0" x2="-8" y2="0"/>
+  <text class="t" x="-55" y="-82">≤170</text>
+  <line class="dim" x1="0" y1="12" x2="140" y2="12"/><text class="s" x="58" y="19">长 140（前后对称）</text>
+  <text class="s" x="58" y="-168">摄像头</text>
+  <text class="s" x="-2" y="-170">麦</text><text class="s" x="108" y="-170">麦</text>
+
+</svg>

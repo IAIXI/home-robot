@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20.0 -20.0 260.0 200.0" width="520" height="400" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;color:#171717;background:#fff}
+h3{font-size:14px;margin:4px 0 6px;font-weight:600}
+.cap{font-size:12px;color:#666;margin:2px 0 14px;line-height:1.5}
+svg{width:100%;height:auto;display:block}
+.lbl{font-size:9px;fill:#171717}
+.sm{font-size:7.5px;fill:#666}
+.dim{stroke:#888;stroke-width:.6;fill:none}
+.desk{fill:#c0392b33;stroke:#c0392b;stroke-width:1}
+.shelf{fill:#27ae6033;stroke:#27ae60;stroke-width:1}
+.tower{fill:#eee;stroke:#888;stroke-width:.8;stroke-dasharray:3 2}
+.plat{fill:#2563eb;fill-opacity:.25;stroke:#2563eb;stroke-width:1}
+.ghost{fill:none;stroke:#2563eb;stroke-width:1;stroke-dasharray:4 2}
+.flap{stroke:#f59e0b;stroke-width:3;stroke-linecap:round}
+.flapg{stroke:#f59e0b;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:4 2;opacity:.8}
+.robot{fill:#10b981;fill-opacity:.18;stroke:#10b981;stroke-width:1}
+.track{fill:#10b981;fill-opacity:.45;stroke:#10b981}
+.pinp{fill:#e74c3c}.pinn{fill:#34495e}
+.padp{fill:#e74c3c55;stroke:#e74c3c;stroke-width:.8}
+.padn{fill:#34495e44;stroke:#34495e;stroke-width:.8}
+.mon{stroke:#888;stroke-width:1;stroke-dasharray:6 3}
+</style>
+<rect x="-20.0" y="-20.0" width="260.0" height="200.0" fill="#ffffff"/>
+
+  <!-- platform interior 150 x 130 -->
+  <rect class="plat" x="0" y="0" width="150" height="130"/>
+  <line class="flap" x1="-2" y1="0" x2="-2" y2="130"/>
+  <line class="flap" x1="152" y1="0" x2="152" y2="130" style="opacity:.45"/>
+  <rect class="tower" x="0" y="134" width="150" height="16"/>
+  <text class="sm" x="40" y="146">塔架 / 导轨 / 丝杆（后方）</text>
+  <!-- robot facing left, touching left flap -->
+  <rect class="robot" x="0" y="10" width="140" height="110" rx="8"/>
+  <rect class="track" x="0" y="10" width="140" height="25" rx="10"/>
+  <rect class="track" x="0" y="95" width="140" height="25" rx="10"/>
+  <!-- belly pads -->
+  <rect class="padn" x="39" y="50" width="12" height="30"/>
+  <rect class="padp" x="64" y="50" width="12" height="30"/>
+  <rect class="padn" x="89" y="50" width="12" height="30"/>
+  <!-- pins -->
+  <circle class="pinp" cx="70" cy="65" r="2.6"/>
+  <circle class="pinn" cx="95" cy="65" r="2.6"/>
+  <text class="lbl" x="-18" y="-6">左翻板（停车基准）</text>
+  <text class="sm" x="118" y="-6">右翻板</text>
+  <text class="sm" x="58" y="47">＋焊盘</text>
+  <text class="sm" x="26" y="92">－焊盘</text>
+  <text class="sm" x="88" y="92">－焊盘</text>
+  <text class="sm" x="160" y="60">● 红：＋顶针，距左翻板 70</text>
+  <text class="sm" x="160" y="72">● 黑：－顶针，距左翻板 95</text>
+  <text class="sm" x="160" y="90">车头朝左或朝右，</text>
+  <text class="sm" x="160" y="100">＋针都落在中间焊盘，</text>
+  <text class="sm" x="160" y="110">－针都落在一块－焊盘</text>
+  <text class="sm" x="2" y="175">平台内腔 150 × 130，机器人 140 × 110（暂定）</text>
+
+</svg>

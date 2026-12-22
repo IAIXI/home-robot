@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300.0 -425.0 640.0 450.0" width="1280" height="900" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;color:#171717;background:#fff}
+h3{font-size:14px;margin:4px 0 6px;font-weight:600}
+.cap{font-size:12px;color:#666;margin:2px 0 14px;line-height:1.5}
+svg{width:100%;height:auto;display:block}
+.lbl{font-size:9px;fill:#171717}
+.sm{font-size:7.5px;fill:#666}
+.dim{stroke:#888;stroke-width:.6;fill:none}
+.desk{fill:#c0392b33;stroke:#c0392b;stroke-width:1}
+.shelf{fill:#27ae6033;stroke:#27ae60;stroke-width:1}
+.tower{fill:#eee;stroke:#888;stroke-width:.8;stroke-dasharray:3 2}
+.plat{fill:#2563eb;fill-opacity:.25;stroke:#2563eb;stroke-width:1}
+.ghost{fill:none;stroke:#2563eb;stroke-width:1;stroke-dasharray:4 2}
+.flap{stroke:#f59e0b;stroke-width:3;stroke-linecap:round}
+.flapg{stroke:#f59e0b;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:4 2;opacity:.8}
+.robot{fill:#10b981;fill-opacity:.18;stroke:#10b981;stroke-width:1}
+.track{fill:#10b981;fill-opacity:.45;stroke:#10b981}
+.pinp{fill:#e74c3c}.pinn{fill:#34495e}
+.padp{fill:#e74c3c55;stroke:#e74c3c;stroke-width:.8}
+.padn{fill:#34495e44;stroke:#34495e;stroke-width:.8}
+.mon{stroke:#888;stroke-width:1;stroke-dasharray:6 3}
+</style>
+<rect x="-300.0" y="-425.0" width="640.0" height="450.0" fill="#ffffff"/>
+
+  <g transform="scale(1,-1)">
+    <!-- monitor bottom -->
+    <line class="mon" x1="-280" y1="400" x2="320" y2="400"/>
+    <!-- desk -->
+    <rect class="desk" x="-290" y="-14" width="620" height="14"/>
+    <!-- shelf board + left leg -->
+    <rect class="shelf" x="-280" y="180" width="280" height="20"/>
+    <rect class="shelf" x="-270" y="0" width="16" height="180"/>
+    <!-- tower behind -->
+    <rect class="tower" x="70" y="0" width="20" height="320"/>
+    <rect class="tower" x="20" y="0" width="200" height="8"/>
+    <!-- clamp arm (behind platform) -->
+    <path class="tower" d="M70 300 H-30 V172 H-2 V176 H-26 V206 H-2 V210 H-30" />
+    <!-- bottom platform -->
+    <rect class="tower" x="5" y="0" width="158" height="6"/>
+    <rect class="plat" x="5" y="7" width="158" height="4"/>
+    <line class="flap" x1="7" y1="11" x2="7" y2="61"/>
+    <line class="flap" x1="163" y1="11" x2="212" y2="1"/>
+    <!-- pogo pins -->
+    <rect class="pinp" x="78" y="0" width="2.5" height="18"/>
+    <rect class="pinn" x="103" y="0" width="2.5" height="18"/>
+    <!-- robot at bottom -->
+    <rect class="track" x="12" y="11" width="140" height="34" rx="14"/>
+    <rect class="robot" x="22" y="45" width="120" height="136" rx="10"/>
+    <!-- top platform ghost -->
+    <rect class="ghost" x="5" y="196" width="158" height="4"/>
+    <line class="flapg" x1="5" y1="200" x2="-44" y2="201"/>
+    <line class="flapg" x1="161" y1="200" x2="161" y2="250"/>
+    <rect class="ghost" x="22" y="200" width="120" height="170" rx="10" style="stroke:#10b981"/>
+    <!-- dims -->
+    <line class="dim" x1="250" y1="0" x2="250" y2="200"/>
+    <line class="dim" x1="245" y1="200" x2="255" y2="200"/>
+    <line class="dim" x1="290" y1="0" x2="290" y2="400"/>
+    <line class="dim" x1="285" y1="400" x2="295" y2="400"/>
+    <line class="dim" x1="100" y1="320" x2="125" y2="320"/>
+    <line class="dim" x1="-60" y1="200" x2="-60" y2="370"/>
+    <line class="dim" x1="-65" y1="370" x2="-55" y2="370"/>
+  </g>
+  <!-- labels (y flipped manually) -->
+  <text class="lbl" x="-280" y="-404">显示器底部 ≈ 400</text>
+  <text class="lbl" x="-250" y="-206">置物架（板厚 20）</text>
+  <text class="sm" x="-265" y="-90">支腿</text>
+  <text class="lbl" x="-285" y="12">桌面</text>
+  <text class="lbl" x="128" y="-318">塔架 2020 立柱 320</text>
+  <text class="sm" x="96" y="-308">（在平台后方）</text>
+  <text class="sm" x="-120" y="-312">U 形卡扣（在平台后方夹住板子）</text>
+  <text class="lbl" x="254" y="-96">200</text>
+  <text class="lbl" x="294" y="-196">400</text>
+  <text class="lbl" x="-118" y="-282">机器人 ≤170</text>
+  <text class="sm" x="-40" y="-212">左翻板放下</text>
+  <text class="sm" x="166" y="-232">右翻板竖起</text>
+  <text class="sm" x="30" y="-226">平台在顶部（虚线）</text>
+  <text class="sm" x="40" y="-110">机器人在底部充电</text>
+  <text class="sm" x="-38" y="-64">左翻板竖起</text>
+  <text class="sm" x="168" y="-16">右翻板放下（坡道）</text>
+  <text class="sm" x="60" y="20">＋针 70　－针 95（距左翻板内侧）</text>
+
+</svg>

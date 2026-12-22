@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.0 520.0 250.0" width="1040" height="500" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;color:#171717;background:#fff}
+h3{font-size:14px;margin:4px 0 6px;font-weight:600}
+.cap{font-size:12px;color:#666;margin:2px 0 16px;line-height:1.5}
+svg{width:100%;height:auto;display:block}
+.t{font-size:8px;fill:#171717}
+.s{font-size:6.5px;fill:#666}
+.dim{stroke:#888;stroke-width:.5}
+.shell{fill:none;stroke:#555;stroke-width:1;stroke-dasharray:3 2}
+.l1{fill:#10b981;fill-opacity:.35;stroke:#10b981}
+.l2{fill:#8b5cf6;fill-opacity:.25;stroke:#8b5cf6}
+.l3{fill:#2563eb;fill-opacity:.2;stroke:#2563eb}
+.l4{fill:#f59e0b;fill-opacity:.22;stroke:#f59e0b}
+.part{fill:#fff;stroke:#888;stroke-width:.6}
+.red{fill:#e74c3c}
+.box{fill:#fff;stroke:#ccc;stroke-width:1}
+.bt{font-size:10px;fill:#171717;font-weight:600}
+.bs{font-size:8.5px;fill:#666}
+.ln{stroke:#888;stroke-width:1.2;fill:none}
+.lk{font-size:8px;fill:#2563eb}
+</style>
+<rect x="0.0" y="0.0" width="520.0" height="250.0" fill="#ffffff"/>
+
+  <rect class="box" x="140" y="6" width="240" height="46" rx="8"/>
+  <text class="bt" x="152" y="24">Mac mini</text>
+  <text class="bs" x="152" y="40">xiaozhi-server（识别/大模型/合成）· Home Assistant</text>
+  <rect class="box" x="10" y="96" width="200" height="56" rx="8"/>
+  <text class="bt" x="22" y="114">主板 ESP32-S3（机器人上部）</text>
+  <text class="bs" x="22" y="130">语音、表情屏、摄像头</text>
+  <text class="bs" x="22" y="143">设备端 MCP 工具：move / turn / go_home…</text>
+  <rect class="box" x="310" y="96" width="200" height="56" rx="8"/>
+  <text class="bt" x="322" y="114">电梯控制板 ESP32-C6</text>
+  <text class="bs" x="322" y="130">升降、翻板舵机、充电输出</text>
+  <text class="bs" x="322" y="143">红外信标、限位、堵转检测</text>
+  <rect class="box" x="10" y="188" width="300" height="56" rx="8"/>
+  <text class="bt" x="22" y="206">底盘板 ESP32-S3-MINI（机器人下部）</text>
+  <text class="bs" x="22" y="222">电机、编码器、防跌落 ×4、ToF ×2、红外接收 ×2</text>
+  <text class="bs" x="22" y="235">电池充电与电量、安全判断全部在本地</text>
+  <path class="ln" d="M110 96 V70 H200 V52"/><text class="lk" x="60" y="80">Wi-Fi WebSocket</text>
+  <path class="ln" d="M410 96 V70 H320 V52"/><text class="lk" x="415" y="80">Wi-Fi MQTT</text>
+  <path class="ln" d="M110 152 V188"/><text class="lk" x="116" y="174">UART + 急停线（排线 7 芯）</text>
+  <path class="ln" d="M410 152 V216 H310" style="stroke-dasharray:4 3"/><text class="lk" x="345" y="208">ESP-NOW 互锁</text>
+
+</svg>
