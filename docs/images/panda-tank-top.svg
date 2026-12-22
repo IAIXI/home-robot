@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -75 330 150" width="660" height="300" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<style>
+.t{font-size:7px;fill:#171717}.s{font-size:5.6px;fill:#555}
+.trk{fill:#555;stroke:#333;stroke-width:.8}
+.pcb{fill:#2e7d32;fill-opacity:.35;stroke:#1b5e20;stroke-width:.6}
+.bat{fill:#1e88e5;fill-opacity:.35;stroke:#1565c0;stroke-width:.6}
+.mot{fill:#999;stroke:#555;stroke-width:.5}
+.ck{fill:none;stroke:#e6a700;stroke-width:1;stroke-dasharray:3 2}
+.dot{fill:#e74c3c}.dk{fill:#34495e}
+.sen{fill:#8e44ad}
+</style>
+<rect x="-100" y="-75" width="330" height="150" fill="#fff"/>
+<!-- outline 140 x 110 -->
+<rect x="-70" y="-55" width="140" height="110" rx="6" fill="#6b8e3e" fill-opacity=".12" stroke="#3c5a1e"/>
+<!-- tracks 22 wide -->
+<rect class="trk" x="-70" y="-55" width="140" height="22" rx="10"/>
+<rect class="trk" x="-70" y="33" width="140" height="22" rx="10"/>
+<!-- chassis board between tracks -->
+<rect class="pcb" x="-50" y="-31" width="100" height="62" rx="3"/>
+<!-- motors: left track at front, right track at rear (180 deg symmetric) -->
+<rect class="mot" x="47" y="-33" width="12" height="34"/>
+<rect class="mot" x="-59" y="-1" width="12" height="34"/>
+<!-- battery -->
+<rect class="bat" x="-38" y="-10.5" width="76" height="21" rx="4"/>
+<!-- belly pads -->
+<rect x="-31" y="-15" width="12" height="30" fill="#34495e" fill-opacity=".4" stroke="#34495e" stroke-width=".5"/>
+<rect x="-6" y="-15" width="12" height="30" fill="#e74c3c" fill-opacity=".4" stroke="#e74c3c" stroke-width=".5"/>
+<rect x="19" y="-15" width="12" height="30" fill="#34495e" fill-opacity=".4" stroke="#34495e" stroke-width=".5"/>
+<!-- cockpit outline (rounded trapezoid, keyed) -->
+<path class="ck" d="M-36 -26 H30 Q36 -26 36 -20 V20 Q36 26 30 26 H-30 Q-36 26 -36 20 Z"/>
+<path class="ck" d="M30 -26 L36 -14" />
+<!-- end sensor boards -->
+<rect class="pcb" x="-76" y="-30" width="4" height="60"/><rect class="pcb" x="72" y="-30" width="4" height="60"/>
+<circle class="sen" cx="-74" cy="-24" r="2"/><circle class="sen" cx="-74" cy="24" r="2"/>
+<circle class="sen" cx="74" cy="-24" r="2"/><circle class="sen" cx="74" cy="24" r="2"/>
+<rect x="-77" y="-4" width="6" height="8" fill="#ff9800"/><rect x="71" y="-4" width="6" height="8" fill="#ff9800"/>
+<!-- labels -->
+<text class="t" x="-60" y="-62">右侧履带（电机在车尾）</text>
+<text class="t" x="-60" y="68">左侧履带（电机在车头）</text>
+<text class="s" x="-36" y="-36">底盘板 100×62（车底"肚皮"）</text>
+<text class="s" x="-17" y="2.5">18650</text>
+<text class="t" x="86" y="-40">● 紫：防跌落 ITR8307</text>
+<text class="t" x="86" y="-30">■ 橙：ToF + 红外接收</text>
+<text class="t" x="86" y="-20">两端传感器小板完全相同</text>
+<text class="t" x="86" y="-4">肚皮焊盘：中间＋、两侧－</text>
+<text class="t" x="86" y="6">虚线：驾驶舱，一角切掉防插反</text>
+<text class="t" x="86" y="22">整车绕中心转 180° 后</text>
+<text class="t" x="86" y="32">电机、电池、焊盘、传感器位置不变</text>
+</svg>

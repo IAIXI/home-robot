@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -190 400 215" width="800" height="430" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<style>
+.t{font-size:7px;fill:#171717}.s{font-size:5.6px;fill:#555}
+.dim{stroke:#888;stroke-width:.5;fill:none}
+.trk{fill:#555;stroke:#333;stroke-width:.8}
+.hull{fill:#6b8e3e;fill-opacity:.35;stroke:#3c5a1e;stroke-width:.9}
+.w{fill:#f7f7f2;stroke:#333;stroke-width:.9}
+.k{fill:#222}
+.p{fill:#fff;stroke:#777;stroke-width:.6}
+.pcb{fill:#2e7d32;fill-opacity:.55;stroke:#1b5e20;stroke-width:.5}
+.bat{fill:#1e88e5;fill-opacity:.35;stroke:#1565c0;stroke-width:.6}
+.mag{fill:#e6a700}
+.red{fill:#e74c3c}
+</style>
+<rect x="-120" y="-190" width="400" height="215" fill="#fff"/>
+<!-- table -->
+<line x1="-115" y1="0" x2="120" y2="0" stroke="#c0392b" stroke-width="1"/>
+<!-- tracks z0-38, length 140 -->
+<rect class="trk" x="-70" y="-38" width="140" height="38" rx="17"/>
+<circle class="p" cx="-53" cy="-19" r="15"/><circle class="p" cx="53" cy="-19" r="15"/>
+<circle class="p" cx="-18" cy="-7" r="6"/><circle class="p" cx="18" cy="-7" r="6"/>
+<!-- motors (one each end, 180deg symmetric) -->
+<rect x="-59" y="-25" width="12" height="12" fill="#999" stroke="#555" stroke-width=".5"/>
+<rect x="47" y="-25" width="12" height="12" fill="#999" stroke="#555" stroke-width=".5"/>
+<!-- chassis board belly z 8-9.6 -->
+<rect class="pcb" x="-50" y="-9.6" width="100" height="1.6"/>
+<rect class="red" x="-6" y="-8" width="12" height="1.2"/>
+<rect x="-31" y="-8" width="12" height="1.2" fill="#34495e"/><rect x="19" y="-8" width="12" height="1.2" fill="#34495e"/>
+<!-- battery -->
+<rect class="bat" x="-38" y="-32" width="76" height="21" rx="9"/>
+<!-- hull -->
+<path class="hull" d="M-72 -38 H-36 V-40 H36 V-38 H72 V-55 H-72 Z"/>
+<!-- end sensor boards -->
+<rect class="pcb" x="-76" y="-36" width="3" height="30"/><rect class="pcb" x="73" y="-36" width="3" height="30"/>
+<!-- cockpit recess -->
+<rect x="-36" y="-55" width="72" height="15" fill="#fff" stroke="#3c5a1e" stroke-width=".6" stroke-dasharray="2 1.5"/>
+<!-- magnetic pogo -->
+<rect class="mag" x="-14" y="-42" width="28" height="3"/>
+<!-- panda body z40-95 -->
+<path class="w" d="M-34 -40 H34 V-60 Q38 -95 0 -97 Q-38 -95 -34 -60 Z"/>
+<ellipse class="k" cx="-34" cy="-70" rx="9" ry="16"/><ellipse class="k" cx="34" cy="-70" rx="9" ry="16"/>
+<!-- speaker -->
+<rect class="p" x="-14" y="-78" width="28" height="22" rx="3"/>
+<!-- head z95-155 -->
+<ellipse class="w" cx="0" cy="-125" rx="45" ry="31"/>
+<!-- dev board 64x36 behind screen -->
+<rect class="pcb" x="-32" y="-143" width="64" height="36"/>
+<rect x="-24" y="-142" width="48" height="34" fill="#0d1b2a"/>
+<!-- nose camera -->
+<ellipse class="k" cx="0" cy="-99" rx="6" ry="4"/>
+<!-- ears -->
+<circle class="k" cx="-32" cy="-157" r="11"/><circle class="k" cx="32" cy="-157" r="11"/>
+<!-- dims -->
+<line class="dim" x1="-92" y1="0" x2="-92" y2="-168"/><line class="dim" x1="-96" y1="-168" x2="-88" y2="-168"/>
+<text class="t" x="-118" y="-82">≤170</text>
+<line class="dim" x1="-70" y1="14" x2="70" y2="14"/><text class="s" x="-22" y="21">坦克长 140（180° 旋转对称）</text>
+<line class="dim" x1="-100" y1="-8" x2="-80" y2="-8"/><text class="s" x="-119" y="-10">离地 8</text>
+<!-- right labels -->
+<g>
+<text class="t" x="82" y="-163">耳朵 155–170</text><text class="s" x="82" y="-156">正式版：麦克风</text>
+<text class="t" x="82" y="-130">头 95–155</text><text class="s" x="82" y="-123">实战派开发板 64×36 + 2 寸屏（脸）</text>
+<text class="t" x="82" y="-100">鼻子</text><text class="s" x="100" y="-100">摄像头开窗</text>
+<text class="t" x="82" y="-75">身体 40–95</text><text class="s" x="82" y="-68">喇叭（肚子）、磁吸 8P 公头</text>
+<text class="t" x="82" y="-50">车身 38–55</text><text class="s" x="82" y="-43">驾驶舱下沉 15、磁吸母座</text>
+<text class="t" x="82" y="-25">履带层 0–38</text><text class="s" x="82" y="-18">N20 两端各一、18650 居中</text>
+<text class="s" x="82" y="-10">底盘板当"肚皮"，背面是充电焊盘</text>
+<text class="s" x="82" y="-2">两端传感器小板：防跌落 ×2、ToF、红外</text>
+</g>
+</svg>

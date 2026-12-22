@@ -10,3 +10,5 @@
 | `elevator-platform-contacts.svg` | 平台俯视图，充电顶针和对称肚皮触点 | 电梯文档、决策 D12 |
 | `panda-concept-v1.svg` | 第一版熊猫造型（履带当黑脚，已放弃） | 决策 D15 |
 | `robot-style-options.svg` | 五种造型方向，最终选 C 熊猫开小坦克 | 决策 D15 |
+| `panda-tank-side.svg` | 熊猫开坦克侧视图，高度分层和零件位置 | 实施方案、决策 D17 |
+| `panda-tank-top.svg` | 坦克俯视图，180° 旋转对称布置 | 实施方案 |
