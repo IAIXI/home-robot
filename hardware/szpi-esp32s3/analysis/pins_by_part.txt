@@ -1,0 +1,805 @@
+== C1 NFM18PC104R1C3D
+     1 IN               $1N14443
+     2 GND              GND
+     3 OUT              VBUS
+== C2 NFM18PC104R1C3D
+     1 IN               $1N14925
+     2 GND              GND
+     3 OUT              VBUS
+== C3 CL05B104KO5NNNC
+     1 1                $1N14443
+     2 2                GND
+== C4 CL05B104KO5NNNC
+     1 1                $1N14925
+     2 2                GND
+== C5 CL05A106MQ5NUNC
+     1 1                3V3
+     2 2                GND
+== C6 CL05B104KO5NNNC
+     1 1                3V3
+     2 2                GND
+== C7 CL05B104KO5NNNC
+     1 1                RESET
+     2 2                GND
+== C8 NFM18PC104R1C3D
+     1 IN               $1N14452
+     2 GND              GND
+     3 OUT              3V3
+== C9 NFM18PC104R1C3D
+     1 IN               $1N14929
+     2 GND              GND
+     3 OUT              3V3
+== C10 CL05B104KO5NNNC
+     1 1                $1N14452
+     2 2                GND
+== C11 CL05B104KO5NNNC
+     1 1                $1N14929
+     2 2                GND
+== C12 CL05B104KO5NNNC
+     1 1                3V3
+     2 2                GND
+== C13 CL05B104KO5NNNC
+     1 1                GND
+     2 2                3V3
+== C14 CL05A106MQ5NUNC
+     1 1                GND
+     2 2                3V3
+== C15 CL05B104KO5NNNC
+     1 1                GND
+     2 2                3V3
+== C16 CL05A106MQ5NUNC
+     1 1                GND
+     2 2                3V3
+== C17 CL05B104KO5NNNC
+     1 1                3V3
+     2 2                GND
+== C18 CL05B104KO5NNNC
+     1 1                GND
+     2 2                3V3
+== C19 0402B104K500NT
+     1 1                GND
+     2 2                3V3
+== C20 CL05A106MQ5NUNC
+     1 1                GND
+     2 2                AU_3V3
+== C21 CL05B104KO5NNNC
+     1 1                AU_3V3
+     2 2                GND
+== C22 0402CG220J500NT
+     1 1                $2N33828
+     2 2                AU_3V3
+== C23 CL05B104KO5NNNC
+     1 1                VBUS
+     2 2                GND
+== C24 CL10A106MA8NRNC
+     1 1                GND
+     2 2                VBUS
+== C25 0402B104K500NT
+     1 1                3V3
+     2 2                GND
+== C26 CL05B104KO5NNNC
+     1 1                3V3
+     2 2                GND
+== C27 CL05B104KO5NNNC
+     1 1                2V8
+     2 2                GND
+== C28 CL05A106MQ5NUNC
+     1 1                GND
+     2 2                3V3
+== C29 CL05B104KO5NNNC
+     1 1                3V3
+     2 2                GND
+== C30 0402CG220J500NT
+     1 1                $2N47561
+     2 2                3V3
+== C31 CL05B104KO5NNNC
+     1 1                VBUS
+     2 2                GND
+== C32 CL10A106MA8NRNC
+     1 1                GND
+     2 2                VBUS
+== C33 CL05B104KO5NNNC
+     1 1                GND
+     2 2                2V8
+== C34 CL05A105KA5NQNC
+     1 1                $3N44682
+     2 2                AU_GND
+== C35 CL05A105KA5NQNC
+     1 1                $3N44677
+     2 2                AU_GND
+== C36 CL05A105KA5NQNC
+     1 1                ADC_MIC3P
+     2 2                $3N44790
+== C37 CL05A105KA5NQNC
+     1 1                $3N44557
+     2 2                AU_GND
+== C38 CL05A105KA5NQNC
+     1 1                ADC_MIC3N
+     2 2                $3N44795
+== C39 CL05A105KA5NQNC
+     1 1                $3N44552
+     2 2                AU_GND
+== C40 CL05A105KA5NQNC
+     1 1                $3N44466
+     2 2                AU_GND
+== C41 CL05A105KA5NQNC
+     1 1                $3N44433
+     2 2                AU_GND
+== C42 CL05A105KA5NQNC
+     1 1                AU_GND
+     2 2                $3N2466
+== C43 CL05A105KA5NQNC
+     1 1                ADC_MICBIAS12
+     2 2                AU_GND
+== C44 CL05A105KA5NQNC
+     1 1                AU_GND
+     2 2                $3N2462
+== C45 CL05A105KA5NQNC
+     1 1                AU_GND
+     2 2                $3N2464
+== C46 CL05A105KA5NQNC
+     1 1                $3N2455
+     2 2                $3N2451
+== C47 CL05A105KA5NQNC
+     1 1                $3N2454
+     2 2                $3N2452
+== C48 CL05A105KA5NQNC
+     1 1                $3N44216
+     2 2                AU_GND
+== C49 CL05A105KA5NQNC
+     1 1                $3N44216
+     2 2                AU_GND
+== C50 0402B104K500NT
+     1 1                AU_GND
+     2 2                CODEC_3V3
+== C51 0402B104K500NT
+     1 1                AU_GND
+     2 2                CODEC_3V3
+== C52 CL05A105KA5NQNC
+     1 1                AU_GND
+     2 2                $3N2435
+== C53 0402CG220J500NT
+     1 1                AU_GND
+     2 2                $3N2451
+== C54 0402CG220J500NT
+     1 1                AU_GND
+     2 2                $3N2452
+== C55 CL05A105KA5NQNC
+     1 1                AU_GND
+     2 2                AU_3V3
+== C56 0402B104K500NT
+     1 1                AU_GND
+     2 2                ADC_3V3
+== C57 0402B104K500NT
+     1 1                AU_GND
+     2 2                ADC_3V3
+== C58 CL05A105KA5NQNC
+     1 1                ADC_MIC2N
+     2 2                $3N44127
+== C59 CL05A105KA5NQNC
+     1 1                $3N44013
+     2 2                AU_GND
+== C60 CL05A105KA5NQNC
+     1 1                $3N44017
+     2 2                AU_GND
+== C61 CL05A105KA5NQNC
+     1 1                ADC_MIC2P
+     2 2                $3N44121
+== C62 0402CG220J500NT
+     1 1                AU_GND
+     2 2                IO38_I2S_MCK
+== C63 0402CG220J500NT
+     1 1                AU_GND
+     2 2                IO14_I2S_BCK
+== C64 0402CG220J500NT
+     1 1                AU_GND
+     2 2                IO13_I2S_WS
+== C65 CL05A105KA5NQNC
+     1 1                ADC_MIC1P
+     2 2                $3N43920
+== C66 CL05A105KA5NQNC
+     1 1                ADC_MIC1N
+     2 2                $3N43925
+== C67 0402CG220J500NT
+     1 1                AU_GND
+     2 2                IO38_I2S_MCK
+== C68 0402CG220J500NT
+     1 1                AU_GND
+     2 2                IO14_I2S_BCK
+== C69 0402CG220J500NT
+     1 1                AU_GND
+     2 2                IO13_I2S_WS
+== C70 0402B102K500NT
+     1 1                AU_GND
+     2 2                $3N2427
+== C71 0402B102K500NT
+     1 1                AU_GND
+     2 2                $3N2428
+== C72 CL05B104KO5NNNC
+     1 1                OUTP
+     2 2                $3N2416
+== C73 CL05B104KO5NNNC
+     1 1                OUTN
+     2 2                $3N2417
+== C74 CL05A105KA5NQNC
+     1 1                AU_GND
+     2 2                $3N16346
+== C75 CL10A226MO7JZNC
+     1 1                $3N16346
+     2 2                AU_GND
+== C76 CL10A226MO7JZNC
+     1 1                $3N16346
+     2 2                AU_GND
+== C77 0402CG220J500NT
+     1 1                AU_GND
+     2 2                OUTP
+== C78 0402CG220J500NT
+     1 1                AU_GND
+     2 2                OUTN
+== C79 CL05A105KA5NQNC
+     1 1                AU_GND
+     2 2                $3N2410
+== C80 0402B104K500NT
+     1 1                $3N45324
+     2 2                AU_GND
+== C81 CL05A106MQ5NUNC
+     1 1                AU_GND
+     2 2                $3N45324
+== C82 0402CG220J500NT
+     1 1                AU_GND
+     2 2                $3N45320
+== C83 0402B104K500NT
+     1 1                $3N36391
+     2 2                AU_GND
+== C84 CL05A106MQ5NUNC
+     1 1                AU_GND
+     2 2                $3N36391
+== C85 0402CG220J500NT
+     1 1                AU_GND
+     2 2                $3N2469
+== D1 RCLAMP0521T-ES
+     1 1                IO2_I2C_SCL
+     2 2                GND
+== D2 RCLAMP0521T-ES
+     1 1                IO1_I2C_SDA
+     2 2                GND
+== D3 RCLAMP0521T-ES
+     1 1                IO11
+     2 2                GND
+== D4 RCLAMP0521T-ES
+     1 1                IO10
+     2 2                GND
+== D5 RCLAMP0521T-ES
+     1 1                IO21_SD_DAT0
+     2 2                GND
+== D6 RCLAMP0521T-ES
+     1 1                IO47_SD_CLK
+     2 2                GND
+== D7 RCLAMP0521T-ES
+     1 1                IO48_SD_CMD
+     2 2                GND
+== D8 RCLAMP0521T-ES
+     1 1                $1N65530
+     2 2                GND
+== D9 RCLAMP0521T-ES
+     1 1                $1N65535
+     2 2                GND
+== D10 RCLAMP0521T-ES
+     1 1                $1N65539
+     2 2                GND
+== D11 RCLAMP0521T-ES
+     1 1                GND
+     2 2                USB_D+
+== D12 RCLAMP0521T-ES
+     1 1                GND
+     2 2                $2N8479
+== D13 RCLAMP0521T-ES
+     1 1                GND
+     2 2                USB_D-
+== F1 BSMD0603L-100
+     1 1                VBUS
+     2 2                $2N8479
+== J1 HC-GH-5PWT
+     1 1                IO2_I2C_SCL
+     2 2                IO1_I2C_SDA
+     3 3                GND
+     4 4                $1N14452
+     5 5                $1N14443
+     6 6                GND
+     7 7                GND
+== J2 HC-GH-5PWT
+     1 1                IO11
+     2 2                IO10
+     3 3                GND
+     4 4                $1N14929
+     5 5                $1N14925
+     6 6                GND
+     7 7                GND
+== J3 TF PUSH
+     1 DAT2             $1N65535
+     2 CD/DAT3          $1N65530
+     3 CMD              IO48_SD_CMD
+     4 VDD              3V3
+     5 CLX              IO47_SD_CLK
+     6 VSS              GND
+     7 DAT0             IO21_SD_DAT0
+     8 DAT1             $1N65539
+    10 10               GND
+    11 11               GND
+    12 12               GND
+    13 13               GND
+    CD CD               
+== J4 AFC34-S10FIA-00
+     1 DC               IO39_LCD_DC
+     2 SDA              IO40_LCD_MOSI
+     3 CS               LCD_CS
+     4 RST              RESET
+     5 SCL              IO41_LCD_SCK
+     6 GND              GND
+     7 VDD              3V3
+     8 GND              GND
+     9 BL_A             $2N47466
+    10 BL_K             GND
+    11 11               GND
+    12 12               GND
+== J5 AFC34-S06FIA-00
+     1 VDD              3V3
+     2 EINT             
+     3 SCL              IO2_I2C_SCL
+     4 SDA              IO1_I2C_SDA
+     5 RESET            RESET
+     6 GND              GND
+     7 7                GND
+     8 8                GND
+== J6 AXK724147G
+     1 1                
+     2 2                GND
+     3 3                IO1_I2C_SDA
+     4 4                
+     5 5                IO2_I2C_SCL
+     6 6                RESET
+     7 7                IO3_DVP_VSYNC
+     8 8                DVP_PWDN
+     9 9                IO46_DVP_HREF
+    10 10               
+    11 11               2V8
+    12 12               IO9_DVP_D7
+    13 13               IO5_DVP_XCLK
+    14 14               IO4_DVP_D6
+    15 15               GND
+    16 16               IO6_DVP_D5
+    17 17               IO7_DVP_PCLK
+    18 18               IO15_DVP_D4
+    19 19               IO16_DVP_D0
+    20 20               IO17_DVP_D3
+    21 21               IO18_DVP_D1
+    22 22               IO8_DVP_D2
+    23 23               
+    24 24               
+== J7 X9821WRS-02-9TSN
+     1 1                $3N2428
+     2 2                $3N2427
+     3 3                GND
+     4 4                GND
+== L1 UPZ1608U221-2R2TF
+     1 1                $2N8466
+     2 2                $2N8479
+== L2 FXLB252012-2R2-M
+     1 1                AU_3V3
+     2 2                $2N33808
+== L3 FXLB252012-2R2-M
+     1 1                3V3
+     2 2                $2N33161
+== MIC1 ZTS6216
+     1 OUT              $3N2469
+     2 GND              $3N44900
+     3 GND              $3N44900
+     4 VDD              $3N36391
+== MIC2 ZTS6216
+     1 OUT              $3N45320
+     2 GND              $3N45338
+     3 GND              $3N45338
+     4 VDD              $3N45324
+== Q1 LMBT3904DW1T1G
+     1 E                RTS
+     2 B                $2N12270
+     3 C                IO0_BOOT
+     4 E                DTR
+     5 B                $2N12271
+     6 C                RESET
+== Q2 SI2301CDS-T1-GE3-ES
+     1 G                $2N47448
+     2 S                $2N47446
+     3 D                $2N47466
+== R1 0402WGF1002TCE
+     1 1                3V3
+     2 2                RESET
+== R2 0402WGF1002TCE
+     1 1                3V3
+     2 2                IO0_BOOT
+== R3 0402WGF1002TCE
+     1 1                GND
+     2 2                IO46_DVP_HREF
+== R4 0402WGF1001TCE
+     1 1                3V3
+     2 2                IO1_I2C_SDA
+== R5 0402WGF1002TCE
+     1 1                3V3
+     2 2                $1N47659
+== R6 0402WGF1001TCE
+     1 1                3V3
+     2 2                IO2_I2C_SCL
+== R7 0402WGF5102TCE
+     1 1                IO21_SD_DAT0
+     2 2                3V3
+== R8 0402WGF5102TCE
+     1 1                IO47_SD_CLK
+     2 2                3V3
+== R9 0402WGF5102TCE
+     1 1                IO48_SD_CMD
+     2 2                3V3
+== R10 0402WGF5102TCE
+     1 1                $1N65530
+     2 2                3V3
+== R11 0402WGF5101TCE
+     1 1                GND
+     2 2                $2N8462
+== R12 0402WGF5101TCE
+     1 1                $2N8463
+     2 2                GND
+== R13 0402WGF1002TCE
+     1 1                $2N12270
+     2 2                DTR
+== R14 0402WGF1002TCE
+     1 1                $2N12271
+     2 2                RTS
+== R15 0402WGF1002TCE
+     1 1                $2N33803
+     2 2                VBUS
+== R16 0402WGF1002TCE
+     1 1                LCD_CS
+     2 2                3V3
+== R17 0402WGF6803TCE
+     1 1                $2N33828
+     2 2                AU_3V3
+== R18 0402WGF1503TCE
+     1 1                GND
+     2 2                $2N33828
+== R19 0402WGF1002TCE
+     1 1                $2N33095
+     2 2                VBUS
+== R20 0402WGF100JTCE
+     1 1                3V3
+     2 2                $2N47446
+== R21 0402WGF1002TCE
+     1 1                IO42_LCD_BL
+     2 2                3V3
+== R22 0402WGF6803TCE
+     1 1                $2N47561
+     2 2                3V3
+== R23 0402WGF1001TCE
+     1 1                IO42_LCD_BL
+     2 2                $2N47448
+== R24 0402WGF1503TCE
+     1 1                GND
+     2 2                $2N47561
+== R25 0402WGF1002TCE
+     1 1                DVP_PWDN
+     2 2                3V3
+== R26 0402WGF1002TCE
+     1 1                $3N39755
+     2 2                ADC_3V3
+== R27 0402WGF1002TCE
+     1 1                $3N39760
+     2 2                AU_GND
+== R28 0402WGF0000TCE
+     1 1                AU_3V3
+     2 2                CODEC_3V3
+== R29 0402WGF0000TCE
+     1 1                $3N2454
+     2 2                OUTN
+== R30 0402WGF0000TCE
+     1 1                $3N44216
+     2 2                ADC_3V3
+== R31 0402WGF0000TCE
+     1 1                $3N2455
+     2 2                OUTP
+== R32 0402WGF0000TCE
+     1 1                CODEC_3V3
+     2 2                $3N2435
+== R33 0402WGF0000TCE
+     1 1                AU_3V3
+     2 2                ADC_3V3
+== R34 0402WGF0000TCE
+     1 1                OUTP
+     2 2                ADC_MIC3P
+== R35 0402WGF0000TCE
+     1 1                OUTN
+     2 2                ADC_MIC3N
+== R36 0402WGF510JTCE
+     1 1                IO12_I2S_DI
+     2 2                $3N50544
+== R37 0402WGF0000TCE
+     1 1                IO12_I2S_DI
+     2 2                $3N50539
+== R38 0402WGF0000TCE
+     1 1                AU_GND
+     2 2                GND
+== R39 0402WGF0000TCE
+     1 1                $3N2422
+     2 2                $3N2428
+== R40 0402WGF1002TCE
+     1 1                PA_EN
+     2 2                AU_GND
+== R41 0402WGF0000TCE
+     1 1                $3N2423
+     2 2                $3N2427
+== R42 0402WGF1003TCE
+     1 1                $3N2406
+     2 2                $3N2416
+== R43 0402WGF1003TCE
+     1 1                $3N2407
+     2 2                $3N2417
+== R44 0402WGF0000TCE
+     1 1                $3N16346
+     2 2                VBUS
+== R45 0402WGF0000TCE
+     1 1                ADC_MIC2P
+     2 2                $3N45320
+== R46 0402WGF0000TCE
+     1 1                ADC_MIC2N
+     2 2                $3N45338
+== R47 0402WGF0000TCE
+     1 1                $3N45324
+     2 2                ADC_MICBIAS12
+== R48 0402WGF0000TCE
+     1 1                AU_GND
+     2 2                $3N45338
+== R49 0402WGF0000TCE
+     1 1                ADC_MIC1P
+     2 2                $3N2469
+== R50 0402WGF0000TCE
+     1 1                ADC_MIC1N
+     2 2                $3N44900
+== R51 0402WGF0000TCE
+     1 1                $3N36391
+     2 2                ADC_MICBIAS12
+== R52 0402WGF0000TCE
+     1 1                AU_GND
+     2 2                $3N44900
+== SW1 TS-1010-C-A
+     1 1                GND
+     2 2                RESET
+     3 3                GND
+     4 4                GND
+== SW2 TS-1010-C-A
+     1 1                IO0_BOOT
+     2 2                GND
+     3 3                GND
+     4 4                GND
+== U1 ESP32-S3-WROOM-1-N16R8
+     1 GND              GND
+     2 3V3              3V3
+     3 EN               RESET
+     4 IO4              IO4_DVP_D6
+     5 IO5              IO5_DVP_XCLK
+     6 IO6              IO6_DVP_D5
+     7 IO7              IO7_DVP_PCLK
+     8 IO15             IO15_DVP_D4
+     9 IO16             IO16_DVP_D0
+    10 IO17             IO17_DVP_D3
+    11 IO18             IO18_DVP_D1
+    12 IO8              IO8_DVP_D2
+    13 IO19             IO19_USB_D-
+    14 IO20             IO20_USB_D+
+    15 IO3              IO3_DVP_VSYNC
+    16 IO46             IO46_DVP_HREF
+    17 IO9              IO9_DVP_D7
+    18 IO10             IO10
+    19 IO11             IO11
+    20 IO12             IO12_I2S_DI
+    21 IO13             IO13_I2S_WS
+    22 IO14             IO14_I2S_BCK
+    23 IO21             IO21_SD_DAT0
+    24 IO47             IO47_SD_CLK
+    25 IO48             IO48_SD_CMD
+    26 IO45             IO45_I2S_DO
+    27 IO0              IO0_BOOT
+    28 IO35             
+    29 IO36             
+    30 IO37             
+    31 IO38             IO38_I2S_MCK
+    32 IO39             IO39_LCD_DC
+    33 IO40             IO40_LCD_MOSI
+    34 IO41             IO41_LCD_SCK
+    35 IO42             IO42_LCD_BL
+    36 RXD0             U0RXD
+    37 TXD0             U0TXD
+    38 IO2              IO2_I2C_SCL
+    39 IO1              IO1_I2C_SDA
+    40 GND              GND
+    41 GND              GND
+  e125                  GND
+  e126                  GND
+  e127                  GND
+  e128                  GND
+  e129                  GND
+  e130                  GND
+  e131                  GND
+  e132                  GND
+  e133                  GND
+  e134                  GND
+  e135                  GND
+  e136                  GND
+== U2 PCA9557PW,118
+     1 SCL              IO2_I2C_SCL
+     2 SDA              IO1_I2C_SDA
+     3 A0               $1N47659
+     4 A1               GND
+     5 A2               GND
+     6 IO0              LCD_CS
+     7 IO1              PA_EN
+     8 VSS              GND
+     9 IO2              DVP_PWDN
+    10 IO3              
+    11 IO4              
+    12 IO5              
+    13 IO6              
+    14 IO7              
+    15 RESET#           RESET
+    16 VDD              3V3
+== U3 QMI8658A
+     1 SDO/SA0          
+     2 SDX              GND
+     3 SCX              GND
+     4 INT1             
+     5 VDDIO            3V3
+     6 GND              GND
+     7 GND              GND
+     8 VDD              3V3
+     9 INT2             
+    10 CS-AUX           
+    11 SDO-AUX          
+    12 CS               3V3
+    13 SCL              IO2_I2C_SCL
+    14 SDA              IO1_I2C_SDA
+== U4 CH340K
+     1 UD+              CH340_D+
+     2 UD-              CH340_D-
+     3 GND              GND
+     4 DTR#             DTR
+     5 CTS#             
+     6 RTS#             RTS
+     7 VCC              3V3
+     8 TXD              U0RXD
+     9 RXD              U0TXD
+    10 V3               3V3
+    11 GND              GND
+== U5 CH334F
+     1 OVCUR            
+     2 NC.              
+     3 XO               $2N36848
+     4 XI               $2N36860
+     5 DM4              CH340_D-
+     6 DP4              CH340_D+
+     7 DM3              IO19_USB_D-
+     8 DP3              IO20_USB_D+
+     9 DM2              
+    10 DP2              
+    11 DM1              
+    12 DP1              
+    13 LED3/SCL         
+    14 DMU              USB_D-
+    15 DPU              USB_D+
+    16 RESET/CDP        
+    17 NC               
+    18 PSELF            
+    19 V5               3V3
+    20 VDD33            3V3
+    21 LED4/SDA         
+    22 LED1             
+    23 LED2             
+    24 PWREN            
+    25 GND              GND
+== U6 SY8088AAC
+     1 EN               $2N33803
+     2 GND              GND
+     3 LX               $2N33808
+     4 IN               VBUS
+     5 FB               $2N33828
+== U7 ME6211C28M5G-N
+     1 VIN              3V3
+     2 VSS              GND
+     3 CE               3V3
+     4 NC               
+     5 VOUT             2V8
+== U8 SY8088AAC
+     1 EN               $2N33095
+     2 GND              GND
+     3 LX               $2N33161
+     4 IN               VBUS
+     5 FB               $2N47561
+== U9 ES8311
+     1 CCLK             IO2_I2C_SCL
+     2 MCLK             IO38_I2S_MCK
+     3 PVDD             CODEC_3V3
+     4 DVDD             CODEC_3V3
+     5 DGND             AU_GND
+     6 SCLK/DMIC_SCL    IO14_I2S_BCK
+     7 ASDOUT           
+     8 LRCK             IO13_I2S_WS
+     9 DSDIN            IO45_I2S_DO
+    10 AGND             AU_GND
+    11 AVDD             $3N2435
+    12 OUTP             $3N2451
+    13 OUTN             $3N2452
+    14 DACVREF          $3N2464
+    15 ADCVREF          $3N2462
+    16 VMID             $3N2466
+    17 MIC1N            
+    18 MIC1P/DMIC_SDA   
+    19 CDATA            IO1_I2C_SDA
+    20 CE               AU_GND
+    21 EP               AU_GND
+== U10 ES7210
+     1 AD0              $3N39755
+     2 AD1              $3N39760
+     3 CDATA            IO1_I2C_SDA
+     4 CCLK             IO2_I2C_SCL
+     5 MCLK             IO38_I2S_MCK
+     6 VDDP             ADC_3V3
+     7 VDDD             ADC_3V3
+     8 GNDD             AU_GND
+     9 SCLK             IO14_I2S_BCK
+    10 LRCK             IO13_I2S_WS
+    11 SDOUT1/TDMOUT    $3N50544
+    12 SDOUT2/TDMIN     $3N50539
+    13 INT              
+    14 DMIC_CLK         
+    15 MIC1N            $3N43925
+    16 MIC1P            $3N43920
+    17 REFP12           $3N44013
+    18 REFQ12           $3N44017
+    19 MIC2P            $3N44121
+    20 MIC2N            $3N44127
+    21 GNDA             AU_GND
+    22 VDDA             $3N44216
+    23 VDDM             $3N44216
+    24 MICBIAS12        ADC_MICBIAS12
+    25 REFQM            $3N44433
+    26 MICBIAS34        $3N44466
+    27 MIC4N            $3N44552
+    28 MIC4P            $3N44557
+    29 REFP34           $3N44677
+    30 REFQ34           $3N44682
+    31 MIC3P            $3N44790
+    32 MIC3N            $3N44795
+    33 EP               AU_GND
+== U11 NS4150B
+     1 CTRL             PA_EN
+     2 Bypass           $3N2410
+     3 INP              $3N2406
+     4 INN              $3N2407
+     5 VON              $3N2423
+     6 VCC              $3N16346
+     7 GND              AU_GND
+     8 VoP              $3N2422
+== USB1 TYPEC-304-ACP16
+    A5 CC1              $2N8462
+    A6 D+               USB_D+
+    A7 D-               USB_D-
+    A8 SBU1             
+    B5 CC2              $2N8463
+    B6 D+               USB_D+
+    B7 D-               USB_D-
+    B8 SBU2             
+    EP EP               GND
+  A4B9 VBUS             $2N8466
+  B4A9 VBUS             $2N8466
+  A1B12 GND              GND
+  B1A12 GND              GND
+== X1 X322512MSB4SI
+     1 OSC1             $2N36860
+     2 GND              GND
+     3 OSC2             $2N36848
+     4 GND              GND
