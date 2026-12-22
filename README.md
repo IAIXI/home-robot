@@ -15,6 +15,8 @@
 
 **整体方案（2026-12-21 起以此为准）**：[`docs/robot-system-design-v2.0.md`](docs/robot-system-design-v2.0.md)——桌面履带机器人 + 屏幕表情 + 摄像头 + 电梯充电座。下面列出的 T0 文档里关于尺寸、屏幕、电池、回充的旧设定已被它取代。
 
+**方案演进记录**：[`docs/design-decisions-2026-12.md`](docs/design-decisions-2026-12.md)——每一步讨论的选项、决定和原因，包括被推翻的方案。
+
 请先填写 [`docs/hardware-inventory.md`](docs/hardware-inventory.md)，确认现有开发板和工具，再决定第一批采购。
 
 当前操作说明：

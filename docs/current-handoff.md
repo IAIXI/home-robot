@@ -14,6 +14,8 @@
 - 控制协议和固件架构蓝图已建立；
 - 现场采集脚本已验证可以运行。
 
+> **2026-12-22 更新**：路线已调整为桌面熊猫坦克机器人 + 电梯充电座，以 [`robot-system-design-v2.0.md`](robot-system-design-v2.0.md) 为准，决策过程见 [`design-decisions-2026-12.md`](design-decisions-2026-12.md)。下面的旧内容仅作历史参考。
+
 ## 当前阶段
 
 ```text
