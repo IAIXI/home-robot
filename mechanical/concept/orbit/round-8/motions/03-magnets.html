@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>艾克斯 · B 版磁互动</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: var(--foreground, #152823);
+      background: var(--background, #fff);
+      font: 14px/1.55 var(--font-sans, system-ui);
+    }
+    button {
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: var(--radius, 9px);
+      color: inherit;
+      background: var(--background, #fff);
+      border: 1px solid var(--border, #cedad6);
+    }
+    button:hover {
+      background: var(--accent, #eef4f0);
+      color: var(--accent-foreground, #1d4639);
+    }
+    button[aria-pressed='true'],
+    #play {
+      background: var(--primary, #173d33);
+      color: var(--primary-foreground, #fff);
+      border-color: transparent;
+    }
+    header,
+    nav {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      margin-bottom: 10px;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    #play {
+      min-width: 74px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 50% 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      background: linear-gradient(125deg, #f5f8f6, #e5eeea);
+      border-radius: var(--radius, 9px);
+      font-family: system-ui;
+    }
+    svg text {
+      fill: #39534b;
+      font-weight: 550;
+    }
+    #time {
+      min-width: 30px;
+      flex: 1;
+      accent-color: #187b58;
+    }
+    aside {
+      padding-right: 0;
+    }
+    #state {
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+    p {
+      margin: 4px 0 0;
+    }
+    p,
+    footer,
+    output {
+      color: var(--muted-foreground, #566b63);
+      font-size: 13px;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    #tip {
+      font-size: 12px;
+      margin-left: auto;
+      color: var(--muted-foreground, #566b63);
+    }
+    @media (max-width: 550px) {
+      main {
+        display: block;
+      }
+      #art {
+        max-height: 255px;
+      }
+      aside {
+        padding: 0;
+        display: grid;
+        grid-template-columns: 41% 1fr;
+        gap: 10px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      #state {
+        font-size: 13px;
+        margin-top: 0;
+      }
+      p {
+        font-size: 12px;
+      }
+      button {
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+      #tip {
+        display: none;
+      }
+      header {
+        gap: 5px;
+      }
+      #play {
+        min-width: 58px;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <button data-i="0">01 叫电梯</button>
+      <button data-i="1">02 喂竹笋</button>
+      <button data-i="2">06 装背包</button>
+      <span id="tip">B · 双舵机</span>
+    </header>
+    <main>
+      <svg id="art" viewBox="-102 -122 204 195" role="img" aria-label="艾克斯捧脸式机械臂和磁互动">
+        <g id="static"></g>
+        <g id="action"></g>
+      </svg>
+      <aside>
+        <svg id="zoom" viewBox="0 0 244 123" role="img" aria-label="磁感应与装配位置局部图"></svg>
+        <div>
+          <div id="state" aria-live="polite"></div>
+          <p id="text"></p>
+        </div>
+      </aside>
+    </main>
+    <nav>
+      <button id="play">播放</button>
+      <input id="time" aria-label="动作进度" type="range" min="0" max="6000" value="3300" />
+      <output id="read"></output>
+      <button id="reset">复位</button>
+    </nav>
+    <footer>点击上方场景自动播放，也可以拖动查看。概念示意，未模拟磁场、承载或实机升降。</footer>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        rad = (a) => (a * Math.PI) / 180,
+        cos = (a) => Math.cos(rad(a)),
+        sin = (a) => Math.sin(rad(a));
+      const pan = (x, y, s, angle = 0) => `<g transform="translate(${x} ${y}) rotate(${angle})">${s}</g>`,
+        circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+        rect = (x, y, w, h, r, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`,
+        line = (x, y, a, b, w, c) =>
+          `<path d="M${x} ${y}L${a} ${b}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
+        path = (d, c) => `<path d="${d}" fill="${c}"/>`;
+      const ink = '#172128',
+        rim = '#38454d',
+        lime = '#a5ee80',
+        mint = '#1c966f',
+        fog = '#607078';
+      // 时间关键帧间采用平滑插值；各方案一侧只有一个可控转轴。
+      function tween(t, k) {
+        let i = k.findIndex((p) => p[0] > t);
+        if (i === -1) return k.at(-1)[1];
+        if (!i) return k[0][1];
+        const [s, a] = k[i - 1],
+          [e, b] = k[i],
+          v = (t - s) / (e - s);
+        return a + (b - a) * v * v * (3 - 2 * v);
+      }
+      const lift = (t) =>
+        tween(t, [
+          [0, 0],
+          [0.7, 0],
+          [2.1, 1],
+          [3.7, 1],
+          [5, 0],
+        ]);
+      // 内嵌 x-v1/B-Panda-light.svg 的原始轮廓，离线保留两处眼斑镂空。
+      const pandaX = (x, y, size) =>
+        `<svg x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" viewBox="0 0 100 100"><path fill="#F2F4F0" fill-rule="evenodd" d="M16 29C6 14 23 4 34 16L50 34L66 16C77 4 94 14 84 29L64 51L83 73Q89 81 80 86Q73 90 67 84L50 65L33 84Q27 90 20 86Q11 81 17 73L36 51Z M23 24Q19 28 25 34L31 40Q37 44 40 39Q42 36 37 31L31 25Q26 20 23 24Z M77 24Q81 28 75 34L69 40Q63 44 60 39Q58 36 63 31L69 25Q74 20 77 24Z"/></svg>`;
+      // 统一外观与观看比例，方便比较手掌相对面部的动作。
+      function base(i) {
+        const grad = (n, a, b) =>
+          `<linearGradient id="${n + i}" x2=".32" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+        let s = `<defs>${grad('shell', '#fff', '#cdd7d8')}${grad('glass', '#26343e', '#0c1218')}${grad('track', '#3c484e', '#11181d')}</defs><ellipse cx="0" cy="60" rx="61" ry="5.2" fill="#172929" opacity=".12"/>`;
+        for (let j of [-1, 1]) {
+          let e =
+            rect(-9, -5, 18, 16, 5, ink) +
+            rect(-7, -3.5, 14, 11, 3, rim) +
+            [-3, 0, 3].map((a) => line(a, -1, a, 2.5, 1.35, a == 3 * j ? lime : ink)).join('');
+          s += pan(j * 31, -105, e, 9 * j);
+          let tr = rect(-10, 2, 20, 58, 6, 'url(#track' + i + ')');
+          for (let m = 5; m < 59; m += 5)
+            tr +=
+              rect(-9.7, m, 19.4, 3.5, 1.2, m < 30 ? '#384348' : '#273137') + line(-8, m, 8, m, 0.45, '#5b6669');
+          s += pan(j * 47, 0, tr);
+        }
+        s +=
+          rect(-38, 2, 76, 53, 8, ink) +
+          rect(-35, 0.5, 70, 8, 4, rim) +
+          path('M-36 8H36L32 27H-32Z', 'url(#track' + i + ')') +
+          rect(-30, 36, 60, 13, 3, '#293339') +
+          rect(-29, 29, 58, 4, 2, '#0f151b');
+        for (let j of [-1, 1])
+          s +=
+            rect(j * 23 - 5, 29.7, 10, 2.6, 1.3, '#e8fff8') +
+            circle(j * 4, 31, 2.2, '#47565c') +
+            circle(j * 4, 31, 1.3, '#0c1922');
+        s +=
+          pandaX(0, 17, 17) +
+          rect(-34, -5, 68, 7, 3, ink) +
+          rect(-33, -2, 66, 2, 1, fog) +
+          rect(-35, -36, 70, 32, 8, 'url(#shell' + i + ')') +
+          rect(-36, -36, 72, 15, 4, ink) +
+          rect(-12, -15, 24, 8, 3, '#263338');
+        s +=
+          `<path d="M-36 -104H36L47 -93V-46L37 -36H-37L-47 -46V-93Z" fill="url(#shell${i})" stroke="#adbcbc" stroke-width=".6"/>` +
+          path('M-34 -100H34L43 -91V-48L35 -40H-35L-43 -48V-91Z', rim) +
+          path('M-33.5 -99H33.5L42 -90.5V-48.5L34.5 -41H-34.5L-42 -48.5V-90.5Z', 'url(#glass' + i + ')') +
+          circle(0, -95, 2.7, '#55606b') +
+          circle(0, -95, 2.2, '#142530') +
+          circle(-0.6, -95.6, 0.7, '#92bfdf');
+        return s;
+      }
+      // 熊掌、关节与两条外露支撑筋；双筋属于同一刚性件。
+      function paw(a, w = 1) {
+        let s =
+          rect(-7, -7, 14, 16, 4, ink) + rect(-6, -6, 12, 12, 4, rim) + rect(-4.6, -0.7, 9.2, 6.5, 3, '#79868a');
+        for (let h = -1; h <= 1; h++)
+          s +=
+            rect(3.9 * h - 1.6, -9 + Math.abs(h), 3.2, 6, 1.5, '#536168') +
+            circle(3.9 * h, -5.8 + Math.abs(h), 1.3, '#99a5a6');
+        return `<g transform="rotate(${a}) scale(${w} 1)">${s}${rect(-3.1, 6.2, 6.2, 1, 1, lime)}</g>`;
+      }
+      const hub = (x, y) =>
+        circle(x, y, 5.6, ink) +
+        circle(x, y, 4, rim) +
+        circle(x, y, 2.3, '#94a0a2') +
+        circle(x, y, 1.2, '#34464c');
+      // 双筋连接同一对轴点，只表现一个刚性臂。
+      function link(x, y, u, v) {
+        return line(x, y, u, v, 8, ink) + line(x, y, u, v, 5, fog) + line(x, y, u, v, 2, ink) + hub(x, y);
+      }
+      const title = (x, y, t, size = 11) => `<text x="${x}" y="${y}" font-size="${size}">${t}</text>`,
+        ring = (x, y, r) =>
+          `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${mint}" stroke-width="1.25"/>`;
+      // B 版肩轴外移，给胸前的笋留空。抬臂时掌背磁铁经过面罩下缘。
+      function arm(j, k, mark) {
+        const a = 216 - 96 * k,
+          x = 38,
+          y = -25,
+          u = x + 19 * cos(a),
+          v = y - 19 * sin(a),
+          s = rect(32, -32, 12, 16, 5, ink) + link(x, y, u, v) + pan(u, v, paw(108 - a));
+        return `<g transform="scale(${j} 1)">${s}${mark ? circle(u + 3 * sin(a - 108), v + 3 * cos(a - 108), 1.7, lime) : ''}</g>`;
+      }
+      // 呼叫反馈与真实升降分开；仅在握手应答后点亮竹节。
+      function shaft(t) {
+        let s = rect(63, -112, 20, 171, 7, '#335647');
+        for (let i = 0; i < 6; i++) {
+          let y = 33 - 28 * i;
+          s +=
+            rect(64, y, 18, 24, 3, '#547969') +
+            rect(68, y + 2, 2.5, 20, 1.2, t > 2.65 + i * 0.15 ? lime : '#8bac99') +
+            rect(61, y - 3, 24, 3, 1, '#233d37');
+        }
+        return s;
+      }
+      const shoot =
+        path('M-6 7Q-6 -5 0 -12Q6 -6 6 7Q0 10 -6 7', '#468360') +
+        path('M0 -12L-2 -3L3 -6Z', '#97c866') +
+        path('M-5 0L-3 -6L5 -1L5 3Z', '#7eb752') +
+        path('M-6 2L6 -2L5 2L-6 6Z', '#aacc71') +
+        path('M-5 4L6 1V7L-5 7Z', '#669b47') +
+        rect(-6, 6, 12, 2, 1, '#d8e4aa');
+      const pack =
+        rect(-20, -12, 40, 25, 6, ink) +
+        rect(-18, -11, 36, 21, 5, rim) +
+        rect(-17, -10, 34, 13, 4, '#55616a') +
+        rect(-15, 3, 30, 1, 1, ink) +
+        rect(-3, 0, 6, 6, 1, ink) +
+        rect(-1.7, 1, 3.4, 2, 0.7, lime) +
+        pandaX(0, -4, 11);
+      // 背包沿导向边落座，展示背部时保留顶部扬声器孔与下部接口。
+      function rear(t) {
+        let s =
+          rect(-36, 7, 72, 44, 6, ink) +
+          rect(-28, 18, 56, 17, 2, rim) +
+          rect(-23, 21, 46, 10, 2, ink) +
+          rect(-42, -98, 84, 56, 9, 'url(#shell0)') +
+          rect(-39, -96, 78, 52, 8, '#e5eae9') +
+          rect(-24, -94, 48, 20, 7, '#d6dcda');
+        for (let x = -16; x <= 16; x += 4) s += line(x, -90, x, -78, 1.8, '#48514f');
+        for (let j of [-1, 1])
+          s +=
+            rect(j * 37 - 6, -32, 12, 20, 5, ink) +
+            hub(j * 37, -23) +
+            rect(j * 16 - 2, -67, 4, 20, 1.7, fog) +
+            circle(j * 10, -55, 3.3, '#99a8a8');
+        s +=
+          rect(-10, -19, 20, 9, 4, rim) + rect(-6, -16, 12, 3, 1.5, '#0f171b') + rect(-4, -15, 8, 1, 1, '#627471');
+        const v = tween(t, [
+          [0.6, 0],
+          [2.4, 1],
+          [4.2, 1],
+          [5.6, 0],
+        ]);
+        s += pan(72 * (1 - v), -56 - 11 * (1 - v), pack);
+        return (
+          s +
+          title(-92, -96, '后视', 6) +
+          line(-52, -86, -21, -86, 0.65, fog) +
+          title(-92, -84, '出音口', 6) +
+          line(-52, -12, -11, -14, 0.65, fog) +
+          title(-92, -10, 'Type-C', 6)
+        );
+      }
+      // 根据动作调节表情和五灯；喂食时熊掌只围拢，不夹持竹笋。
+      function front(t, feed) {
+        const take = feed
+            ? tween(t, [
+                [0.45, 0],
+                [1.6, 1],
+                [4.5, 1],
+                [5.6, 0],
+              ])
+            : 0,
+          chew = feed && t > 1.65 && t < 4.45,
+          raise = lift(t),
+          sm = feed ? take : lift(t - 0.45);
+        let s = feed ? '' : shaft(t);
+        for (let j of [-1, 1]) {
+          let x = j * 16 + (feed ? 0 : 4 * raise),
+            y = -69 + (feed ? 4 * take : 0);
+          s += `<path d="M${x - 4 * sm} ${y - 4 + 6 * sm}Q${x} ${y - 7 * sm} ${x + 4 * sm} ${y + 4 - 2 * sm}" fill="none" stroke="#fcffff" stroke-width="${7 - 4 * sm}" stroke-linecap="round"/>`;
+        }
+        s += chew
+          ? `<ellipse cx="0" cy="-56" rx="${3 + cos(850 * t)}" ry="${2.6 + 1.25 * sin(850 * t)}" fill="white"/>`
+          : `<path d="M-5 -56Q0 -50 5 -56" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round"/>`;
+        for (let j = 0; j < 5; j++)
+          s += rect(
+            j * 4.3 - 9.8,
+            -13,
+            2.5,
+            4,
+            1,
+            feed
+              ? (chew && t >= 1.65 + 0.43 * j) || (!chew && j === 2)
+                ? lime
+                : fog
+              : (t >= 2.65 && t < 5) || j === 2
+                ? lime
+                : fog,
+          );
+        if (feed) {
+          s +=
+            rect(-4, -30, 8, 7, 2, '#3b504c') +
+            circle(0, -26.5, 1.8, '#a3cbb3') +
+            pan(74 * (1 - take), -26 - 13 * (1 - take), shoot, 20 * (1 - take));
+        } else s += ring(29.1, -38.5, 2.1);
+        for (let j of [-1, 1])
+          s += arm(
+            j,
+            feed
+              ? tween(t + (j < 0 ? 0.09 : 0), [
+                  [1.6, 0],
+                  [2.26, 0.4],
+                  [2.86, 0.32],
+                  [3.53, 0.4],
+                  [4.25, 0],
+                ])
+              : j < 0
+                ? 0
+                : raise,
+            !feed && j === 1,
+          );
+        if (!feed && t >= 2.1 && t < 3.7) s += ring(29.1, -38.5, 4.5 + sin(520 * t));
+        return s;
+      }
+      // 局部放大图说明三个独立磁区，不表示感应距离。
+      function inset(i) {
+        if (i === 0)
+          return (
+            rect(39, 18, 55, 86, 12, '#c7d3d0') +
+            rect(83, 22, 12, 58, 3, ink) +
+            rect(82, 82, 10, 10, 2, mint) +
+            rect(114, 58, 39, 48, 10, ink) +
+            rect(116, 82, 8, 10, 2, lime) +
+            rect(144, 70, 14, 26, 6, rim) +
+            line(91, 87, 117, 87, 1.4, mint) +
+            title(12, 114, '下边框霍尔') +
+            line(68, 102, 84, 90, 1, fog) +
+            title(126, 30, '掌背磁铁') +
+            line(129, 34, 120, 80, 1, fog) +
+            title(13, 14, '侧剖', 10)
+          );
+        if (i === 1)
+          return (
+            rect(53, 9, 138, 106, 19, '#dae4e1') +
+            rect(54, 10, 136, 64, 10, ink) +
+            `<g transform="translate(122 52) scale(3)">${shoot}</g>` +
+            pan(71, 52, `<g transform="scale(2.2)">${paw(-72)}</g>`) +
+            pan(173, 52, `<g transform="scale(2.2)">${paw(72)}</g>`) +
+            line(104, 86, 140, 86, 1, mint) +
+            line(104, 82, 104, 90, 1, mint) +
+            line(140, 82, 140, 90, 1, mint) +
+            title(81, 105, '入臂段 12 mm')
+          );
+        return (
+          rect(50, 18, 53, 88, 10, '#c2cfca') +
+          rect(90, 32, 12, 50, 2, fog) +
+          rect(101, 88, 50, 11, 3, rim) +
+          rect(110, 28, 43, 59, 6, ink) +
+          rect(112, 41, 7, 24, 2, lime) +
+          line(97, 53, 113, 53, 1, mint) +
+          line(146, 92, 169, 92, 1, fog) +
+          title(173, 96, '承重托边') +
+          title(121, 19, '磁吸贴合') +
+          line(131, 22, 115, 46, 1, fog) +
+          title(14, 16, '侧剖', 10)
+        );
+      }
+      const notes = [
+        '仅在进站停稳并进入叫梯模式后，掌背磁铁靠近面罩下边框的霍尔开关，底盘才发送请求。',
+        '胸灯上方的磁吸座固定竹笋，独立的霍尔开关识别靠近。熊掌只做抱拢动作，不夹持竹笋。',
+        '背包上的磁铁负责贴紧，导向槽和底托承重。第一版不接电，避开出音口和 Type-C。',
+      ];
+      const stages = [
+        [
+          [0, '进站 · 停稳'],
+          [0.7, '单手举至脸侧'],
+          [2.1, '感应 · 停留 0.4 秒'],
+          [2.5, '发出叫梯请求'],
+          [2.65, '竹节灯逐段回应'],
+          [3.7, '收手 · 等待到位确认'],
+          [5, '呼叫结束 · 不自动升降'],
+        ],
+        [
+          [0, '拿出竹笋'],
+          [0.45, '对准胸前定位点'],
+          [1.6, '感应竹笋 · 双手围拢'],
+          [2.4, '眯眼咀嚼 · 五灯依次亮起'],
+          [4.25, '松开双手'],
+          [4.5, '取下竹笋'],
+          [5.6, '恢复待机'],
+        ],
+        [
+          [0, '对准导向槽'],
+          [0.6, '手动装上背包'],
+          [2.4, '磁吸贴合 · 底托承重'],
+          [4.2, '手动取下'],
+          [5.6, '恢复轻装'],
+        ],
+      ];
+      let scene = 0,
+        ms = 3300,
+        raf = 0,
+        origin = 0;
+      // 根据滑块或动画时钟更新动作、阶段与读数。
+      function draw() {
+        const t = ms / 1000;
+        $('action').innerHTML = scene === 2 ? rear(t) : front(t, scene === 1);
+        $('read').textContent = t.toFixed(1) + ' s';
+        $('time').value = ms;
+        const label = stages[scene].filter(([n]) => n <= t).at(-1)[1];
+        if ($('state').textContent !== label) $('state').textContent = label;
+      }
+      // 时间滑块只控制概念演示，不向机器人发送命令。
+      function pause() {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        $('play').textContent = ms === 6000 ? '重播' : ms ? '继续' : '播放';
+      }
+      function tick(ts) {
+        ms = Math.min(6000, Math.max(0, ts - origin));
+        draw();
+        if (ms >= 6000) pause();
+        else raf = requestAnimationFrame(tick);
+      }
+      function play() {
+        if (raf) {
+          pause();
+          return;
+        }
+        if (ms === 6000 || $('play').textContent === '播放') ms = 0;
+        origin = performance.now() - ms;
+        $('play').textContent = '暂停';
+        raf = requestAnimationFrame(tick);
+      }
+      // 切换交互场景时清理上一段播放状态。
+      function select(i, start) {
+        pause();
+        scene = i;
+        document
+          .querySelectorAll('[data-i]')
+          .forEach((el) => el.setAttribute('aria-pressed', +el.dataset.i === i));
+        $('zoom').innerHTML = inset(i);
+        $('text').textContent = notes[i];
+        $('play').textContent = '播放';
+        if (start) {
+          ms = 0;
+          play();
+        }
+        draw();
+      }
+      $('static').innerHTML = base(0);
+      $('play').onclick = play;
+      $('reset').onclick = () => {
+        ms = 0;
+        pause();
+        draw();
+      };
+      $('time').oninput = () => {
+        ms = +$('time').value;
+        pause();
+        draw();
+      };
+      document.querySelectorAll('[data-i]').forEach((el) => (el.onclick = () => select(+el.dataset.i, true)));
+      select(0, false);
+    </script>
+  </body>
+</html>

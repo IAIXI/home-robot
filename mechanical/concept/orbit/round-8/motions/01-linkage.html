@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>艾克斯 · 双舵机动作试验</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--background, #fff);
+      color: var(--foreground, #172623);
+      font: 13px/1.6 var(--font-sans, system-ui);
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border, #d4dedb);
+      background: var(--background, #fff);
+      color: var(--foreground, #172623);
+      border-radius: var(--radius, 8px);
+      padding: 5px 12px;
+    }
+    button:hover {
+      background: var(--accent, #f1f4f3);
+      color: var(--accent-foreground, #142c26);
+    }
+    button[aria-pressed='true'],
+    #play {
+      color: var(--primary-foreground, #fff);
+      background: var(--primary, #183e33);
+      border-color: transparent;
+    }
+    header,
+    .group,
+    .bar {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    input {
+      accent-color: #258566;
+    }
+    input[type='range'] {
+      width: 100%;
+      min-width: 70px;
+      flex: 1;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius, 9px);
+      font-family: system-ui;
+    }
+    svg text {
+      fill: #364944;
+    }
+    svg .num {
+      font-weight: 600;
+      fill: #0c7656;
+    }
+    section {
+      margin-top: 10px;
+    }
+    small,
+    footer {
+      font-size: 12px;
+      color: var(--muted-foreground, #677572);
+    }
+    footer {
+      margin-top: 6px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--muted-foreground, #677572);
+    }
+    details {
+      margin-top: 7px;
+    }
+    p {
+      margin: 6px 0;
+    }
+    table {
+      width: 100%;
+      font: inherit;
+      border-collapse: collapse;
+    }
+    td,
+    th {
+      text-align: left;
+      border-bottom: 1px solid var(--border, #d8e2df);
+      padding: 4px 5px;
+    }
+    output {
+      min-width: 36px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar {
+      margin-top: 5px;
+    }
+    .bar button {
+      font-size: 12px;
+    }
+    button {
+      touch-action: manipulation;
+    }
+    @media (max-width: 500px) {
+      body {
+        font-size: 12px;
+      }
+      button {
+        padding: 4px 7px;
+      }
+      header,
+      .group {
+        gap: 4px;
+      }
+    }
+  </style>
+  <body>
+    <main>
+      <header>
+        <div class="group">
+          <button id="four" aria-pressed="true">四杆联动</button>
+          <button id="single" aria-pressed="false">整臂直驱</button>
+        </div>
+        <label>
+          <input type="checkbox" id="both" />
+          双手一起举
+        </label>
+      </header>
+      <svg viewBox="0 0 760 354" role="img" aria-label="机器人上身正视和侧面四杆运动，显示掌垫中心与面罩的距离">
+        <defs>
+          <linearGradient id="body" x2="0" y2="1">
+            <stop stop-color="#fff" />
+            <stop offset="1" stop-color="#e0e6e4" />
+          </linearGradient>
+          <linearGradient id="lens" x2=".5" y2="1">
+            <stop stop-color="#283538" />
+            <stop offset="1" stop-color="#10191c" />
+          </linearGradient>
+          <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse" x="534" y="285">
+            <path d="M27 0H0V27" fill="none" stroke="#e1e9e6" stroke-width="1" />
+          </pattern>
+          <g id="ear">
+            <rect x="-23" y="-12" width="46" height="35" rx="10" fill="#222a2c" />
+            <path d="M-10 -6V4 M0 -6V4 M10 -6V4" stroke="#475153" stroke-linecap="round" stroke-width="3.4" />
+            <path d="M-10 -6V4" stroke="#a7da79" stroke-linecap="round" stroke-width="3.4" />
+          </g>
+        </defs>
+        <rect width="760" height="354" fill="#f1f5f3" />
+        <rect x="366" y="38" width="388" height="257" fill="url(#grid)" />
+        <path d="M363 16V338" stroke="#cddad5" />
+        <g font-size="14" font-weight="600">
+          <text x="17" y="24">
+            正面 ·
+            <tspan id="mode">单手</tspan>
+          </text>
+          <text x="382" y="24">侧面 · 朝右为前</text>
+        </g>
+        <text x="735" y="24" text-anchor="end" font-size="13" fill="#6a7c75">单位 mm</text>
+        <g transform="translate(180 285) scale(2.17)">
+          <rect x="-33" y="-5" width="66" height="5" rx="2" fill="#455052" />
+          <rect x="-35" y="-9" width="70" height="7" rx="2" fill="#20282b" />
+          <rect
+            x="-34"
+            y="-36"
+            width="68"
+            height="30"
+            rx="5"
+            fill="url(#body)"
+            stroke="#b3bfbd"
+            stroke-width=".45"
+          />
+          <rect x="-34" y="-36" width="68" height="14" rx="2" fill="#222b2e" />
+          <rect x="-16" y="-20.5" width="32" height="10" rx="3.5" fill="#263032" />
+          <g stroke-width="3" stroke-linecap="round">
+            <path d="M-11 -16.3v1.6 M-5.5 -16.3v1.6 M5.5 -16.3v1.6 M11 -16.3v1.6" stroke="#526260" />
+            <path d="M0 -16.3v1.6" stroke="#a4f58d" />
+          </g>
+          <use href="#ear" transform="translate(-32 -104.5) rotate(-8) scale(.45)" />
+          <use href="#ear" transform="translate(32 -104.5) rotate(8) scale(-.45 .45)" />
+          <path
+            d="M-36 -104H36L47 -93V-46L37 -36H-37L-47 -46V-93Z"
+            fill="url(#body)"
+            stroke="#a7b4b2"
+            stroke-width=".55"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M-33 -99H33L42 -90V-49L34 -41H-34L-42 -49V-90Z"
+            fill="url(#lens)"
+            stroke="#344144"
+            stroke-width="1.1"
+          />
+          <circle cy="-94" r="2.3" fill="#254055" stroke="#617782" stroke-width=".7" />
+          <circle cx="-.9" cy="-94.8" r=".55" fill="white" />
+          <g id="eyes" stroke="white" stroke-width="6.8" stroke-linecap="round">
+            <path d="M-16 -73v7 M16 -73v7" />
+          </g>
+          <path
+            id="smile"
+            d="M-5 -58q5 5 10 0"
+            stroke="white"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </g>
+        <g id="fa"></g>
+        <g transform="translate(534 285) scale(2.7 -2.7)" stroke-linejoin="round">
+          <path d="M-36 40L-32 36H32L36 40V79H-36Z" fill="#e3eae8" stroke="#b2c1be" stroke-width=".55" />
+          <path d="M-36 79H36" stroke="#f1f5f3" stroke-width="1.4" />
+          <rect x="-12" y="36" width="10" height="42" fill="#c6d1cd" />
+          <rect x="33.4" y="42" width="2.6" height="36" rx="1" fill="#8d9c9a" />
+          <rect x="-33" y="6" width="66" height="30" rx="4" fill="#d8e1de" stroke="#b5c6c0" stroke-width=".5" />
+          <rect x="-33" width="66" height="6" rx="2" fill="#b4c4bf" />
+          <path d="M36 0V82" stroke="#829792" stroke-dasharray="2 1.5" stroke-width=".5" />
+        </g>
+        <text x="635" y="54" font-size="12">面罩前沿</text>
+        <path d="M15 285H347 M376 285H743" stroke="#9baba6" />
+        <g id="sa"></g>
+        <g font-size="13">
+          <text x="180" y="309" text-anchor="middle" id="poseName">举掌</text>
+          <text x="180" y="332" text-anchor="middle" class="num" id="height" />
+          <text x="384" y="309" id="angle" />
+          <text x="384" y="332" class="num" id="reach" />
+        </g>
+      </svg>
+      <section>
+        <div class="bar">
+          <button id="play">播放动作</button>
+          <input type="range" min="0" max="950" value="950" step="1" aria-label="动作进度" id="pos" />
+          <output id="progress">100%</output>
+        </div>
+        <div class="bar">
+          <button data-t="0">收臂</button>
+          <button data-t="65">向前伸</button>
+          <button data-t="90">打招呼</button>
+          <button data-t="95">举掌</button>
+        </div>
+      </section>
+      <footer>
+        掌边的绿点是掌垫中心，绿色虚线是它的运动轨迹。切换方案时保持前臂角度一致。只比较运动，不代表装配已经通过。
+      </footer>
+      <details>
+        <summary>查看连杆尺寸和验证边界</summary>
+        <p>
+          假设两颗舵机分置胸内，左、右镜像。侧视以可拆上身的底面中心为原点，X 朝前，Z 朝上。肩轴 A = (9,
+          26)，固定副轴 D = (19, 25)，收臂肘轴 E = (−5, 15)，前臂上的连杆孔 F = (15,
+          13)。本版为新样架，不沿用旧版的肩、肘轴心。
+        </p>
+        <table>
+          <tr>
+            <th>四杆轴距</th>
+            <th>长度 mm</th>
+            <th>功能</th>
+          </tr>
+          <tr>
+            <td>A–D</td>
+            <td>10.05</td>
+            <td>固定在胸侧</td>
+          </tr>
+          <tr>
+            <td>A–E</td>
+            <td>17.80</td>
+            <td>舵机驱动上臂</td>
+          </tr>
+          <tr>
+            <td>D–F</td>
+            <td>12.65</td>
+            <td>被动短杆</td>
+          </tr>
+          <tr>
+            <td>E–F</td>
+            <td>20.10</td>
+            <td>前臂上两孔</td>
+          </tr>
+        </table>
+        <p>
+          肘轴到掌根中心 32，熊掌占位从 30 到 54，长 24、横宽 10、厚 8，掌垫中心位于前臂局部坐标 (42,
+          −4)。刚性直驱对照组锁定肘角，整臂绕同一肩轴转动。
+        </p>
+        <p>
+          左右各有 26 mm 横向预算。建议活动件错层，前臂和熊掌放在距中线 49–59 mm 处，头壳半宽按 47 mm
+          算。头部饰板、轴、螺丝、线束、打印误差和碰撞未验证。图中上身独立展示，不代表整机通过电梯尺寸检查。
+        </p>
+      </details>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        A = [9, 26],
+        D = [19, 25],
+        E0 = [-5, 15];
+      let four = true,
+        raf = 0;
+      const add = ([x, y], [a, b]) => [x + a, y + b],
+        turn = ([x, y], v) => [x * Math.cos(v) - y * Math.sin(v), x * Math.sin(v) + y * Math.cos(v)];
+      // 舵机转角驱动上臂，取连杆两圆交点中与初始姿态相同的装配支路。
+      function pose(t) {
+        let E = add(A, turn([-14, -11], (t * Math.PI) / 180)),
+          dx = D[0] - E[0],
+          dy = D[1] - E[1],
+          L = Math.hypot(dx, dy),
+          q = (L * L + 404 - 160) / (2 * L),
+          h = Math.sqrt(404 - q * q);
+        let F = add(E, [(dx * q + dy * h) / L, (dy * q - dx * h) / L]);
+        const v = Math.atan2(F[1] - E[1], F[0] - E[0]) + Math.atan2(2, 20);
+        if (!four) E = add(A, turn([-14, -11], v));
+        const at = (x, y) => add(E, turn([x, y], v));
+        return { E, F, v, at, P: at(42, -4) };
+      }
+      const side = ([x, z]) => [534 + x * 2.7, 285 - z * 2.7],
+        front = (s, y, z) => [180 + s * y * 2.17, 285 - z * 2.17];
+      const seg = (a, b, w, c) =>
+          `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-linecap="round" stroke-width="${w}"/>`,
+        pt = (p, r, c) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}"/>`,
+        joint = (p, r, col) => pt(p, r, '#202b2e') + pt(p, r * 0.73, '#45575b') + pt(p, r * 0.37, col);
+      // 按相同前臂角度绘制两套机构；正面只反映真实升降，不添加侧向挥手。
+      function render() {
+        const t = +$('pos').value / 10,
+          o = pose(t),
+          { E, F, v, P, at } = o;
+        let track = Array.from({ length: 96 }, (_, k) => side(pose(k).P).join(',')).join(' ');
+        let s = `<polyline points="${track}" stroke="#318669" opacity=".85" fill="none" stroke-width="1.8" stroke-dasharray="3 4"/>`;
+        s += seg(side(A), side(E), 14, '#29383c') + seg(side(A), side(E), 5, '#46555a');
+        if (four) s += seg(side(D), side(F), 10, '#167959') + joint(side(D), 7.5, '#a8e2a3');
+        s += joint(side(A), 13, '#a8da72');
+        for (let j of [-2, 2]) s += seg(side(at(0, j)), side(at(33, j)), 5.5, '#35484b');
+        s += joint(side(E), 12, '#b3c4bd');
+        if (four) s += joint(side(F), 7.3, '#a6d885');
+        s +=
+          `<g transform="translate(${side(E).join(' ')}) rotate(${(-v * 180) / Math.PI}) scale(2.7)"><rect x="30" y="-4" width="24" height="8" rx="2.2" fill="#192328"/><rect x="33" y="-3" width="1.5" height="5" rx=".7" fill="#95cb75"/><path d="M38 3H46 M48 3H51" stroke="#687a76" stroke-width="1.6" stroke-linecap="round"/></g>` +
+          pt(side(P), 5.3, '#fff') +
+          pt(side(P), 3.5, '#0b966c');
+        $('sa').innerHTML = s;
+        let f = '';
+        for (let j of [-1, 1]) {
+          const { E, F, at, v } = pose(j === 1 || $('both').checked ? t : 0),
+            p = (y, z) => front(j, y, z);
+          f +=
+            seg(p(36, 26), p(41, 26), 20, '#20292a') +
+            seg(p(39, 26), p(39, E[1]), 11, '#222c2e') +
+            seg(p(37, E[1]), p(54, E[1]), 11, '#2d383a');
+          if (four) f += seg(p(44, 25), p(44, F[1]), 8, '#22684d') + seg(p(44, F[1]), p(54, F[1]), 7, '#3b4a4e');
+          f +=
+            seg(p(54, E[1]), p(54, at(32, 0)[1]), 10, '#263033') +
+            seg(p(54, E[1]), p(54, at(32, 0)[1]), 3, '#607073');
+          let a = p(54, at(42, 0)[1]),
+            h = 2.17 * (24 * Math.sin(v) + 8 * Math.cos(v));
+          f += `<g transform="translate(${a.join(' ')})"><rect x="-10.85" y="${-h / 2}" width="21.7" height="${h}" rx="6" fill="#182326"/><g opacity="${Math.sin(v)}" fill="#677874"><ellipse cy="${h * 0.08}" rx="6.7" ry="${h * 0.17}"/>${[-6, 0, 6].map((x) => `<ellipse cx="${x}" cy="${-h * 0.21 + Math.abs(x) / 2}" rx="2.3" ry="${h * 0.075}"/>`).join('')}</g></g>`;
+        }
+        $('fa').innerHTML = f;
+        const b = (v * 180) / Math.PI;
+        let diff = P[0] - 36;
+        $('progress').textContent = Math.round((t / 95) * 100) + '%';
+        $('mode').textContent = $('both').checked ? '双手' : '单手';
+        $('poseName').textContent = t < 3 ? '收臂' : t > 92 ? '举掌' : t > 76 ? '打招呼' : '向前伸';
+        $('height').textContent = `掌垫中心离桌 ${P[1].toFixed(1)} mm`;
+        $('angle').textContent = `舵机行程 ${(four ? t : b).toFixed(1)}°   ·   前臂仰角 ${b.toFixed(1)}°`;
+        $('reach').textContent =
+          `掌垫中心${diff >= 0 ? '超过面罩前沿' : '在面罩前沿后方'} ${Math.abs(diff).toFixed(1)} mm`;
+        $('eyes').setAttribute('transform', `translate(${!$('both').checked ? b / 32 : 0} ${-b / 32})`);
+        $('smile').setAttribute('d', `M-5 -58q5 ${4 + b / 25} 10 0`);
+      }
+      let elapsed = 0;
+      // 暂停后可接着播放，手动切换姿势则重置播放进度。
+      function stop(pause = false) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        if (!pause) elapsed = 0;
+        $('play').textContent = pause ? '继续播放' : '播放动作';
+      }
+      // 慢起慢停，展示伸掌、两次小幅招手和回收；不映射为硬件 PWM。
+      function play() {
+        if (raf) {
+          stop(true);
+          return;
+        }
+        const start = performance.now() - elapsed,
+          keys = [
+            [0, 0],
+            [1.8, 95],
+            [2.45, 95],
+            [2.93, 73],
+            [3.4, 95],
+            [3.87, 73],
+            [4.35, 95],
+            [4.9, 95],
+            [6.7, 0],
+          ];
+        $('play').textContent = '暂停动作';
+        function frame(ts) {
+          elapsed = Math.max(0, ts - start);
+          let v = elapsed / 1000,
+            i = keys.findIndex((p) => p[0] > v);
+          if (i < 1) {
+            $('pos').value = 0;
+            render();
+            stop();
+            return;
+          }
+          let [s, a] = keys[i - 1],
+            [e, b] = keys[i],
+            q = (v - s) / (e - s);
+          $('pos').value = Math.round(10 * (a + (b - a) * q * q * (3 - 2 * q)));
+          render();
+          raf = requestAnimationFrame(frame);
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      $('play').onclick = play;
+      $('both').onchange = render;
+      $('pos').oninput = () => {
+        stop();
+        render();
+      };
+      document.querySelectorAll('[data-t]').forEach(
+        (b) =>
+          (b.onclick = () => {
+            stop();
+            $('pos').value = b.dataset.t * 10;
+            render();
+          }),
+      );
+      for (const k of ['four', 'single'])
+        $(k).onclick = () => {
+          four = k === 'four';
+          $('four').setAttribute('aria-pressed', String(four));
+          $('single').setAttribute('aria-pressed', String(!four));
+          render();
+        };
+      render();
+    </script>
+  </body>
+</html>

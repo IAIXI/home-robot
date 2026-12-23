@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font: 13px/1.6 var(--font-sans, system-ui);
+      background: var(--background, #fff);
+      color: var(--foreground, #171717);
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    figure {
+      margin: 0;
+    }
+    img {
+      width: 100%;
+      display: block;
+      border-radius: var(--radius, 9px);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    small,
+    footer {
+      font-size: 12px;
+      color: var(--muted-foreground, #687776);
+      font-weight: 400;
+    }
+    small {
+      display: block;
+    }
+    footer {
+      margin-top: 6px;
+    }
+  </style>
+  <main>
+    <figure>
+      <img src="n3-review-32a0.jpg" alt="耳朵部分露出，摄像头在面罩内" />
+      <figcaption>
+        A · 保留耳朵轮廓
+        <small>外露约 7 mm，需从其他位置减高</small>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src="n3-review-32a1.jpg" alt="耳朵几乎全部嵌入" />
+      <figcaption>
+        B · 耳朵几乎藏进头壳
+        <small>外露约 1 mm，其余高度不变</small>
+      </figcaption>
+    </figure>
+  </main>
+  <footer>基于 N3-B 原渲染调整的正面比例示意，非装配验证图。</footer>
+</html>

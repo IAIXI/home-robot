@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>N3-B 面部显示对比</title>
+  <style>
+    body {
+      margin: 0;
+      background: var(--background, #fff);
+      color: var(--foreground, #171717);
+      font: 13px/1.55 var(--font-sans, system-ui);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    label {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    input {
+      margin: 0;
+      accent-color: #168459;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    figure {
+      margin: 0;
+    }
+    img {
+      width: 100%;
+      border-radius: var(--radius, 10px);
+      display: block;
+    }
+    figcaption {
+      margin-top: 6px;
+      font-weight: 550;
+    }
+    small,
+    footer {
+      font-size: 12px;
+      color: var(--muted-foreground, #667178);
+      font-weight: 400;
+    }
+    small {
+      display: block;
+    }
+    footer {
+      margin-top: 8px;
+    }
+    .range,
+    body:has(input:checked) .normal {
+      display: none;
+    }
+    body:has(input:checked) .range {
+      display: block;
+    }
+  </style>
+  <body>
+    <header>
+      <b>N3-B · 同比例正视图</b>
+      <label>
+        <input type="checkbox" checked />
+        显示可视范围
+      </label>
+    </header>
+    <main>
+      <figure>
+        <img class="normal" src="n3-a95c-00.jpg" alt="原方案笑脸" />
+        <img class="range" src="n3-a95c-01.jpg" alt="原屏幕仅覆盖中间部分" />
+        <figcaption>
+          原方案 · 2 英寸
+          <small>约 41 × 30 mm</small>
+        </figcaption>
+      </figure>
+      <figure>
+        <img class="normal" src="n3-a95c-10.jpg" alt="整脸笑脸，摄像头移至顶框" />
+        <img class="range" src="n3-a95c-11.jpg" alt="整屏覆盖切角面罩" />
+        <figcaption>
+          整脸方案 · 约 3.4 英寸
+          <small>目标约 76 × 43 mm</small>
+        </figcaption>
+      </figure>
+    </main>
+    <footer class="range">绿色轮廓标示可视范围，不是实体边框。取消勾选可看表情效果。</footer>
+    <footer class="normal">右图将摄像头移到两耳之间，给表情留出完整空间。</footer>
+  </body>
+</html>

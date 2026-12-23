@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="103" viewBox="0 0 900 103" role="img" aria-labelledby="title desc">
   <title id="title">Home Robot · 2026</title>
-  <desc id="desc">语音助手变成屏幕机器人，装上履带，长出熊猫耳朵，最后展开双臂成为 N3-B。造型为项目阶段的图标化演绎。</desc>
+  <desc id="desc">语音助手变成屏幕机器人，装上履带，长出熊猫耳朵，展开双臂，再学会捧脸。造型为项目阶段的图标化演绎。</desc>
   <style>
     svg { --green:#118959; --ink:#18272b; --quiet:#5a6c72; --guide:#bfceca; --node:#f3f8f6; }
     @media(prefers-color-scheme:dark){svg{--green:#61dda4;--ink:#edf6f3;--quiet:#a5b9bc;--guide:#425452;--node:#172627}}
@@ -8,14 +8,14 @@
     .date {font:400 12px ui-monospace,Consolas,monospace;fill:var(--quiet);letter-spacing:.6px}
     @media (max-width:540px) { .date {font-size:17px} }
     .track {stroke:var(--green);stroke-width:2.1;stroke-linecap:round}
-    .travel {transform:translateX(810px)}
+    .travel {transform:translateX(825px)}
     .audio,.round {opacity:0}
     .glow {fill:var(--green);opacity:.2}
     .lit {fill:var(--green)}
     /* 同一时间基准驱动车头、轨迹和机械部件；关闭动画时直接展示终态。 */
     @media(prefers-reduced-motion:no-preference){
       .travel,.head,.audio,.face,.ears,.chest,.base,.pod,.round,.cut,.arms,.arm,.hello,.bumper,.rollers { animation:12s ease-in-out both }
-      .travel {animation-name:ride}
+      .travel {animation-name:ride;animation-duration:14.6s}
       .head {animation-name:head;transform-origin:0px -42px}
       .chest {animation-name:chest;transform-origin:0px -21px}
       .audio {animation-name:audio}
@@ -27,7 +27,7 @@
       .rollers {animation-name:rollers;transform-origin:0px -5px}
       .round {animation-name:round}
       .cut {animation-name:cut}
-      .arms {animation-name:arms;transform-origin:0px -21px}
+      .arms {transform-origin:0px -21px}
       .arm {animation-name:arm;transform-origin:18px -22px}
       .hello {animation-name:hello;transform-origin:26px -18px}
       .pin {animation:arrive .37s ease-out both}
@@ -35,9 +35,9 @@
       .eyes {animation:blink 3.9s ease-in-out infinite;transform-origin:0px -42px}
     }
     @keyframes ride {
-      0%,8% {transform:translateX(90px)} 23%,30% {transform:translateX(270px)}
-      45%,52% {transform:translateX(450px)} 67%,74% {transform:translateX(630px)}
-      89%,100% {transform:translateX(810px)}
+      0%,6.58% {transform:translateX(75px)} 18.90%,24.66% {transform:translateX(225px)}
+      36.99%,42.74% {transform:translateX(375px)} 55.07%,60.82% {transform:translateX(525px)}
+      73.15%,79.45% {transform:translateX(675px)} 91.23%,100% {transform:translateX(825px)}
     }
     @keyframes head {0%,22% {transform:translateY(17px) scale(.68,1.18)} 27% {transform:translateY(9px) scale(.97,.94)} 30%,44% {transform:translateY(11px) scale(.89,.91)} 49%,66% {transform:translateY(3px) scale(.89,.91)} 71%,100% {transform:none}}
     @keyframes chest {0%,22% {transform:translateY(12px) scale(.94,.85)} 29%,44% {transform:translateY(9px) scale(.82,.87)} 49%,66% {transform:scale(.82,1)} 72%,100% {transform:none}}
@@ -56,6 +56,15 @@
     @keyframes arrive {from{opacity:0}to{opacity:1}}
     @keyframes pulse {0%,100%{opacity:.12}50%{opacity:.32}}
     @keyframes blink {0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+    .arms {visibility:hidden}
+    .hug {transform:rotate(0deg);transform-origin:18px -21px}
+    @media(prefers-reduced-motion:no-preference){
+      .arms {visibility:visible;animation:arms 12s ease-in-out both, retire .25s ease 12.5s forwards}
+      .paws {animation:arrive .26s ease 12.75s both}
+      .hug {animation:cuddle .85s ease 13.45s both}
+    }
+    @keyframes retire {to{visibility:hidden}}
+    @keyframes cuddle {from{transform:rotate(-90deg)}to{transform:rotate(0deg)}}
     .ghost {opacity:.55}
     .story {opacity:0}
     .story.end {opacity:1}
@@ -70,9 +79,15 @@
     @keyframes whisper {0%,100%{opacity:0}9%,83%{opacity:1}}
   </style>
   <defs>
-    <clipPath id="rail"><rect x="90" y="56" width="720" height="10"/></clipPath>
+    <clipPath id="rail"><rect x="75" y="56" width="750" height="10"/></clipPath>
     <g id="off"><circle fill="var(--node)" stroke="var(--guide)" stroke-width="2" r="4"/></g>
     <g id="on"><circle class="lit" r="4.7"/><circle r="2" fill="#fff"/></g>
+    <g id="paw" stroke="#4c6068" stroke-width="1.4">
+      <path d="M18 -21L14 -30" stroke="#253238" stroke-width="5"/>
+      <circle cx="18" cy="-21" r="3" fill="#263135"/>
+      <rect x="9" y="-36" width="10" height="11" rx="3" fill="#263135"/>
+      <path d="M12 -32h4m-3 3h2" stroke="#83e794"/>
+    </g>
     <g id="limb" stroke-linecap="round" stroke-linejoin="round">
       <path d="M17 -22L26 -18" stroke="#182226" stroke-width="9"/>
       <circle cx="19" cy="-22" r="4.7" fill="#253238" stroke="#708086" stroke-width="1.2"/>
@@ -82,22 +97,25 @@
       <path d="M33 -25H35" stroke="#56dc9d" stroke-width="2.3"/>
     </g>
   </defs>
-  <path d="M90 61H810" stroke="var(--guide)" stroke-width="1.45" stroke-dasharray="3 6"/>
-  <g clip-path="url(#rail)"><path class="travel track" d="M-720 61H0"/></g>
-  <g transform="translate(90 61)"><use href="#off"/><g class="pin" style="animation-delay:0.000s"><use href="#on"/></g>
+  <path d="M75 61H825" stroke="var(--guide)" stroke-width="1.45" stroke-dasharray="3 6"/>
+  <g clip-path="url(#rail)"><path class="travel track" d="M-750 61H0"/></g>
+  <g transform="translate(75 61)"><use href="#off"/><g class="pin" style="animation-delay:0.000s"><use href="#on"/></g>
     <text class="date" y="25">10.10</text>
     <g transform="translate(0 -6) scale(.88)"><g class="ghost" style="animation-delay:2.720s" fill="none" stroke="var(--quiet)" stroke-linecap="round" stroke-width="1.8"><rect x="-10" y="-28" width="20" height="26" rx="7"/><path d="M-5 -17v4m5 -8v12m5 -8v4M-4 -6h8"/></g></g></g>
-  <g transform="translate(270 61)"><use href="#off"/><g class="pin" style="animation-delay:2.630s"><use href="#on"/></g>
+  <g transform="translate(225 61)"><use href="#off"/><g class="pin" style="animation-delay:2.630s"><use href="#on"/></g>
     <text class="date" y="25">11.17</text>
     <g transform="translate(0 -6) scale(.88)"><g class="ghost" style="animation-delay:5.350s" fill="none" stroke="var(--quiet)" stroke-linecap="round" stroke-width="1.8"><rect x="-14" y="-31" width="28" height="19" rx="8"/><path d="M-5 -24v4m10 -4v4" stroke-width="2.8"/><path d="M-6 -12v6h12v-6M-11 -2h22"/></g></g></g>
-  <g transform="translate(450 61)"><use href="#off"/><g class="pin" style="animation-delay:5.280s"><use href="#on"/></g>
+  <g transform="translate(375 61)"><use href="#off"/><g class="pin" style="animation-delay:5.280s"><use href="#on"/></g>
     <text class="date" y="25">11.19</text>
     <g transform="translate(0 -6) scale(.88)"><g class="ghost" style="animation-delay:8.000s" fill="none" stroke="var(--quiet)" stroke-linecap="round" stroke-width="1.8"><rect x="-14" y="-31" width="28" height="19" rx="8"/><path d="M-5 -24v4m10 -4v4" stroke-width="2.8"/><path d="M-10 -12l-4 5m24 -5l4 5"/><rect x="-18" y="-7" width="36" height="6" rx="3"/></g></g></g>
-  <g transform="translate(630 61)"><use href="#off"/><g class="pin" style="animation-delay:7.920s"><use href="#on"/></g>
+  <g transform="translate(525 61)"><use href="#off"/><g class="pin" style="animation-delay:7.920s"><use href="#on"/></g>
     <text class="date" y="25">12.21</text>
     <g transform="translate(0 -6) scale(.88)"><g class="ghost" style="animation-delay:10.640s" fill="none" stroke="var(--quiet)" stroke-linecap="round" stroke-width="1.8"><rect x="-14" y="-31" width="28" height="19" rx="8"/><path d="M-5 -24v4m10 -4v4" stroke-width="2.8"/><path d="M-13 -28q-4 -11 6 -8l3 5m17 3q4 -11 -6 -8l-3 5"/><path d="M-10 -12l-4 5m24 -5l4 5"/><rect x="-18" y="-7" width="36" height="6" rx="3"/></g></g></g>
-  <g transform="translate(810 61)"><use href="#off"/><g class="pin" style="animation-delay:10.580s"><circle r="10" class="glow"/><use href="#on"/></g>
-    <text class="date" y="25">12.22</text></g>
+  <g transform="translate(675 61)"><use href="#off"/><g class="pin" style="animation-delay:10.580s"><use href="#on"/></g>
+    <text class="date" y="25">12.22</text>
+    <g transform="translate(0 -6) scale(.88)"><g class="ghost" style="animation-delay:13.20s" fill="none" stroke="var(--quiet)" stroke-width="1.8"><path d="M-12 -28L-8 -32H8L12 -28V-19L8 -15H-8L-12 -19ZM-12 -14V-6H12V-14M-12 -11L-18 -15M12 -11L18 -17"/><rect x="-18" y="-6" width="36" height="6" rx="3"/></g></g></g>
+  <g transform="translate(825 61)"><use href="#off"/><g class="pin" style="animation-delay:13.25s"><circle r="10" class="glow"/><use href="#on"/></g>
+    <text class="date" y="25">12.23</text></g>
   <g class="travel"><g class="story" style="animation-delay:0.120s">
       <text class="word" x="53.00" y="36" style="animation-delay:0.170s">我</text>
       <text class="word" x="69.00" y="36" style="animation-delay:0.330s">听</text>
@@ -120,20 +138,25 @@
       <text class="word" x="117.00" y="36" style="animation-delay:6.090s">！</text>
       <circle fill="var(--green)" r="2" cx="33" cy="30"/></g></g>
   <g class="travel"><g class="story" style="animation-delay:8.040s">
-      <text class="word" x="-131.00" y="36" style="animation-delay:8.090s">想</text>
-      <text class="word" x="-115.00" y="36" style="animation-delay:8.250s">坐</text>
+      <text class="word" x="-115.00" y="36" style="animation-delay:8.090s">坐</text>
       <text class="word" x="-99.00" y="36" style="animation-delay:8.410s">竹</text>
       <text class="word" x="-83.00" y="36" style="animation-delay:8.570s">子</text>
       <text class="word" x="-67.00" y="36" style="animation-delay:8.730s">电</text>
       <text class="word" x="-51.00" y="36" style="animation-delay:8.890s">梯</text>
       <circle fill="var(--green)" r="2" cx="-36" cy="30"/></g></g>
-  <g class="travel"><g class="story end" style="animation-delay:10.700s">
-      <text class="word" x="-131.00" y="36" style="animation-delay:10.750s">嗨</text>
-      <text class="word" x="-115.00" y="36" style="animation-delay:10.910s">，</text>
+  <g class="travel"><g class="story" style="animation-delay:10.700s">
+      <text class="word" x="-115.00" y="36" style="animation-delay:10.910s">来</text>
       <text class="word" x="-99.00" y="36" style="animation-delay:11.070s">挥</text>
       <text class="word" x="-83.00" y="36" style="animation-delay:11.230s">个</text>
       <text class="word" x="-67.00" y="36" style="animation-delay:11.390s">手</text>
       <text class="word" x="-51.00" y="36" style="animation-delay:11.550s">！</text>
+      <circle fill="var(--green)" r="2" cx="-36" cy="30"/></g></g>
+  <g class="travel"><g class="story end" style="animation-delay:13.350s">
+      <text class="word" x="-115" y="36" style="animation-delay:13.560s">会</text>
+      <text class="word" x="-99" y="36" style="animation-delay:13.720s">捧</text>
+      <text class="word" x="-83" y="36" style="animation-delay:13.880s">脸</text>
+      <text class="word" x="-67" y="36" style="animation-delay:14.040s">啦</text>
+      <text class="word" x="-51" y="36" style="animation-delay:14.200s">！</text>
       <circle fill="var(--green)" r="2" cx="-36" cy="30"/></g></g>
   <g class="travel" stroke-linecap="round" stroke-linejoin="round">
     <g transform="translate(0 55) scale(.69)" stroke="#415157" stroke-width="1.6" fill="#f8fcfb">
@@ -152,6 +175,7 @@
         <path class="audio" d="M-13 -41V-44M-6.5 -38V-47M0 -35V-50M6.5 -38V-47M13 -41V-44" stroke="#6ff2bd" stroke-width="3.8"/>
       </g>
       <g class="arms"><g transform="scale(-1 1)"><use href="#limb"/></g><g class="arm"><g class="hello"><use href="#limb"/></g></g></g>
+      <g class="paws"><g transform="scale(-1 1)"><use class="hug" href="#paw"/></g><use class="hug" href="#paw"/></g>
     </g>
   </g>
 </svg>

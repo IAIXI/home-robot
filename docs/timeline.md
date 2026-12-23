@@ -1,6 +1,6 @@
 # 从家庭助手到桌面熊猫机器人
 
-[首页](../README.md) · [12 月 22 日图文纪要](2026-12-22.md) · [历代图库](../mechanical/concept/orbit/) · [提交明细](#commits)
+[首页](../README.md) · [12 月 23 日图文纪要](2026-12-23.md) · [12 月 22 日图文纪要](2026-12-22.md) · [历代图库](../mechanical/concept/orbit/) · [提交明细](#commits)
 
 **能找到的最早前身是 2026-10-10 的语音助手方案。机器人作为独立项目，最早有文字和 Git 双重记录的是 2026-11-17。** 日期取自文档正文和 Git 提交；图稿按制图记录排序，时间均为北京时间。下方把原型、决策和实测分开记录。
 
@@ -81,6 +81,19 @@
 | 18:27 | 先看能否放下，再决定怎么打样 | [四页内部布局 v0.1](../mechanical/concept/orbit/layout/N3-B-layout-v0.1.pdf) |
 
 [阅读当天图文纪要和待验证项 →](2026-12-22.md)　·　[早期图纸索引](images/)　·　[ORBIT 全部视图](../mechanical/concept/orbit/)
+
+## 2026-12-23 · 艾克斯学会捧脸
+
+[![艾克斯 B 版：举掌叫梯、喂竹笋、装背包](../mechanical/concept/orbit/round-8/motions/preview.gif)](2026-12-23.md)
+
+| 阶段 | 设计取舍 | 图稿与可复现资源 |
+|---|---|---|
+| 面罩 | 八边形外壳里放矩形整屏；保留耳朵，镜头移到面罩内上沿 | [屏幕与头部演变](../mechanical/concept/orbit/round-8/archive/display/) |
+| 标志 | 比较切角、熊猫、竹叶与具象徽记后，选用有两处眼斑镂空的**熊猫 X** | [原始矢量](../mechanical/concept/orbit/round-8/archive/x-v1/B-Panda-light.svg) |
+| 机械臂 | 每臂两轴 → 每侧一舵机四杆 → A 侧摆、B 捧脸、C 屈肘。选 B，掌间给竹笋留空 | [三份离线演示](../mechanical/concept/orbit/round-8/motions/) · [净距复核](../mechanical/concept/orbit/round-8/clearance.py) |
+| 磁互动 | 叫梯感应点从竹柱移到脸侧，胸前吸附竹笋，后盖装无源背包 | [四张外观图与设计记录](2026-12-23.md) · [外观生成脚本](../mechanical/concept/orbit/round-8/render.py) |
+
+当前是外观、二维轨迹与交互方案，尚未验证样机、磁场或电梯联动。
 
 <a name="commits"></a>
 

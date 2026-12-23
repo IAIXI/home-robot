@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>艾克斯 · 熊掌动作试演</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font: 14px/1.55 var(--font-sans, system-ui);
+      background: var(--background, #fff);
+      color: var(--foreground, #182527);
+    }
+    button {
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--border, #d5dfdd);
+      border-radius: var(--radius, 8px);
+      background: var(--background, #fff);
+      padding: 5px 11px;
+    }
+    button:hover {
+      background: var(--accent, #ebf4ef);
+      color: var(--accent-foreground, #16372c);
+    }
+    #play {
+      background: var(--primary, #153830);
+      color: var(--primary-foreground, white);
+      border-color: transparent;
+      min-width: 76px;
+    }
+    input {
+      accent-color: #12845f;
+      min-width: 0;
+    }
+    .flex {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    figure {
+      margin: 0;
+      background: linear-gradient(160deg, #f6f8f7, #e5edeb);
+      border-radius: var(--radius, 10px);
+      color: #1e3631;
+      overflow: hidden;
+      position: relative;
+    }
+    figure b {
+      font-weight: 640;
+      display: block;
+      padding: 12px 0 0 13px;
+    }
+    figure i {
+      font: 600 12px system-ui;
+      color: #218161;
+      margin-right: 6px;
+    }
+    figcaption {
+      font-size: 12px;
+      color: #45605b;
+      text-align: center;
+      padding: 0 1px 10px;
+    }
+    svg {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+    #time {
+      flex: 1;
+    }
+    #read {
+      font-variant-numeric: tabular-nums;
+    }
+    nav {
+      margin: 10px 0 14px;
+    }
+    .sub {
+      font-size: 12px;
+      color: var(--muted-foreground, #66746e);
+    }
+    label {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      cursor: pointer;
+    }
+    section {
+      border-top: 1px solid var(--border, #d4dddd);
+      padding: 11px 0 0;
+    }
+    aside {
+      display: grid;
+      grid-template-columns: 44% 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    aside svg {
+      background: #edf3f0;
+      border-radius: var(--radius, 8px);
+    }
+    h4 {
+      font-size: 14px;
+      margin: 0;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+    #state {
+      font-weight: 600;
+      font-size: 15px;
+    }
+    p {
+      margin: 5px 0;
+    }
+    .flow {
+      display: flex;
+      gap: 4px;
+      margin: 7px 0;
+    }
+    .flow span {
+      font-size: 12px;
+      flex: 1;
+      text-align: center;
+      border-radius: 4px;
+      background: var(--secondary, #eff3f1);
+      color: var(--secondary-foreground, #465852);
+      padding: 5px 0;
+    }
+    .flow .on {
+      background: #166349;
+      color: white;
+    }
+    footer {
+      margin-top: 8px;
+    }
+    @media (max-width: 560px) {
+      body {
+        font-size: 13px;
+      }
+      figure b {
+        padding: 8px 0 0 6px;
+        font-size: 12px;
+      }
+      figure i {
+        margin-right: 3px;
+        font-size: 11px;
+      }
+      figcaption {
+        font-size: 10px;
+      }
+      #strip {
+        gap: 3px;
+      }
+      aside {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      aside svg {
+        max-height: 170px;
+      }
+      #play {
+        min-width: 62px;
+      }
+      button {
+        padding: 5px 7px;
+      }
+      nav {
+        gap: 4px !important;
+      }
+      header {
+        gap: 3px !important;
+      }
+    }
+  </style>
+  <body>
+    <main>
+      <div id="strip"></div>
+      <nav class="flex">
+        <button id="play">播放</button>
+        <input id="time" type="range" min="0" max="6000" value="2700" aria-label="拖动比较动作" />
+        <span class="sub" id="read"></span>
+        <button data-t="0">收手</button>
+        <button data-t="2700">抬手</button>
+      </nav>
+      <section>
+        <header class="flex">
+          <h4>C ／ 竹节呼叫 · 侧面透视</h4>
+          <label>
+            <input type="checkbox" id="far" />
+            移开感应点
+          </label>
+        </header>
+        <aside>
+          <svg
+            id="detail"
+            viewBox="0 0 305 157"
+            role="img"
+            aria-label="侧面看熊掌磁铁经过竹节霍尔开关，虚线表示磁铁轨迹"
+          ></svg>
+          <div>
+            <div id="state"></div>
+            <div class="flow">
+              <span>进站</span>
+              <span>抬掌</span>
+              <span>感应</span>
+              <span>应答</span>
+              <span>收回</span>
+            </div>
+            <p id="desc" class="sub"></p>
+          </div>
+        </aside>
+        <footer class="sub">
+          动作概念演示，非装配或磁场仿真。绿点为掌侧磁铁，圆环为竹节感应位，二者在不同平面。仅模拟呼叫，不驱动升降。
+        </footer>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        rad = (a) => (a * Math.PI) / 180,
+        cos = (a) => Math.cos(rad(a)),
+        sin = (a) => Math.sin(rad(a));
+      const pan = (x, y, s, angle = 0) => `<g transform="translate(${x} ${y}) rotate(${angle})">${s}</g>`,
+        circle = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+        rect = (x, y, w, h, r, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`,
+        line = (x, y, a, b, w, c) =>
+          `<path d="M${x} ${y}L${a} ${b}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,
+        path = (d, c) => `<path d="${d}" fill="${c}"/>`;
+      const ink = '#172128',
+        rim = '#38454d',
+        lime = '#a5ee80',
+        mint = '#1c966f',
+        fog = '#607078';
+      // 时间关键帧间采用平滑插值；各方案一侧只有一个可控转轴。
+      function tween(t, k) {
+        let i = k.findIndex((p) => p[0] > t);
+        if (i === -1) return k.at(-1)[1];
+        if (!i) return k[0][1];
+        const [s, a] = k[i - 1],
+          [e, b] = k[i],
+          v = (t - s) / (e - s);
+        return a + (b - a) * v * v * (3 - 2 * v);
+      }
+      const lift = (t) =>
+        tween(t, [
+          [0, 0],
+          [0.7, 0],
+          [2.1, 1],
+          [3.7, 1],
+          [5, 0],
+        ]);
+      const kinds = [
+        ['A', '侧摆招手', '肩轴朝前 · 单侧摆动'],
+        ['B', '双手捧脸', '双掌内收 · 错时抬起'],
+        ['C', '屈肘点竹', '固定肘轴 · 掌侧感应'],
+      ];
+      // 内嵌 x-v1/B-Panda-light.svg 的原始轮廓，离线保留两处眼斑镂空。
+      const pandaX = (x, y, size) =>
+        `<svg x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" viewBox="0 0 100 100"><path fill="#F2F4F0" fill-rule="evenodd" d="M16 29C6 14 23 4 34 16L50 34L66 16C77 4 94 14 84 29L64 51L83 73Q89 81 80 86Q73 90 67 84L50 65L33 84Q27 90 20 86Q11 81 17 73L36 51Z M23 24Q19 28 25 34L31 40Q37 44 40 39Q42 36 37 31L31 25Q26 20 23 24Z M77 24Q81 28 75 34L69 40Q63 44 60 39Q58 36 63 31L69 25Q74 20 77 24Z"/></svg>`;
+      // 统一外观与观看比例，方便比较手掌相对面部的动作。
+      function base(i) {
+        const grad = (n, a, b) =>
+          `<linearGradient id="${n + i}" x2=".32" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+        let s = `<defs>${grad('shell', '#fff', '#cdd7d8')}${grad('glass', '#26343e', '#0c1218')}${grad('track', '#3c484e', '#11181d')}</defs><ellipse cx="0" cy="60" rx="61" ry="5.2" fill="#172929" opacity=".12"/>`;
+        for (let j of [-1, 1]) {
+          let e =
+            rect(-9, -5, 18, 16, 5, ink) +
+            rect(-7, -3.5, 14, 11, 3, rim) +
+            [-3, 0, 3].map((a) => line(a, -1, a, 2.5, 1.35, a == 3 * j ? lime : ink)).join('');
+          s += pan(j * 31, -105, e, 9 * j);
+          let tr = rect(-10, 2, 20, 58, 6, 'url(#track' + i + ')');
+          for (let m = 5; m < 59; m += 5)
+            tr +=
+              rect(-9.7, m, 19.4, 3.5, 1.2, m < 30 ? '#384348' : '#273137') + line(-8, m, 8, m, 0.45, '#5b6669');
+          s += pan(j * 47, 0, tr);
+        }
+        s +=
+          rect(-38, 2, 76, 53, 8, ink) +
+          rect(-35, 0.5, 70, 8, 4, rim) +
+          path('M-36 8H36L32 27H-32Z', 'url(#track' + i + ')') +
+          rect(-30, 36, 60, 13, 3, '#293339') +
+          rect(-29, 29, 58, 4, 2, '#0f151b');
+        for (let j of [-1, 1])
+          s +=
+            rect(j * 23 - 5, 29.7, 10, 2.6, 1.3, '#e8fff8') +
+            circle(j * 4, 31, 2.2, '#47565c') +
+            circle(j * 4, 31, 1.3, '#0c1922');
+        s +=
+          pandaX(0, 17, 17) +
+          rect(-34, -5, 68, 7, 3, ink) +
+          rect(-33, -2, 66, 2, 1, fog) +
+          rect(-35, -36, 70, 32, 8, 'url(#shell' + i + ')') +
+          rect(-36, -36, 72, 15, 4, ink) +
+          rect(-16, -19, 32, 10, 4, '#263338');
+        s +=
+          `<path d="M-36 -104H36L47 -93V-46L37 -36H-37L-47 -46V-93Z" fill="url(#shell${i})" stroke="#adbcbc" stroke-width=".6"/>` +
+          path('M-34 -100H34L43 -91V-48L35 -40H-35L-43 -48V-91Z', rim) +
+          path('M-33.5 -99H33.5L42 -90.5V-48.5L34.5 -41H-34.5L-42 -48.5V-90.5Z', 'url(#glass' + i + ')') +
+          circle(0, -95, 2.7, '#55606b') +
+          circle(0, -95, 2.2, '#142530') +
+          circle(-0.6, -95.6, 0.7, '#92bfdf');
+        return s;
+      }
+      $('strip').innerHTML = kinds
+        .map(
+          ([key, n, d], i) =>
+            `<figure><b><i>${key}</i>${n}</b><svg viewBox="-83 -118 166 188" role="img" aria-label="${n}"><g transform="translate(${i == 2 ? -8 : 0} 0)">${base(i)}<g id="anim${i}"></g></g></svg><figcaption>${d}</figcaption></figure>`,
+        )
+        .join('');
+      // 熊掌、关节与两条外露支撑筋；双筋属于同一刚性件。
+      function paw(a, w = 1) {
+        let s =
+          rect(-7, -7, 14, 16, 4, ink) + rect(-6, -6, 12, 12, 4, rim) + rect(-4.6, -0.7, 9.2, 6.5, 3, '#79868a');
+        for (let h = -1; h <= 1; h++)
+          s +=
+            rect(3.9 * h - 1.6, -9 + Math.abs(h), 3.2, 6, 1.5, '#536168') +
+            circle(3.9 * h, -5.8 + Math.abs(h), 1.3, '#99a5a6');
+        return `<g transform="rotate(${a}) scale(${w} 1)">${s}${rect(-3.1, 6.2, 6.2, 1, 1, lime)}</g>`;
+      }
+      const hub = (x, y) =>
+        circle(x, y, 5.6, ink) +
+        circle(x, y, 4, rim) +
+        circle(x, y, 2.3, '#94a0a2') +
+        circle(x, y, 1.2, '#34464c');
+      // 双筋连接同一对轴点，只表现一个刚性臂。
+      function link(x, y, u, v) {
+        return line(x, y, u, v, 8, ink) + line(x, y, u, v, 5, fog) + line(x, y, u, v, 2, ink) + hub(x, y);
+      }
+      // A/B 为正面圆弧；C 绕横向肘轴，前视只投影出高度变化。
+      function arm(i, j, t) {
+        let k = 0,
+          x = 39,
+          y = -25,
+          u,
+          v,
+          a,
+          s = rect(32, -32, 12, 16, 5, ink);
+        if (i === 0) {
+          k =
+            j < 0
+              ? 0
+              : tween(t, [
+                  [0.35, 0],
+                  [1.65, 1],
+                  [2.14, 0.63],
+                  [2.7, 1],
+                  [3.18, 0.65],
+                  [3.8, 1],
+                  [5.1, 0],
+                ]);
+          a = -62 + 102 * k;
+          x = 39;
+          y = -27;
+          u = x + 19 * cos(a);
+          v = y - 19 * sin(a);
+          s += link(x, y, u, v) + pan(u, v, paw(55 - a));
+        }
+        if (i === 1) {
+          k = lift(t + (j === -1 ? 0.13 : -0.08));
+          a = 216 - 96 * k;
+          x = 36;
+          u = x + 20 * cos(a);
+          v = y - 20 * sin(a);
+          s += link(x, y, u, v) + pan(u, v, paw(108 - a));
+        }
+        if (i === 2) {
+          k = j < 0 ? 0 : lift(t);
+          a = -17 + 69 * k;
+          x = 53;
+          y = -22;
+          u = x;
+          v = y - 34 * sin(a);
+          s +=
+            line(38, -26, 52, -22, 8, ink) +
+            line(39, -26, 52, -22, 3, fog) +
+            link(x, y, u, v) +
+            pan(u, v, `<g transform="scale(1 ${0.65 + 0.35 * k})">${paw(0, 0.88)}</g>`) +
+            circle(x + 5, v, 1.65, j > 0 ? mint : fog);
+        }
+        return `<g transform="scale(${j} 1)">${s}</g>`;
+      }
+      // 通过停留窗口演示呼叫；移开时不产生请求。不是实测磁阈值逻辑。
+      function station(t, far) {
+        const active = t >= 2.1 && t < 3.71 && !far,
+          ok = t >= 2.5 && !far,
+          px = 67,
+          sy = far ? -69 : -48.8;
+        let b = rect(-7, -95, 14, 151, 5, '#44645a');
+        for (let h = 0; h < 5; h++) {
+          const y = 25 - h * 29;
+          b +=
+            rect(-6, y, 12, 26, 3, '#658078') +
+            rect(-4, y + 3, 2, 20, 1, ok && t >= 2.5 + h * 0.13 ? lime : '#92a49b') +
+            rect(-8, y - 3, 16, 3, 1, '#344e46');
+        }
+        b +=
+          circle(-5, sy, 4, ink) +
+          circle(-5, sy, 2.8, active ? lime : '#92cda8') +
+          circle(-5, sy, 1.45, active ? '#fff' : ink);
+        if (active)
+          b += `<circle cx="-5" cy="-48.8" r="${6 + 2 * sin(t * 800)}" fill="none" stroke="${mint}" stroke-width=".8"/>`;
+        return pan(px, 0, b);
+      }
+      // 根据手势方向移动视线，收到应答后改变表情。
+      function face(i, t, far) {
+        const k = lift(t + 0.27),
+          ok = i === 2 && !far && t >= 2.5;
+        let s = '';
+        for (let j = -2; j <= 2; j++) s += rect(j * 5.5 - 1.5, -16.3, 3, 4.6, 1, j === 0 || ok ? lime : '#657279');
+        for (let j of [-1, 1]) {
+          const x = j * 16 + (i === 1 ? 0 : 3.1 * k),
+            y = -68 + (i === 2 ? 3 * k : -k),
+            sm = i === 1 || ok ? k : 0;
+          s += `<path d="M${x - 4 * sm} ${y - 4.3 + 6 * sm} Q${x} ${y - 7 * sm} ${x + 4 * sm} ${y + 4.3 - 2.3 * sm}" fill="none" stroke="#faffff" stroke-width="${6.9 - 3.8 * sm}" stroke-linecap="round"/>`;
+          if (i === 1) s += `<g opacity="${k}">` + line(j * 26 - 2, -59, j * 26 + 1, -59, 1.7, '#9aefb5') + '</g>';
+        }
+        return (
+          s +
+          `<path d="M-5 -57Q0 ${-52 + 4 * k} 5 -57" stroke="white" stroke-width="1.7" stroke-linecap="round" fill="none"/>`
+        );
+      }
+      // 将 C 的同一轨迹画成侧视图，竹节位于掌侧而非掌前。
+      function detail(t, far) {
+        const a = -17 + 69 * lift(t),
+          x = 118,
+          y = 103,
+          r = 67,
+          u = x + r * cos(a),
+          v = y - r * sin(a),
+          p = x + r * cos(52),
+          q = y - r * sin(52) - (far ? 37 : 0),
+          on = t >= 2.1 && t < 3.71 && !far,
+          ok = t >= 2.5 && !far;
+        let txt = (xx, yy, str) => `<text x="${xx}" y="${yy}" font-size="11" fill="#3f5d54">${str}</text>`;
+        let s =
+          path('M24 0H150V63L140 75H31L24 68Z', '#d6e1de') +
+          rect(144, 0, 6, 61, 2, '#aabeb8') +
+          rect(31, 75, 113, 65, 12, '#c2d2ce') +
+          rect(31, 139, 113, 9, 4, '#6b817b') +
+          rect(50, 7, 23, 67, 3, '#b1c6c1') +
+          rect(p - 10, 0, 20, 157, 3, '#95aea4') +
+          rect(p - 1, 0, 4, 157, 1, ok ? lime : '#68877b');
+        for (let yy of [20, 63, 106, 149]) s += rect(p - 13, yy, 26, 4, 2, '#6c877c');
+        s +=
+          `<path d="M${x + r * cos(-17)} ${y - r * sin(-17)} A67 67 0 0 0 ${x + r * cos(52)} ${q}" stroke="#47846f" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>` +
+          line(98, 84, x, y, 18, ink) +
+          hub(98, 84) +
+          link(x, y, u, v) +
+          hub(x, y) +
+          pan(
+            u,
+            v,
+            `<g transform="scale(1.65)">${rect(-9, -6, 18, 12, 3, ink)}${rect(-7, -5, 11, 10, 2, rim)}${rect(6, -4, 2, 8, 1, '#74878a')}</g>`,
+            -a,
+          ) +
+          circle(u, v, 4, mint) +
+          circle(u, v, 1.6, lime) +
+          `<circle cx="${p}" cy="${q}" r="10" fill="none" stroke="${on ? '#75ed87' : '#2b7355'}" stroke-width="2.4"/>` +
+          line(68, 114, 109, 104, 1, '#52695e') +
+          txt(30, 119, '固定肘轴') +
+          txt(19, 20, '朝前 →') +
+          txt(244, 28, '竹节') +
+          txt(244, 43, '感应位') +
+          line(p + 9, q, 239, 38, 1, '#638476');
+        $('detail').innerHTML = s;
+        const index = t < 0.7 ? 0 : t < 2.1 ? 1 : t < 2.5 ? 2 : t < 3.7 ? 3 : 4;
+        $('state').textContent =
+          far && index >= 2
+            ? '未感应 · 不发出呼叫'
+            : [
+                '已停车 · 等待举掌',
+                '抬掌 · 靠近感应位',
+                '已靠近 · 短暂停留',
+                '收到呼叫 · 竹节亮起',
+                '收掌 · 等待独立确认',
+              ][index];
+        $('desc').textContent = far
+          ? '同样的动作，但磁铁没有进入感应区。试着取消勾选，再播放一次。'
+          : index === 4
+            ? '竹灯保留呼叫反馈。是否收回到位，要另用传感器确认。'
+            : '熊掌靠近竹节侧面，停留约 0.4 秒后灯光逐节亮起。移开感应点可对比未命中的效果。';
+        document
+          .querySelectorAll('.flow span')
+          .forEach((el, id) => el.classList.toggle('on', id <= index && (!far || id < 2)));
+      }
+      let ms = 2700,
+        raf = 0,
+        origin = 0;
+      // 以同一时间点刷新三种动作和侧视图。
+      function show() {
+        let t = ms / 1000,
+          far = $('far').checked;
+        for (let i = 0; i < 3; i++)
+          $('anim' + i).innerHTML =
+            face(i, t, far) + (i === 2 ? station(t, far) : '') + arm(i, -1, t) + arm(i, 1, t);
+        detail(t, far);
+        $('read').textContent = t.toFixed(1) + ' s';
+        $('time').value = ms;
+      }
+      // 保持三个动作同一时间线，允许暂停、拖动和重播。
+      function pause() {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        $('play').textContent = ms > 0 && ms < 6000 ? '继续' : '播放';
+      }
+      function tick(ts) {
+        ms = Math.max(0, Math.min(6000, ts - origin));
+        show();
+        if (ms === 6000) pause();
+        else raf = requestAnimationFrame(tick);
+      }
+      function play() {
+        if (raf) {
+          pause();
+          return;
+        }
+        if (ms === 6000 || $('play').textContent === '播放') ms = 0;
+        origin = performance.now() - ms;
+        $('play').textContent = '暂停';
+        raf = requestAnimationFrame(tick);
+      }
+      $('play').onclick = play;
+      $('time').oninput = () => {
+        ms = +$('time').value;
+        pause();
+        show();
+      };
+      document.querySelectorAll('[data-t]').forEach(
+        (el) =>
+          (el.onclick = () => {
+            ms = +el.dataset.t;
+            pause();
+            $('play').textContent = '播放';
+            show();
+          }),
+      );
+      $('far').onchange = show;
+      show();
+    </script>
+  </body>
+</html>
