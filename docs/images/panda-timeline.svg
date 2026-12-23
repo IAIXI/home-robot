@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="103" viewBox="0 0 900 103" role="img" aria-labelledby="title desc">
   <title id="title">Home Robot · 2026</title>
-  <desc id="desc">语音助手变成屏幕机器人，装上履带，长出熊猫耳朵，展开双臂，再学会捧脸。造型为项目阶段的图标化演绎。</desc>
+  <desc id="desc">语音助手变成屏幕机器人，装上履带，长出熊猫耳朵，展开双臂，再换上黑身白底盘，学会捧脸。造型为项目阶段的图标化演绎。</desc>
   <style>
     svg { --green:#118959; --ink:#18272b; --quiet:#5a6c72; --guide:#bfceca; --node:#f3f8f6; }
     @media(prefers-color-scheme:dark){svg{--green:#61dda4;--ink:#edf6f3;--quiet:#a5b9bc;--guide:#425452;--node:#172627}}
@@ -56,9 +56,16 @@
     @keyframes arrive {from{opacity:0}to{opacity:1}}
     @keyframes pulse {0%,100%{opacity:.12}50%{opacity:.32}}
     @keyframes blink {0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+    /* 最后一站随捧脸臂换上黑身、白底盘；静态视图直接显示新配色。 */
+    .chest {fill:#22262c}
+    .bumper {fill:#f3f5f2}
+    @keyframes suit {from{fill:#f8fcfb}to{fill:#22262c}}
+    @keyframes shell {from{fill:#20292d}to{fill:#f3f5f2}}
     .arms {visibility:hidden}
     .hug {transform:rotate(0deg);transform-origin:18px -21px}
     @media(prefers-reduced-motion:no-preference){
+      .chest {animation:chest 12s ease-in-out both, suit .45s ease 12.5s both}
+      .bumper {animation:bumper 12s ease-in-out both, shell .45s ease 12.5s both}
       .arms {visibility:visible;animation:arms 12s ease-in-out both, retire .25s ease 12.5s forwards}
       .paws {animation:arrive .26s ease 12.75s both}
       .hug {animation:cuddle .85s ease 13.45s both}

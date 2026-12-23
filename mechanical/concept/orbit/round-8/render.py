@@ -14,7 +14,10 @@ ROOT = Path(__file__).resolve().parent
 PI = math.pi
 FRONT = (PI / 2, 0, 0)
 SIDE = (0, PI / 2, 0)
-VIEWS = {"idle": (-32, 13), "cheeks": (9, 6), "shoot": (20, 10), "pack": (148, 14)}
+VIEWS = {
+    "idle": (-32, 13), "cheeks": (9, 6), "shoot": (20, 10), "pack": (148, 14),
+    "cover": (-29, 12), "lift": (-40, 15),
+}
 
 
 def material(name, color, rough=0.45, metal=0, glow=0):
@@ -113,7 +116,10 @@ def stroke(points, radius, mat):
 
 def panda_x(y, z, scale, rear=False):
     """直接采样第一轮 B 版 SVG 的直线和贝塞尔段，保留两处眼斑镂空。"""
-    svg = ElementTree.parse(ROOT / "archive/x-v1/B-Panda-light.svg")
+    # 白色底盘用深标，黑色背包用浅标，颜色与轮廓取自同一份 SVG。
+    variant = "light" if rear else "dark"
+    svg = ElementTree.parse(ROOT / f"archive/x-v1/B-Panda-{variant}.svg")
+    paint = material("标志", svg.find(".//{*}g").get("fill").lstrip("#"), 0.4)
     path = svg.find(".//{*}path").get("d")
     c = bpy.data.curves.new("熊猫 X", "CURVE")
     c.dimensions, c.fill_mode = "2D", "BOTH"
@@ -179,8 +185,8 @@ def crawler(side):
         block((x + side * 9, 26 * j, 30), (2, 54, 6), graphite, 0.9, (-j * math.atan(0.5), 0, 0))
 
 
-def chassis():
-    """暗色底盘只在前脸留两条分缝、双测距窗和白色日行灯。"""
+def chassis(lowered=False):
+    """白色底盘只在前脸留两条分缝、双测距窗和白色日行灯。"""
     for j in [-1, 1]:
         crawler(j)
     extrude(
@@ -190,33 +196,33 @@ def chassis():
             (56, 7),
             (65, 14),
             (65, 39),
-            (46, 49),
-            (17, 57),
-            (-17, 57),
-            (-45, 53),
-            (-65, 48),
+            (46, 46 if lowered else 49),
+            (17, 50.4 if lowered else 57),
+            (-17, 50.4 if lowered else 57),
+            (-45, 48 if lowered else 53),
+            (-65, 46 if lowered else 48),
         ],
         74,
-        carbon,
+        white,
         (0, 0, 0),
         2.5,
         (PI / 2, 0, PI / 2),
     )
-    panel((0, -64, 19.5), 72, 24, 7, 6, graphite, 1.8)
+    panel((0, -64, 19.5), 72, 24, 7, 6, white, 1.8)
     panel((0, -66.5, 19.5), 68, 20, 3, 4, ink, 1)
     for j in [-1, 1]:
         for y, r, mat in [(-68.2, 4.4, metal), (-68.8, 3.6, ink), (-69.1, 2.55, glass), (-69.42, 1.45, lens)]:
             disc((j * 7, y, 19.5), r, 0.6, mat)
         stroke([(j * 21, -68.25, 19.5), (j * 29, -68.25, 19.5)], 1.13, lit)
         block((j * 24, -65.03, 38.1), (0.55, 0.18, 13), ink, 0.07)
-    panda_x(-65.18, 39.5, 15.8)
+    panda_x(-65.18, 38 if lowered else 39.5, 15.8)
     for r, h, z, mat in [
         (34, 4, 58, graphite),
         (32, 4, 61, ink),
         (33, 3.5, 63, metal),
         (32.3, 3, 65, carbon),
     ]:
-        disc((0, 0, z), r, h, mat, (0, 0, 0), 0.72)
+        disc((0, 0, z - (6.6 if lowered else 0)), r, h, mat, (0, 0, 0), 0.72)
 
 
 def head(view):
@@ -328,7 +334,7 @@ def paw(j, fraction):
 
 def body(view):
     """胸口上部留磁吸位，下部五灯独立；道具不靠手掌夹紧。"""
-    panel((0, 0, 80), 68, 32, 64, 7, white, 2.7)
+    panel((0, 0, 80), 68, 32, 64, 7, carbon, 2.7)
     panel((0, 0, 89), 70, 15, 66, 3, carbon, 1.6)
     panel((0, -32.2, 72), 26, 9, 2.8, 2.5, graphite, 1.1)
     for i in range(-2, 3):
@@ -336,7 +342,7 @@ def body(view):
     disc((0, -33.2, 88), 4.45, 1.15, graphite)
     disc((0, -33.84, 88), 3.1, 0.34, carbon)
     for j in [-1, 1]:
-        paw(j, {"cheeks": 1, "shoot": 0.39}.get(view, 0))
+        paw(j, {"cheeks": 1, "shoot": 0.39, "cover": int(j < 0)}.get(view, 0))
     panel((0, 32, 73), 16, 7, 2, 2, carbon, 0.75)
     block((0, 33.1, 73), (10, 0.5, 3.6), ink, 0.22)
     block((0, 33.4, 73), (7.7, 0.25, 1), metal, 0.1)
@@ -365,6 +371,58 @@ def backpack():
     panda_x(51.91, 119.8, 12, True)
 
 
+def lift():
+    """竹节电梯半程示意：两端翻板竖起，机器人在升降时收臂。"""
+    vertical = (0, 0, 0)
+    bamboo = material("竹青", "589044", 0.38)
+    ring = material("竹节", "a4ca67", 0.38)
+    gate = material("挡板", "aec99e")
+    ash = material("浅木", "dbc4a3", 0.62)
+    # 平台中心是局部原点，桌面在下方 106 mm，置物架在上方 94 mm。
+    block((0, 0, -4), (142, 158, 8), white, 3)
+    block((0, 0, -103), (153, 170, 6), graphite, 2.7)
+    gold = material("充电触点", "d4a657", 0.34, 0.6)
+    for y in (0, -25):
+        disc((0, y, -96), 2.4, 10, metal, vertical)
+        disc((0, y, -88), 1.4, 8, gold, vertical)
+    block((98, 0, -98), (62, 180, 16), white, 4.5)
+    block((0, 190, 84), (222, 202, 20), ash, 5)
+    block((0, 188, -16), (206, 175, 180), ash, 5)
+    for j in (-1, 1):
+        panel((0, j * 78, 36), 138, 80, 6, 10, white, 2)
+        panel((0, j * 81, 36), 126, 68, 2, 8, gate, 0.9)
+        for h in (29, 36, 43):
+            block((0, j * 82.1, h), (47, 1, 2.2), jade, 0.45)
+        disc((0, j * 78, 0), 4, 145, graphite, SIDE)
+        for side in (-1, 1):
+            disc((side * 73, j * 78, 0), 3, 2, leaf, SIDE)
+        block((j * 68, 0, 12), (7, 146, 33), white, 3)
+    block((-71, 0, 12), (4, 74, 19), carbon, 2)
+    for i in range(-2, 3):
+        block((-73, i * 12, 12), (1.6, 8.5, 5), leaf if i < 2 else pad, 0.7)
+    # 中央导轨与外侧竹节护罩分开表现，不代替丝杆、轴承和限位机构。
+    block((97, 0, 55), (30, 47, 298), ivory_white, 4)
+    block((82, 0, 55), (12, 30, 298), metal, 2)
+    block((74, 0, 3), (20, 52, 38), graphite, 4)
+    block((97, 0, 205), (48, 64, 18), carbon, 5)
+    for j in (-1, 1):
+        x, y = 98, 56 * j
+        disc((x, y, 51), 16, 282, bamboo, vertical, 2)
+        for i in range(5):
+            z = -43 + i * 55
+            disc((x, y, z), 17.6, 5, ring, vertical, 1.4)
+            disc((x, y, z + 3), 16.4, 1.6, leaf if i < 3 else jade, vertical)
+        disc((x, y, 192), 16.5, 6, ring, vertical, 2)
+        direction = -1.14 if j < 0 else 2.22
+        for k, (length, angle) in enumerate([(73, 0.12), (52, 0.76), (43, -0.58)]):
+            # 叶片的上下缘分开采样，保留尖端和弧形轮廓。
+            points = []
+            for t in [i / 16 for i in range(17)] + [i / 16 for i in range(15, 0, -1)]:
+                edge = -1 if len(points) < 17 else 1
+                points.append((length * t, (14 + edge * 9) * math.sin(PI * t)))
+            extrude(points, 2, [sprout, bamboo, jade][k], (x, y, 179), 0.4, (PI / 2, -angle, direction))
+
+
 def studio(view, pixels, samples):
     """统一软光与正交镜头，分别表现正面、前侧和后侧。"""
     scene = bpy.context.scene
@@ -380,7 +438,7 @@ def studio(view, pixels, samples):
     scene.view_settings.look = "AgX - Medium High Contrast"
     scene.world = bpy.data.worlds.new("环境")
     scene.world.color = (0.6, 0.65, 0.73)
-    block((0, 0, -2.01), (8000, 8000, 4), material("背景", "c8d1d2", 0.76, 0, 0.26), 0)
+    block((0, 0, -108.01 if view == "lift" else -2.01), (8000, 8000, 4), material("背景", "c8d1d2", 0.76, 0, 0.26), 0)
     for xyz, power, size, color in [
         ((-210, -260, 360), 2400000, 270, (1, 0.95, 0.89)),
         ((270, -110, 216), 1200000, 210, (0.81, 0.90, 1)),
@@ -398,6 +456,12 @@ def studio(view, pixels, samples):
     cam = bpy.data.objects.new("镜头", camera)
     bpy.context.collection.objects.link(cam)
     target = Vector((0, 0, 80))
+    if view == "lift":
+        camera.ortho_scale = 411
+        target = Vector((26, 3, 65))
+    if view == "cover":
+        camera.ortho_scale = 209
+        target.z = 77
     cam.location = target + Vector((math.sin(yaw) * 480, -math.cos(yaw) * 480, 480 * math.tan(up)))
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
     scene.camera = cam
@@ -417,7 +481,6 @@ if __name__ == "__main__":
         bpy.ops.wm.read_factory_settings(use_empty=True)
         white = material("陶瓷白", "f3f5f2", 0.36)
         ivory_white = material("后盖", "e2e6e5")
-        paint = material("标志", "f2f4f0", 0.4)
         carbon = material("黑壳", "22262c", 0.38, 0.14)
         graphite = material("石墨", "323840", 0.38, 0.18)
         metal = material("枪灰", "606973", 0.32, 0.62)
@@ -435,9 +498,17 @@ if __name__ == "__main__":
         tender = material("嫩叶", "aad358")
         ivory = material("笋底", "ede6bb")
         studio(view, opt.pixels, opt.samples)
-        chassis()
+        lowered = view in ("cover", "lift")
+        chassis(lowered)
+        fixed = set(bpy.context.scene.objects)
         head(view)
         body(view)
+        # 仅首页两张图采用布局 v0.2 的下沉座，保留此前四张外观对比图。
+        if lowered:
+            for obj in set(bpy.context.scene.objects) - fixed:
+                obj.location.z -= 6.6
+        if view == "lift":
+            lift()
         if view == "pack":
             backpack()
         bpy.context.scene.render.filepath = str(opt.out.resolve() / (view + ".jpg"))

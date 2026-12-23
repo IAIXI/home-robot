@@ -1,6 +1,6 @@
 # ORBIT · 桌面履带机器人外形提案
 
-[返回时间线](../../../docs/timeline.md) · [当天的取舍与原话](../../../docs/2026-12-22.md) · [N3-B 布局 PDF](layout/N3-B-layout-v0.1.pdf)
+[返回时间线](../../../docs/timeline.md) · [12 月 22 日](../../../docs/2026-12-22.md) · [12 月 23 日](../../../docs/2026-12-23.md) · [内部布局 v0.2](layout/N3-B-layout-v0.2.pdf)
 
 | 轮次 | 对比图或代表图 | 全部视图 |
 |---|---|---|
@@ -13,7 +13,9 @@
 | 07 · N3 配色 | [白甲 / 原色 / 银杆](round-7/N3-colors.jpg) | [三色与侧面](round-7/) |
 | N3-B · 场景与结构 | [整机](round-7/N3-B-front.jpg) · [竹节电梯](round-7/N3-B-lift.jpg) | [上身拆解](round-7/N3-B-exploded.jpg) · [带标注版](layout/01-exploded.jpg) |
 | 屏幕与胸灯 | [四种表情](screen/compare.jpg) | [屏幕动图、底图与磁流体备选](screen/) |
-| N3-B 空间预排 | [上身拆解](layout/01-exploded.jpg) | [四张布局图与 PDF](layout/) |
+| N3-B 空间预排 | [上身拆解](layout/01-exploded.jpg) | [内部布局 v0.1](layout/N3-B-layout-v0.1.pdf) |
+| 08 · 艾克斯 | [举掌叫梯](round-8/cover.jpg) · [竹节电梯](round-8/lift.jpg) | [捧脸](round-8/cheeks.jpg) · [抱竹笋](round-8/shoot.jpg) · [背包](round-8/pack.jpg) · [交互动图](round-8/motions/preview.gif) |
+| 08 · 下沉磁吸座 | [整机拆解](round-8/exploded.jpg) | [内部布局 v0.2](layout/N3-B-layout-v0.2.pdf) · [专属头板 A0](../../../hardware/ax-01/AX-H01/) |
 
 ## 第一轮模型说明（仅 A、B Luma，不是 N3-B）
 

@@ -82,7 +82,7 @@
 
 [阅读当天图文纪要和待验证项 →](2026-12-22.md)　·　[早期图纸索引](images/)　·　[ORBIT 全部视图](../mechanical/concept/orbit/)
 
-## 2026-12-23 · 艾克斯学会捧脸
+## 2026-12-23 · 从艾克斯的捧脸动作到头板原理图
 
 [![艾克斯 B 版：举掌叫梯、喂竹笋、装背包](../mechanical/concept/orbit/round-8/motions/preview.gif)](2026-12-23.md)
 
@@ -92,8 +92,12 @@
 | 标志 | 比较切角、熊猫、竹叶与具象徽记后，选用有两处眼斑镂空的**熊猫 X** | [原始矢量](../mechanical/concept/orbit/round-8/archive/x-v1/B-Panda-light.svg) |
 | 机械臂 | 每臂两轴 → 每侧一舵机四杆 → A 侧摆、B 捧脸、C 屈肘。选 B，掌间给竹笋留空 | [三份离线演示](../mechanical/concept/orbit/round-8/motions/) · [净距复核](../mechanical/concept/orbit/round-8/clearance.py) |
 | 磁互动 | 叫梯感应点从竹柱移到脸侧，胸前吸附竹笋，后盖装无源背包 | [四张外观图与设计记录](2026-12-23.md) · [外观生成脚本](../mechanical/concept/orbit/round-8/render.py) |
+| 配色 | 从黑肩白腹、黑底盘改为黑身、白底盘，头部和黑色三角履带不变，竹绿只作点缀 | [定稿配色](../mechanical/concept/orbit/round-8/idle.jpg) |
+| 内部布局 | 座圈和上身下沉 6.6 mm，模型高度约 164.9 mm；发现参考屏体四角顶壳 | [布局 v0.2](../mechanical/concept/orbit/layout/N3-B-layout-v0.2.pdf) · [整机拆解与乘梯](2026-12-23.md#layout) |
+| 专属 PCB | 面包板留作验证，选模组直焊；分头板、胸板和底盘，舵机电流不经过头板 | [AX-01 分板](../hardware/ax-01/) · [引脚分配](../hardware/ax-01/head-pins.csv) |
+| 头板 A0 | 完成芯片初选和五页原理图，核对工程格式与引脚网络 | [AX-H01 选型](../hardware/ax-01/AX-H01/) · [EDA 工程](../hardware/ax-01/AX-H01/AX-H01.epro2) · [BOM](../hardware/ax-01/AX-H01/BOM.csv) |
 
-当前是外观、二维轨迹与交互方案，尚未验证样机、磁场或电梯联动。
+下一步先核实屏幕外框、排线、相机电平与功放供电，再做 PCB 布局。尚未打样，磁互动和电梯联动仍是设计方案。
 
 <a name="commits"></a>
 
