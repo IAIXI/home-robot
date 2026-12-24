@@ -14,11 +14,11 @@
 
 目标是做一台能对话、在桌面移动、举掌呼叫竹节电梯并回充的机器人。熊猫上身靠磁吸定位，取下后用平底圈独立摆放，接背面 Type-C 供电。
 
-**2026-12-23 · [AX-H01 头板](hardware/ax-01/AX-H01/)完成芯片初选和五页原理图。** [内部布局 v0.2](docs/2026-12-23.md#layout)将整机模型高度降至约 164.9 mm。图为概念渲染，尚未打样。下一步先核对屏幕外框和排线，再做 PCB 布局。
+**2026-12-24 · [AX-H01 头板](hardware/ax-01/AX-H01/)完成 A1 电气修订，新增舵机心跳保护和相机隔离。** [内部布局 v0.2](docs/2026-12-23.md#layout)将整机模型高度降至约 164.9 mm。图为概念渲染，尚未打样。下一步先核对屏幕外框和排线，再做 PCB 布局。
 
 ## 工程入口
 
-- [三板分工](hardware/ax-01/) · [原理图工程](hardware/ax-01/AX-H01/AX-H01.epro2) · [五页图纸 HTML](hardware/ax-01/AX-H01/AX-H01.html) · [BOM](hardware/ax-01/AX-H01/BOM.csv) · [内部布局 PDF](mechanical/concept/orbit/layout/N3-B-layout-v0.2.pdf)
+- [三板分工](hardware/ax-01/) · [原理图工程](hardware/ax-01/AX-H01/AX-H01.epro2) · [六页图纸 HTML](hardware/ax-01/AX-H01/AX-H01.html) · [BOM](hardware/ax-01/AX-H01/BOM.csv) · [内部布局 PDF](mechanical/concept/orbit/layout/N3-B-layout-v0.2.pdf)
 - [系统架构 V2.0](docs/robot-system-design-v2.0.md) · [实战派参考板分析](hardware/szpi-esp32s3/analysis/) · [履带底盘](hardware/chassis/) · [电梯充电座](hardware/elevator-dock/)
 - [控制指令校验与测试](server/) · [尺寸与下一步验证](docs/2026-12-23.md#check)
 - [从家庭助手到熊猫机器人的完整时间线](docs/timeline.md)收录早期计划、原型、采购模板和旧版图纸。旧文档里的“当前”仅指当时。

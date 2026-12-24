@@ -95,9 +95,13 @@
 | 配色 | 从黑肩白腹、黑底盘改为黑身、白底盘，头部和黑色三角履带不变，竹绿只作点缀 | [定稿配色](../mechanical/concept/orbit/round-8/idle.jpg) |
 | 内部布局 | 座圈和上身下沉 6.6 mm，模型高度约 164.9 mm；发现参考屏体四角顶壳 | [布局 v0.2](../mechanical/concept/orbit/layout/N3-B-layout-v0.2.pdf) · [整机拆解与乘梯](2026-12-23.md#layout) |
 | 专属 PCB | 面包板留作验证，选模组直焊；分头板、胸板和底盘，舵机电流不经过头板 | [AX-01 分板](../hardware/ax-01/) · [引脚分配](../hardware/ax-01/head-pins.csv) |
-| 头板 A0 | 完成芯片初选和五页原理图，核对工程格式与引脚网络 | [AX-H01 选型](../hardware/ax-01/AX-H01/) · [EDA 工程](../hardware/ax-01/AX-H01/AX-H01.epro2) · [BOM](../hardware/ax-01/AX-H01/BOM.csv) |
+| 头板 A0 | 完成芯片初选和五页原理图，核对工程格式与引脚网络 | [A0 工程与清单](https://github.com/IAIXI/home-robot/tree/f04080c756377efcee67b9d670d1132b50e30b9b/hardware/ax-01/AX-H01) |
 
-下一步先核实屏幕外框、排线、相机电平与功放供电，再做 PCB 布局。尚未打样，磁互动和电梯联动仍是设计方案。
+## 2026-12-24 · 头板 A1
+
+[六页原理图](../hardware/ax-01/AX-H01/AX-H01.html)加入舵机心跳超时保护、2 A 降压和相机电平转换，改用 PAM8302A。导入副本后原理图 DRC 无错误、无警告。[EDA 工程](../hardware/ax-01/AX-H01/AX-H01.epro2) · [装配边界与验证](../hardware/ax-01/AX-H01/) · [BOM](../hardware/ax-01/AX-H01/BOM.csv)
+
+下一步先核实屏幕外框、排线与相机时序，再做 PCB 布局。尚未打样，磁互动和电梯联动仍是设计方案。
 
 <a name="commits"></a>
 
