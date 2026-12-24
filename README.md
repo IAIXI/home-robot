@@ -21,4 +21,5 @@
 - [三板分工](hardware/ax-01/) · [原理图工程](hardware/ax-01/AX-H01/AX-H01.epro2) · [六页图纸 HTML](hardware/ax-01/AX-H01/AX-H01.html) · [BOM](hardware/ax-01/AX-H01/BOM.csv) · [内部布局 PDF](mechanical/concept/orbit/layout/N3-B-layout-v0.2.pdf)
 - [系统架构 V2.0](docs/robot-system-design-v2.0.md) · [实战派参考板分析](hardware/szpi-esp32s3/analysis/) · [履带底盘](hardware/chassis/) · [电梯充电座](hardware/elevator-dock/)
 - [控制指令校验与测试](server/) · [尺寸与下一步验证](docs/2026-12-23.md#check)
+- [交接说明](docs/handoff.md)：当前进度、已定决定和下一步
 - [从家庭助手到熊猫机器人的完整时间线](docs/timeline.md)收录早期计划、原型、采购模板和旧版图纸。旧文档里的“当前”仅指当时。
