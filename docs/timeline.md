@@ -97,11 +97,17 @@
 | 专属 PCB | 面包板留作验证，选模组直焊；分头板、胸板和底盘，舵机电流不经过头板 | [AX-01 分板](../hardware/ax-01/) · [引脚分配](../hardware/ax-01/head-pins.csv) |
 | 头板 A0 | 完成芯片初选和五页原理图，核对工程格式与引脚网络 | [A0 工程与清单](https://github.com/IAIXI/home-robot/tree/f04080c756377efcee67b9d670d1132b50e30b9b/hardware/ax-01/AX-H01) |
 
-## 2026-12-24 · 头板 A1
+## 2026-12-24 · 头板 A1 与胸板 A0
 
 [六页原理图](../hardware/ax-01/AX-H01/AX-H01.html)加入舵机心跳超时保护、2 A 降压和相机电平转换，改用 PAM8302A。导入副本后原理图 DRC 无错误、无警告。[EDA 工程](../hardware/ax-01/AX-H01/AX-H01.epro2) · [装配边界与验证](../hardware/ax-01/AX-H01/) · [BOM](../hardware/ax-01/AX-H01/BOM.csv)
 
-下一步先核实屏幕外框、排线与相机时序，再做 PCB 布局。尚未打样，磁互动和电梯联动仍是设计方案。
+同日两处缺货料换为立创有货的等效料：U12 改为 SN74LVC1G123DCUR（DCU 封装），C80/C83 改为 CGA0805C0G103J500MT。
+
+**胸板 AX-T01 A0。** [五页原理图](../hardware/ax-01/AX-T01/AX-T01.html)：TPS2121 在底盘 5 V 与背部 USB-C 间选源（底盘优先），TPS63070 单独稳压头板 5 V；舵机支路默认断开、限流，`SERVO_EN` 本地下拉；PWM、UART 与 `STOP_N` 加掉电隔离；TCA9534 驱动五颗绿灯并读三路检测。J1 与头板 J8 的 14 针逐针一致，两个工程导入副本后原理图 DRC 均无错误、无警告。[EDA 工程](../hardware/ax-01/AX-T01/AX-T01.epro2) · [说明与待测项](../hardware/ax-01/AX-T01/) · [BOM](../hardware/ax-01/AX-T01/BOM.csv)
+
+参考屏 ET032QV02-T 经核为 TN 常白屏，不再采用。国内常见的 3.2 英寸 IPS 外框为 55.04 × 77.70 mm，放不进 94 × 68 mm 头壳；改按 50.0 × 69.2 mm 的 2.8 英寸 IPS 评估，先买带板模块验证黑底和背光。
+
+下一步：屏幕到货后核实外框、排线与背光，再做头板和胸板 PCB 布局；底盘须保证 5 V 不早于本地 3.3 V 有效、掉电时 I/O 高阻。尚未打样，磁互动和电梯联动仍是设计方案。
 
 <a name="commits"></a>
 

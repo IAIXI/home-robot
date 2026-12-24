@@ -25,7 +25,9 @@ DNP 位号均保留封装，在工程中设 `Assembly=DNP`、`Add into BOM=no`�
 
 ### 舵机许可不是常高电平
 
-U2.P3 `ARM_REQ` → U12 低有效清零端；U2.P7 `ARM_HB` → U12 的 B 上升沿输入。A 接地。R68、R69 分别下拉请求和心跳；U12.Q 经 J8.10 输出 `SERVO_EN`，R54 下拉。U12 是 [SN74LVC1G123DCTR](https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf)（C123302），不是电源开关。R70 100 kΩ、C87 1 µF，按手册 §8.2 曲线估算脉宽约 100 ms，**不是保证的最大断电时间**。
+U2.P3 `ARM_REQ` → U12 低有效清零端；U2.P7 `ARM_HB` → U12 的 B 上升沿输入。A 接地。R68、R69 分别下拉请求和心跳；U12.Q 经 J8.10 输出 `SERVO_EN`，R54 下拉。U12 是 [SN74LVC1G123DCUR](https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf)（C352969），不是电源开关。R70 100 kΩ、C87 1 µF 不变；按 TI SCES586E 图 8-3（3.3 V，25 °C），`100 kΩ × 1 µF`（K ≈ 1）对应约 `10⁸ ns = 100 ms`，**不是保证的最大断电时间**。
+
+U12 换用 **TI DCU0008A**（VSSOP-8），按图 4-2、表 4-1 核对 1–8 脚：A/GND、B/ARM_HB、CLR_N/ARM_REQ、GND、Q/SERVO_EN、Cext/WD_C、Rext-Cext/WD_RC、VCC/3V3_LOGIC。封装顶视 1 脚在左下圆点侧，底排从左到右 1–4，顶排 8–5；系统库焊盘约 0.28 × 0.905 mm、节距 0.50 mm、排距 2.805 mm，脚序和节距符合 DCU。TI 示例为 0.30 × 0.85 mm、排距 3.10 mm；布局前复核焊趾余量与钢网。原 DCT 不可直接贴装。2026-12-24 查 LCSC：新 U12 库存 2705，C80/C83 同料库存 8450。
 
 1. 复位后先将 P3、P7 都写低。保持 P7 低再升 P3，避免 B 高时释放清零端直接触发。建立两路安全 PWM，完成自检后才发送首个上升沿。
 2. 仅在控制任务正常、允许运动时每约 20 ms 发一个完整低→高→低脉冲。不得用独立定时中断无条件续期。P3 低会清掉 Q；P7 卡高、卡低或停写时，最后一个脉冲结束后 Q 回低。失联恢复后须重新授权。
@@ -48,13 +50,13 @@ U2.P3 `ARM_REQ` → U12 低有效清零端；U2.P7 `ARM_HB` → U12 的 B 上升
 
 ## 04–05 · 音频
 
-ES7210 双麦采集，CH3 保留差分播放回采。R36 接 SDOUT1；要同时采三路必须验证 TDM 时隙、ES8311 共享时钟和驱动支持，不能据此宣称已实现回声消除。R65–67 为 MCLK、BCLK、WS 源端 22 Ω；原两端 22 pF 对地负载均不装。C80/C83 改为 10 nF C0G；C81/C84 不装。C43 及耦合电容布在采集芯片侧，避开 ZTS6216 声孔与振动区。验证双麦偏置、噪声和机械振动。
+ES7210 双麦采集，CH3 保留差分播放回采。R36 接 SDOUT1；要同时采三路必须验证 TDM 时隙、ES8311 共享时钟和驱动支持，不能据此宣称已实现回声消除。R65–67 为 MCLK、BCLK、WS 源端 22 Ω；原两端 22 pF 对地负载均不装。C80/C83 选 CGA0805C0G103J500MT（C47117442，0805，10 nF C0G ±5%，50 V）；C81/C84 不装。C43 及耦合电容布在采集芯片侧，避开 ZTS6216 声孔与振动区。验证双麦偏置、噪声和机械振动。
 
 U11 使用 [PAM8302AASCR](https://www.diodes.com/assets/Datasheets/PAM8302A.pdf)（C113367，MSOP-8，推荐供电上限 5.5 V）。2 脚 NC、5 脚 VO+、8 脚 VO−，去掉旧 C79；R42/R43 各 51 kΩ，差分增益约 `150/(10+51) = 2.46`。R39/R41/R44 改 0805 跳线。J7.1/2 接扬声器两端，**均不能接地**。先保持 P1 低及 DAC 静音，供电稳定后按手册建议延时约 10 ms 再使能，掉电前静音关断。验证峰值、温升、削顶、启动爆音及 EMI，5 V 含瞬态不得超过 5.5 V。
 
 ## 06 · 相机选件
 
-仅按 IO 与供电均为 2.8 V、PWDN 高有效、RESET 低有效的模组设计。U7 供电，J6.6 已从 EN 拆至 `CAM_RST_N`。两颗 [SN74AXC8T245PWR](https://www.ti.com/lit/ds/symlink/sn74axc8t245.pdf) A 侧 3.3 V、B 侧 2.8 V：U13 双方向脚 `00`，D0–7 从 B 到 A；U14 为 `01`，低四位返回 PCLK、HREF、VSYNC，高四位送出 XCLK、PWDN、RESET 与 SCCB 使能。U15 [TCA9406DCTR](https://www.ti.com/lit/ds/symlink/tca9406.pdf) 的 A/B 电源方向与 U13/14 相反，分别为 2.8/3.3 V。U12、U15 按各自 **TI DCT** 图核对焊盘和 1 脚方向，不能只看商城的八脚封装简称。
+仅按 IO 与供电均为 2.8 V、PWDN 高有效、RESET 低有效的模组设计。U7 供电，J6.6 已从 EN 拆至 `CAM_RST_N`。两颗 [SN74AXC8T245PWR](https://www.ti.com/lit/ds/symlink/sn74axc8t245.pdf) A 侧 3.3 V、B 侧 2.8 V：U13 双方向脚 `00`，D0–7 从 B 到 A；U14 为 `01`，低四位返回 PCLK、HREF、VSYNC，高四位送出 XCLK、PWDN、RESET 与 SCCB 使能。U15 [TCA9406DCTR](https://www.ti.com/lit/ds/symlink/tca9406.pdf) 的 A/B 电源方向与 U13/14 相反，分别为 2.8/3.3 V。U15 仍为 **TI DCT**，与 U12 的 DCU 不可互换。
 
 R25 默认拉高 P2 网络，转换器高阻，R71/R72 令相机保持复位、休眠，R73 关闭 SCCB。R76/R3 分别下拉主控侧 VSYNC/HREF。先在主控侧建立 XCLK，再拉低 P2。**相机复位与主控独立，但时钟放行、退出休眠和释放复位由同一信号联动**。若实物要求先送若干周期时钟、再单独释放复位，须先改控制电路。校核对接座、24 脚针序、IO 电压、DVP 时序与转换器面积后再装，不可仅凭外形插接。
 
