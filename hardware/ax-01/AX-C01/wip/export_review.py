@@ -2,7 +2,7 @@
 import base64, csv, json, zipfile
 from pathlib import Path
 from build import inv, WORK, NAME
-from design import parts, PAGES
+from build import parts, PAGES
 
 work = Path(WORK)
 sid = (work / 'psid').read_text().strip()

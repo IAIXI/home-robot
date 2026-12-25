@@ -17,8 +17,9 @@ def table(board):
 
 
 def documents(board):
+    # 子目录可存放同一块板的待审版本，各版工程以末级目录命名。
     docs = []
-    with zipfile.ZipFile(BASE / board / (board+'.epro2')) as z:
+    with zipfile.ZipFile(BASE / board / (Path(board).name+'.epro2')) as z:
         assert z.testzip() is None
         for line in z.read(next(n for n in z.namelist() if n.endswith('.epru'))).decode('utf-8-sig').splitlines():
             if not line.strip(): continue

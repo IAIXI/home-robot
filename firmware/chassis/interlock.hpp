@@ -9,12 +9,15 @@ struct Sample {
     ms at{};
     bool fresh(ms now, ms limit) const { return valid && ms(now-at)<limit; }
 };
+// 只接受经独立输入检测确认的状态。双源、切换中和检测故障均无许可。
+enum class Supply { unknown, battery, usb, dock, dual };
 struct Inputs {
     ms now{};
     Sample battery{}, heartbeat{}, perception{}, source{};
     unsigned mv{};
-    bool logic_ok{}, present{}, boost_ok{}, upper_ok{}, stop_n{}, driver_ok{};
-    bool front_clear{}, rear_clear{}, docked{}, dock_known{}, external_power{};
+    bool feedback_valid{}, logic_ok{}, present{}, boost_ok{}, upper_ok{}, stop_n{}, driver_ok{};
+    bool front_clear{}, rear_clear{}, docked{}, dock_known{};
+    Supply supply=Supply::unknown;
     unsigned floor_clear{}; // Bits FL, FR, RL, RR. Unknown or stale = not clear.
     bool source_qualified{}, ntc_ok{}, charge_budget{}, current_zero{}, standstill{};
     bool power{}, arm{}, move{}, home_only{}, charge{}, stop{};
@@ -28,18 +31,26 @@ class Interlock {
     Stage stage=Stage::off;
     bool initialized=false, prev_p=false, prev_a=false, prev_m=false, prev_c=false;
     bool servo_armed=false, armed=false, moving=false, homing=false, charging=false;
+    Supply prior_supply=Supply::unknown;
     ms prior{}, entered{}, started{}, duration{};
 public:
+    /// 每次采样复查电源与动作许可，故障恢复后须重新发出请求。
     Outputs tick(const Inputs& i) {
         const bool tick_ok=initialized && ms(i.now-prior)<50;
         const bool p=tick_ok && i.power && !prev_p;
         const bool a=tick_ok && i.arm && !prev_a;
         const bool m=tick_ok && i.move && !prev_m;
+        // 换源即作废旧许可。先在新电源合格时观察到请求低，再接受上升沿。
+        const bool source_fresh=i.source.fresh(i.now,100);
+        const bool qualified=source_fresh && i.source_qualified &&
+            (i.supply==Supply::usb || (i.supply==Supply::dock && i.dock_known && i.docked));
+        const bool same_source=qualified && prior_supply==i.supply;
+        prior_supply=qualified ? i.supply : Supply::unknown;
         const bool c=tick_ok && i.charge && !prev_c;
         prior=i.now; initialized=true;
         prev_p=i.power; prev_a=i.arm; prev_m=i.move; prev_c=i.charge;
         const bool battery=i.battery.fresh(i.now,100) && i.mv>=3300 && i.mv<=4200;
-        const bool supply=tick_ok && i.logic_ok && battery && i.present && i.power && !i.charge;
+        const bool supply=tick_ok && i.logic_ok && i.feedback_valid && battery && i.present && i.power && !i.charge;
         if (!supply) stage=Stage::off;
         else switch(stage) {
             case Stage::off:
@@ -60,7 +71,7 @@ public:
         const bool safe=stage==Stage::ready && i.stop_n && !i.stop && i.driver_ok &&
             i.heartbeat.fresh(i.now,300) && i.perception.fresh(i.now,50) &&
             i.floor_clear==15 && i.front_clear && i.rear_clear && i.dock_known &&
-            !i.docked && i.source.fresh(i.now,100) && !i.external_power && !i.charge;
+            !i.docked && source_fresh && i.supply==Supply::battery && !i.charge;
         const bool low=i.mv<3400;
         if (!safe || !i.arm || (moving && (ms(i.now-started)>=duration ||
             !i.move || (low && !homing) || homing!=i.home_only))) {
@@ -74,8 +85,7 @@ public:
         }
         if (!armed || i.mv<3500) servo_armed=false;
         // Bench profile: no concurrent upper power or motion, qualified source required.
-        const bool allow=tick_ok && i.logic_ok && i.source.fresh(i.now,100) &&
-            i.external_power && i.source_qualified && i.ntc_ok && i.charge_budget &&
+        const bool allow=tick_ok && i.logic_ok && i.feedback_valid && same_source && i.ntc_ok && i.charge_budget &&
             i.standstill && i.current_zero && i.charge && !i.arm && !i.move &&
             !i.power && !i.upper_ok && !i.boost_ok && !i.stop && battery;
         charging=allow && (charging || c);

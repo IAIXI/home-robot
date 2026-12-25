@@ -3,11 +3,17 @@ WORK = os.environ.get('AXC01_WORK', '/tmp/axC01w')
 os.makedirs(WORK, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 import json, subprocess, time
-from design import parts, PAGES
+REV = os.environ.get('AXC01_REV', 'A1')
+if REV == 'A2':
+    from design_a2 import parts, PAGES
+elif REV == 'A1':
+    from design import parts, PAGES
+else:
+    raise ValueError('仅支持 AXC01_REV=A1 或 A2')
 
 ROOT = os.path.join(WORK, 'proj')
-NAME = 'AX-C01-A1'
-SCH = 'AX-C01 Rev A1'
+NAME = f'AX-C01-{REV}'
+SCH = f'AX-C01 Rev {REV}'
 
 
 def cli(*a):
@@ -22,11 +28,12 @@ def inv(sid, code, timeout=900000):
     return cli('invoke', '--session', sid, '--code-file', os.path.join(WORK, '_b.js'), '--timeout', str(timeout))
 
 def main():
-    # 每次构建使用新目录，绝不关闭同名会话或删除用户正在编辑的工程。
+    """使用全新目录生成所选版本，逐页确认命名后再放置器件。"""
     d = f'{ROOT}/{NAME}'
     os.makedirs(d, exist_ok=False)
     base = json.load(open(os.path.join(HERE, 'eprj3-template.json')))
-    base.update(name=NAME, profile={}, config='', boards=[], created_at='2026-12-24 20:00:00', updated_at='2026-12-24 20:00:00')
+    now = time.strftime('%Y-%m-%d %H:%M:%S')
+    base.update(name=NAME, profile={}, config='', boards=[], created_at=now, updated_at=now)
     json.dump(base, open(f'{d}/{NAME}.eprj3', 'w'), ensure_ascii=False, indent=2)
     sid = cli('open', '--path', f'{d}/{NAME}.eprj3', '--headless')['sessionId']
     open(os.path.join(WORK, 'psid'), 'w').write(sid)
@@ -39,8 +46,15 @@ if(b.name!=='AX-C01'){await eda.dmt_Board.modifyBoardName(b.name,'AX-C01');}
 b=await sch();if(b.schematic.name!==%s)await eda.dmt_Schematic.modifySchematicName(b.schematic.uuid,%s);
 const want=%s;
 for(let k=0;k<want.length;k++){b=await sch();let pages=b.schematic.page;
- if(pages.length<=k){await eda.dmt_Schematic.createSchematicPage(b.schematic.uuid);await W(800);b=await sch();pages=b.schematic.page;}
- if(pages[k].name!==want[k])await eda.dmt_Schematic.modifySchematicPageName(pages[k].uuid,want[k]);await W(300);}
+ if(pages.length<=k)await eda.dmt_Schematic.createSchematicPage(b.schematic.uuid);
+ for(let attempt=0;attempt<20;attempt++){
+  b=await sch();const page=b.schematic.page[k];
+  if(page?.name===want[k])break;
+  if(attempt===19)throw Error('图页命名失败 '+want[k]);
+  if(page&&attempt%%4===0)await eda.dmt_Schematic.modifySchematicPageName(page.uuid,want[k]);
+  await W(800);
+ }
+}
 b=await sch();return JSON.stringify(b.schematic.page.map(p=>p.name));""" % (json.dumps(SCH), json.dumps(SCH), json.dumps(PAGES, ensure_ascii=False))
     print('pages', inv(sid, setup), flush=True)
     report = {}

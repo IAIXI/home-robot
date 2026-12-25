@@ -13,6 +13,9 @@ fi
 "$tmp/interlock"
 python3 -B -m unittest discover -s server -p 'test_*.py'
 python3 -B hardware/ax-01/verify_interfaces.py
+python3 -B hardware/ax-01/AX-C01/check_power.py
+python3 -B hardware/ax-01/verify_a2.py
+python3 -B hardware/ax-01/AX-C01/check_inputs_a2.py
 python3 -B hardware/ax-01/verify_pads.py >"$tmp/pads.json"
 cmp hardware/ax-01/pad-audit.json "$tmp/pads.json"
 python3 -B mechanical/concept/orbit/round-8/sim/kinematics.py

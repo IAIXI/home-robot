@@ -6,6 +6,8 @@ from collections import Counter
 from verify_interfaces import BASE, decode, documents, table
 
 def audit(board):
+    # A2 与基线分目录，摘要取对应版本的工程文件。
+    archive=BASE/board/((BASE/board).name+'.epro2')
     docs=documents(board)
     nets=decode(board)
     assert nets==table(board)
@@ -39,7 +41,7 @@ def audit(board):
         nums=Counter(p['num'] for p in pads)
         pins={num for r,num in nets if r==ref}
         assert pins==set(nums) and pins,(board,ref,pins^set(nums))
-        if board=='AX-C01' and ref=='J1':
+        if board.split('/')[0]=='AX-C01' and ref=='J1':
             assert abs(abs(pads[0]['centerX']-pads[1]['centerX'])*.0254-2.54)<1e-5
         # One net for each repeated number. Retain the entire mapping for later PCB comparison.
         for n,k in nums.items():
@@ -47,7 +49,7 @@ def audit(board):
                 assert nets[ref,n]!='NC'
                 repeated[ref+'.'+n]=dict(net=nets[ref,n],pads=k,footprint=name)
         count+=len(pads)
-    return dict(archive_sha256=hashlib.sha256((BASE/board/(board+'.epro2')).read_bytes()).hexdigest(),
+    return dict(archive_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),
                 refs=len(refs),symbol_pins=len(nets),library_pads=count,
                 shared_numbers=repeated,assembly=Counter(r['状态'] for r in rows),
                 placeholders=sorted(r for r,v in bom.items() if '占位' in v['状态']),

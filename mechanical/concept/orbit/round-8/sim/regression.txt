@@ -1,7 +1,8 @@
+PASS cutoff model: 11 independent monitor faults with frozen MCU requests
 PASS chassis policy: faults, restarts, freshness, timing, rollover, power and charge
 ..........
 ----------------------------------------------------------------------
-Ran 10 tests in 0.001s
+Ran 10 tests in 0.000s
 
 OK
 AX-H01 183 610 pins, 0 differences
@@ -9,6 +10,16 @@ AX-T01 106 325 pins, 0 differences
 AX-C01 143 488 pins, 0 differences
 H.J8 ↔ T.J1 14/14
 T.J2 ↔ C.J5 8/8 including presence detection
+A1 review: 7.409 A scenario, Rpath < 16.20 mOhm vs > 18.00 mOhm for hypothetical 10 A trip
+A1 review: R23+R24 <= 202.0 kOhm, PR1 3.896..4.716 V (not sign-off)
+A2: 278 parts, 958 pins, 970 pads
+A2: 9 frozen-request faults, 64 charge combinations and 2 direct source swaps verified
+DOCK: nominal limit 1.235 A
+  UV rise 4.569..4.743 V, fall 4.155..4.328 V
+  OV rise 5.281..5.484 V, fall 4.803..5.004 V
+USB: nominal limit 0.514 A
+  UV rise 4.569..4.743 V, fall 4.155..4.328 V
+  OV rise 5.281..5.484 V, fall 4.803..5.004 V
 {
   "fault_cases": 26,
   "sample_hz": 50,

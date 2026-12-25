@@ -1,0 +1,222 @@
+{
+  "name": "AX-C01-A2",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-24 20:00:00",
+  "updated_at": "2026-12-24 20:00:00",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "78bb4d9835ac89f4",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "78bb4d9835ac89f4",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "c35e3e02156a3296": {
+        "uuid": "c35e3e02156a3296",
+        "title": "AX-C01",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "d2589fbc79f8897e": {
+        "uuid": "d2589fbc79f8897e",
+        "name": "AX-C01 Rev A2",
+        "board": "c35e3e02156a3296",
+        "source": "",
+        "version": "1798171301872",
+        "updateTime": 1798171301872
+      }
+    },
+    "sheets": {
+      "5cbd10a9cbe9d5bf": {
+        "uuid": "5cbd10a9cbe9d5bf",
+        "title": "01 电池保护与充电",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798170584735",
+        "updateTime": 1798170584735
+      },
+      "fc37453f7bdca0dc": {
+        "uuid": "fc37453f7bdca0dc",
+        "title": "02 升压与上身供电",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798170686127",
+        "updateTime": 1798170686127
+      },
+      "030f043f36ac3656": {
+        "uuid": "030f043f36ac3656",
+        "title": "03 欠压、电量检测与磁吸座",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798170753496",
+        "updateTime": 1798170753496
+      },
+      "f7a4528fbc116559": {
+        "uuid": "f7a4528fbc116559",
+        "title": "04 主控",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798170787064",
+        "updateTime": 1798170787064
+      },
+      "e472d1cff5f63404": {
+        "uuid": "e472d1cff5f63404",
+        "title": "05 输入选源、USB 与调试口",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798170869510",
+        "updateTime": 1798170869510
+      },
+      "a0df80d9ddf86f02": {
+        "uuid": "a0df80d9ddf86f02",
+        "title": "06 电机驱动与编码器",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798170921326",
+        "updateTime": 1798170921326
+      },
+      "aad48cae332ec6b5": {
+        "uuid": "aad48cae332ec6b5",
+        "title": "07 防跌落、红外与测距",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798170963761",
+        "updateTime": 1798170963761
+      },
+      "e91bd0406ba39129": {
+        "uuid": "e91bd0406ba39129",
+        "title": "08 底座与 USB 输入保护",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 8,
+        "source": "",
+        "version": "1798171017285",
+        "updateTime": 1798171017285
+      },
+      "66d8b99b3af3c74a": {
+        "uuid": "66d8b99b3af3c74a",
+        "title": "09 供电监测与心跳",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 9,
+        "source": "",
+        "version": "1798171066757",
+        "updateTime": 1798171066757
+      },
+      "afb96ba82be9445d": {
+        "uuid": "afb96ba82be9445d",
+        "title": "10 上身分级许可",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 10,
+        "source": "",
+        "version": "1798171107312",
+        "updateTime": 1798171107312
+      },
+      "f8ab1e412c8c8355": {
+        "uuid": "f8ab1e412c8c8355",
+        "title": "11 电机停车互锁",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 11,
+        "source": "",
+        "version": "1798171123691",
+        "updateTime": 1798171123691
+      },
+      "263ff575a452c440": {
+        "uuid": "263ff575a452c440",
+        "title": "12 外部供电检测与充电",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 12,
+        "source": "",
+        "version": "1798171158465",
+        "updateTime": 1798171158465
+      },
+      "595a04dab5f610bf": {
+        "uuid": "595a04dab5f610bf",
+        "title": "13 监测回读",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 13,
+        "source": "",
+        "version": "1798171176221",
+        "updateTime": 1798171176221
+      },
+      "ee6299ab51c3d031": {
+        "uuid": "ee6299ab51c3d031",
+        "title": "14 掉压保护与复位",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 14,
+        "source": "",
+        "version": "1798171301872",
+        "updateTime": 1798171301872
+      },
+      "60234a3c1a003742": {
+        "uuid": "60234a3c1a003742",
+        "title": "15 充电来源锁存",
+        "schematic_uuid": "d2589fbc79f8897e",
+        "zIndex": 15,
+        "source": "",
+        "version": "1798171268604",
+        "updateTime": 1798171268604
+      }
+    },
+    "pcbs": {
+      "9735a8679c91d605": {
+        "uuid": "9735a8679c91d605",
+        "title": "PCB1",
+        "board": "c35e3e02156a3296",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798170453736",
+        "updateTime": 1798170453736
+      }
+    },
+    "panels": {
+      "fe93e19baa28153a": {
+        "uuid": "fe93e19baa28153a",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}
