@@ -17,6 +17,8 @@
 | 08 · 艾克斯 | [举掌叫梯](round-8/cover.jpg) · [竹节电梯](round-8/lift.jpg) | [捧脸](round-8/cheeks.jpg) · [抱竹笋](round-8/shoot.jpg) · [背包](round-8/pack.jpg) · [交互动图](round-8/motions/preview.gif) |
 | 08 · 下沉磁吸座 | [整机拆解](round-8/exploded.jpg) | [内部布局 v0.2](layout/N3-B-layout-v0.2.pdf) · [专属头板 A0](../../../hardware/ax-01/AX-H01/) |
 
+[当前装配复核 v0.3](round-8/复核记录.md) · 五种姿态统一下沉座，新增肩部、屏幕、进站检查。拆解图与 v0.2 PDF 为历史资料。
+
 ## 第一轮模型说明（仅 A、B Luma，不是 N3-B）
 
 ![左为 Mochi，右为 Luma](options.jpg)

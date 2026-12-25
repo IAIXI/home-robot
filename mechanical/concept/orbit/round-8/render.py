@@ -2,6 +2,7 @@
 
 import argparse
 import itertools
+import sys
 import math
 import re
 from pathlib import Path
@@ -25,8 +26,9 @@ def material(name, color, rough=0.45, metal=0, glow=0):
     mat = bpy.data.materials.new(name)
     if not mat.use_nodes:
         mat.use_nodes = True
-    bs = mat.node_tree.nodes.get("Principled BSDF")
+    bs = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     rgb = tuple((c / 255) ** 2.2 for c in bytes.fromhex(color)) + (1,)
+    mat.diffuse_color = rgb
     bs.inputs["Base Color"].default_value = rgb
     bs.inputs["Roughness"].default_value = rough
     bs.inputs["Metallic"].default_value = metal
@@ -250,8 +252,8 @@ def head(view):
     panel((0, -35, 130), 87, 62, 2.4, 8, carbon, 1)
     panel((0, -36.4, 130), 85, 60, 0.95, 7.7, glass, 0.4)
     for y, r, mat in [(-36.94, 2.9, metal), (-37.14, 2.35, ink), (-37.32, 1.64, lens)]:
-        disc((0, y, 155.65), r, 0.24, mat)
-    disc((-0.48, -37.46, 156.3), 0.34, 0.08, lit)
+        disc((0, y, 156.95), r, 0.24, mat)
+    disc((-0.48, -37.46, 157.6), 0.34, 0.08, lit)
     # 让表情留在同一个玻璃平面，而不是贴在手掌上。
     for j in [-1, 1]:
         x = 16 * j
@@ -280,7 +282,8 @@ def paw(j, fraction):
     """按二维演示同一角度生成正面双筋和一体掌，手指不是额外自由度。"""
     angle = math.radians(216 - 96 * fraction)
     u, z = 38 + 19 * math.cos(angle), 85 + 19 * math.sin(angle)
-    block((j * 35, -21, 85), (15, 29, 19), carbon, 4.6)
+    # 20 mm 舵机沿 X 放置，肩盖外侧至 x=46，内端与胸壳合并。
+    block((j * 33, -21, 85), (26, 29, 19), carbon, 2.8)
     for dx, r, mat in [
         (35, 8.9, ink),
         (37.3, 7.6, graphite),
@@ -290,6 +293,7 @@ def paw(j, fraction):
         (45.75, 2, leaf),
     ]:
         disc((j * 38, -dx, 85), r, 1.2 if dx > 43 else 5, mat, FRONT, 0.48)
+    fixed_arm = set(bpy.context.scene.objects)
     for off in [-3, 3]:
         block(
             (j * ((u + 38) / 2 - off * math.sin(angle)), -42, (z + 85) / 2 + off * math.cos(angle)),
@@ -330,6 +334,9 @@ def paw(j, fraction):
         local(dx, -45, h, (3.98, 7.6, 6.4), ink, 1.4)
         cushion(dx, -48.68, h, 1.6, 1.28)
     local(0, -46.8, -6.75, (5.5, 1.3, 1.03), leaf, 0.46)
+
+    for obj in set(bpy.context.scene.objects) - fixed_arm:
+        obj["arm_side"] = j
 
 
 def body(view):
@@ -473,7 +480,10 @@ if __name__ == "__main__":
     args.add_argument("--pixels", type=int, default=1280)
     args.add_argument("--samples", type=int, default=32)
     args.add_argument("--out", type=Path, default=ROOT)
-    opt = args.parse_args()
+    args.add_argument("--review", action="store_true", help="保存带包络和装配检查的 Blender 模型")
+    args.add_argument("--legacy-height", action="store_true", help="仅重放旧的未下沉外观")
+    args.add_argument("--no-render", action="store_true")
+    opt = args.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else None)
     opt.out.mkdir(exist_ok=True, parents=True)
     for view in opt.views:
         if view not in VIEWS:
@@ -498,18 +508,30 @@ if __name__ == "__main__":
         tender = material("嫩叶", "aad358")
         ivory = material("笋底", "ede6bb")
         studio(view, opt.pixels, opt.samples)
-        lowered = view in ("cover", "lift")
+        studio_items = set(bpy.context.scene.objects)
+        lowered = not opt.legacy_height
         chassis(lowered)
         fixed = set(bpy.context.scene.objects)
         head(view)
+        head_items = set(bpy.context.scene.objects) - fixed
         body(view)
-        # 仅首页两张图采用布局 v0.2 的下沉座，保留此前四张外观对比图。
+        if view == "pack":
+            backpack()
+        # 所有姿态和背包共用一个装配基准。
         if lowered:
             for obj in set(bpy.context.scene.objects) - fixed:
                 obj.location.z -= 6.6
         if view == "lift":
             lift()
-        if view == "pack":
-            backpack()
+        if opt.review:
+            if not lowered or view == "lift":
+                args.error("检查模型请选择下沉版单机姿态")
+            sys.path.insert(0, str(ROOT))
+            from fit import review
+            review(opt.out, view, fixed - studio_items, head_items,
+                   set(bpy.context.scene.objects) - fixed - head_items, block, disc, material)
         bpy.context.scene.render.filepath = str(opt.out.resolve() / (view + ".jpg"))
-        bpy.ops.render.render(write_still=True)
+        if opt.review:
+            bpy.ops.wm.save_as_mainfile(filepath=str(opt.out.resolve() / ("AX-01-" + view + ".blend")))
+        if not opt.no_render:
+            bpy.ops.render.render(write_still=True)

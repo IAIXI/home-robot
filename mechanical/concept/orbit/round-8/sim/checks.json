@@ -1,0 +1,60 @@
+{
+  "shoe_bound_radius_mm": 17.102540746918276,
+  "stops": [
+    {
+      "yaw_deg": 0,
+      "front_gap_at_minus5_mm": 0.28000000000000114,
+      "rear_gap_at_minus5_mm": 10.89745925308172,
+      "centered_min_mm": 5.280000000000001
+    },
+    {
+      "yaw_deg": 0.5,
+      "front_gap_at_minus5_mm": 0.21066080610438576,
+      "rear_gap_at_minus5_mm": 10.405517344536847,
+      "centered_min_mm": 5.210660806104386
+    },
+    {
+      "yaw_deg": 1,
+      "front_gap_at_minus5_mm": -0.08242709940087423,
+      "rear_gap_at_minus5_mm": 9.917572900599126,
+      "centered_min_mm": 4.917572900599126
+    },
+    {
+      "yaw_deg": 1.5,
+      "front_gap_at_minus5_mm": -0.5663369198728674,
+      "rear_gap_at_minus5_mm": 9.433663080127133,
+      "centered_min_mm": 4.433663080127133
+    },
+    {
+      "yaw_deg": 2,
+      "front_gap_at_minus5_mm": -1.046175265272808,
+      "rear_gap_at_minus5_mm": 8.953824734727192,
+      "centered_min_mm": 3.953824734727192
+    },
+    {
+      "yaw_deg": 2.5,
+      "front_gap_at_minus5_mm": -1.521905594052896,
+      "rear_gap_at_minus5_mm": 8.478094405947104,
+      "centered_min_mm": 3.478094405947104
+    },
+    {
+      "yaw_deg": 3,
+      "front_gap_at_minus5_mm": -1.9934916775067393,
+      "rear_gap_at_minus5_mm": 8.00650832249326,
+      "centered_min_mm": 3.0065083224932607
+    },
+    {
+      "yaw_deg": 4,
+      "front_gap_at_minus5_mm": -2.9240877743466314,
+      "rear_gap_at_minus5_mm": 7.075912225653369,
+      "centered_min_mm": 2.0759122256533686
+    }
+  ],
+  "shell_ramp_min_mm": 5.761204479318777,
+  "front_extent_mm": 69.72,
+  "rear_extent_mm": 67.34,
+  "pin_compression_if_flush_mm": 3.0,
+  "old_bridge_interference_mm": 4,
+  "proposed_recess_mm": 4.5,
+  "top_clearance_mm": 35.129999999999995
+}

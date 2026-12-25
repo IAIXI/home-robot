@@ -1,0 +1,82 @@
+{
+  "AX-H01": {
+    "archive_sha256": "90e1a3c14f2d87aeaa4d09a002b1134b1bbe3e8a4b760a1fcbd47e7b59f27658",
+    "refs": 183,
+    "symbol_pins": 610,
+    "library_pads": 618,
+    "shared_numbers": {
+      "U1.41": {
+        "net": "GND",
+        "pads": 9,
+        "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1"
+      }
+    },
+    "assembly": {
+      "暂选": 134,
+      "板上焊盘，不采购": 4,
+      "DNP 不装": 13,
+      "相机选配 DNP": 32
+    },
+    "placeholders": [],
+    "pcb_component_records": 0
+  },
+  "AX-T01": {
+    "archive_sha256": "dc2ac2565b8e30f12583f515ef11fd44eed89b0c67d1d0c07d108f202d5a1a7e",
+    "refs": 106,
+    "symbol_pins": 325,
+    "library_pads": 332,
+    "shared_numbers": {
+      "USB1.7": {
+        "net": "GND",
+        "pads": 4,
+        "footprint": "TYPE-C-SMD_TYPE-C-6P_1"
+      },
+      "U2.7": {
+        "net": "HEAD_5V",
+        "pads": 3,
+        "footprint": "VQFN-15_L3.0-W2.5-P0.50-BL"
+      },
+      "U2.12": {
+        "net": "SYS_5V",
+        "pads": 3,
+        "footprint": "VQFN-15_L3.0-W2.5-P0.50-BL"
+      }
+    },
+    "assembly": {
+      "暂选": 99,
+      "板上焊盘，不采购": 7
+    },
+    "placeholders": [],
+    "pcb_component_records": 0
+  },
+  "AX-C01": {
+    "archive_sha256": "a0b88ede4a7e2a81666f75aeea41c0cd49fe98ef718aff64d5f8c5dc4fb2bb2c",
+    "refs": 143,
+    "symbol_pins": 488,
+    "library_pads": 500,
+    "shared_numbers": {
+      "U8.GND": {
+        "net": "GND",
+        "pads": 13,
+        "footprint": "BULETM-SMD_ESP32-S3-MINI-1-N8"
+      }
+    },
+    "assembly": {
+      "暂选": 133,
+      "接口占位，不采购": 10
+    },
+    "placeholders": [
+      "J1",
+      "J10",
+      "J11",
+      "J2",
+      "J3",
+      "J4",
+      "J5",
+      "J7",
+      "J8",
+      "J9"
+    ],
+    "pcb_component_records": 0
+  }
+}

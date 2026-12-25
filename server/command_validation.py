@@ -4,7 +4,10 @@ This module does not drive motors. It validates the command contract before a
 future serial/Wi-Fi/MCP adapter is allowed to send an action to firmware.
 """
 
+from __future__ import annotations
+
 from dataclasses import dataclass
+from math import isfinite
 from typing import Any, Mapping
 
 
@@ -30,7 +33,13 @@ def _number(args: Mapping[str, Any], name: str) -> float:
     value = args.get(name)
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise CommandError(f"{name} must be a number")
-    return float(value)
+    try:
+        result = float(value)
+    except OverflowError as exc:
+        raise CommandError(f"{name} is too large") from exc
+    if not isfinite(result):
+        raise CommandError(f"{name} must be finite")
+    return result
 
 
 def validate_command(
@@ -47,6 +56,8 @@ def validate_command(
     """
     if not isinstance(command, str):
         raise CommandError("command must be a string")
+    if args is not None and not isinstance(args, Mapping):
+        raise CommandError("args must be an object")
     args = dict(args or {})
 
     if command not in MOVEMENT_COMMANDS | CONTROL_COMMANDS:
@@ -63,7 +74,11 @@ def validate_command(
             raise CommandError(f"{command} does not accept arguments")
         return {"command": command, "args": {}, "timeout_ms": timeout_ms}
 
+    if timeout_ms is None:
+        raise CommandError("motion requires timeout_ms")
     speed = _number(args, "speed_pct")
+    if not speed.is_integer():
+        raise CommandError("speed_pct must be an integer")
     if speed < limits.min_speed_pct or speed > limits.max_speed_pct:
         raise CommandError("speed_pct is outside the safe range")
 

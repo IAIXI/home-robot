@@ -2,12 +2,12 @@ import os
 WORK = os.environ.get('AXC01_WORK', '/tmp/axC01w')
 os.makedirs(WORK, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
-import json, os, shutil, subprocess, sys, time
+import json, subprocess, time
 from design import parts, PAGES
 
 ROOT = os.path.join(WORK, 'proj')
-NAME = 'AX-C01-A0'
-SCH = 'AX-C01 Rev A0'
+NAME = 'AX-C01-A1'
+SCH = 'AX-C01 Rev A1'
 
 
 def cli(*a):
@@ -22,11 +22,9 @@ def inv(sid, code, timeout=900000):
     return cli('invoke', '--session', sid, '--code-file', os.path.join(WORK, '_b.js'), '--timeout', str(timeout))
 
 def main():
-    for s in cli('session', 'list'):
-        if s.get('path') and NAME in s['path'] and s['status'] != 'closed':
-            cli('session', 'close', '--session', s['sessionId'], '--destroy')
+    # 每次构建使用新目录，绝不关闭同名会话或删除用户正在编辑的工程。
     d = f'{ROOT}/{NAME}'
-    shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    os.makedirs(d, exist_ok=False)
     base = json.load(open(os.path.join(HERE, 'eprj3-template.json')))
     base.update(name=NAME, profile={}, config='', boards=[], created_at='2026-12-24 20:00:00', updated_at='2026-12-24 20:00:00')
     json.dump(base, open(f'{d}/{NAME}.eprj3', 'w'), ensure_ascii=False, indent=2)
@@ -85,6 +83,9 @@ return JSON.stringify(out);''' % (json.dumps(SCH), json.dumps(page), json.dumps(
         report[page] = v
         print(page, 'placed', len(v['placed']), 'errors', v['errors'][:20], flush=True)
     json.dump(report, open(os.path.join(WORK, 'build_report.json'), 'w'), ensure_ascii=False, indent=1)
+
+    if any(v['errors'] for v in report.values()):
+        raise RuntimeError('放置失败，检查 build_report.json')
 
 if __name__ == '__main__':
     main()

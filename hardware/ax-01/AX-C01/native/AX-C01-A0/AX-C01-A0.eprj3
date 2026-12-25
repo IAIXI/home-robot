@@ -1,0 +1,150 @@
+{
+  "name": "AX-C01-A0",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-24 20:00:00",
+  "updated_at": "2026-12-24 20:00:00",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "94475db822fc37bb",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "94475db822fc37bb",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "1be54f04d9e3e334": {
+        "uuid": "1be54f04d9e3e334",
+        "title": "AX-C01",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "b4dca391abb80b7f": {
+        "uuid": "b4dca391abb80b7f",
+        "name": "AX-C01 Rev A0",
+        "board": "1be54f04d9e3e334",
+        "source": "",
+        "version": "1798121096132",
+        "updateTime": 1798121096132
+      }
+    },
+    "sheets": {
+      "aea6c1e2bce9752b": {
+        "uuid": "aea6c1e2bce9752b",
+        "title": "01 电池保护与充电",
+        "schematic_uuid": "b4dca391abb80b7f",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798121073739",
+        "updateTime": 1798121073739
+      },
+      "11bd7e5158a7fafe": {
+        "uuid": "11bd7e5158a7fafe",
+        "title": "02 升压与上身供电",
+        "schematic_uuid": "b4dca391abb80b7f",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798121079630",
+        "updateTime": 1798121079630
+      },
+      "b87836971f711509": {
+        "uuid": "b87836971f711509",
+        "title": "03 欠压、电量检测与磁吸座",
+        "schematic_uuid": "b4dca391abb80b7f",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798121083417",
+        "updateTime": 1798121083417
+      },
+      "7d40f586205c23ec": {
+        "uuid": "7d40f586205c23ec",
+        "title": "04 主控",
+        "schematic_uuid": "b4dca391abb80b7f",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798121086628",
+        "updateTime": 1798121086628
+      },
+      "8e5f842701d15ebd": {
+        "uuid": "8e5f842701d15ebd",
+        "title": "05 USB 与调试口",
+        "schematic_uuid": "b4dca391abb80b7f",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798121089098",
+        "updateTime": 1798121089098
+      },
+      "6fae6cf860baebe9": {
+        "uuid": "6fae6cf860baebe9",
+        "title": "06 电机驱动与编码器",
+        "schematic_uuid": "b4dca391abb80b7f",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798121092466",
+        "updateTime": 1798121092466
+      },
+      "a2151cb6a1dbd171": {
+        "uuid": "a2151cb6a1dbd171",
+        "title": "07 防跌落、红外与测距",
+        "schematic_uuid": "b4dca391abb80b7f",
+        "zIndex": 7,
+        "source": "",
+        "version": "1798121096132",
+        "updateTime": 1798121096132
+      }
+    },
+    "pcbs": {
+      "b851f692e72f647b": {
+        "uuid": "b851f692e72f647b",
+        "title": "PCB1",
+        "board": "1be54f04d9e3e334",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798121043927",
+        "updateTime": 1798121043927
+      }
+    },
+    "panels": {
+      "f776800e76c0bcf6": {
+        "uuid": "f776800e76c0bcf6",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

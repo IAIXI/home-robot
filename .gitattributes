@@ -1,0 +1,13 @@
+# Keep native EDA files and archived exports byte-for-byte across machines.
+*.epro2 binary
+*.blend binary
+*.zip binary
+*.eprj3 -text
+*.epcb2 -text
+*.epan2 -text
+*.esch2 -text
+*.ecfg -text
+*.sh text eol=lf
+tools/eda-macos/easyeda-pro text eol=lf
+hardware/ax-01/AX-C01/*.csv -text
+mechanical/concept/orbit/round-8/sim/AX-01-motion.html binary

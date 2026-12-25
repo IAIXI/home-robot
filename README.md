@@ -2,6 +2,10 @@
 
 **Home Robot · 桌面熊猫机器人「艾克斯」** `开发中`　[项目时间线](docs/timeline.md) · [12 月 23 日图文纪要](docs/2026-12-23.md) · [磁互动演示](mechanical/concept/orbit/round-8/motions/preview.gif) · [历代外观图库](mechanical/concept/orbit/)
 
+**2026-12-25 · [换电脑接续](docs/handoff.md) · [打样评审进度](docs/打样评审.md) · [底盘 A1](hardware/ax-01/AX-C01/) · [五个可编辑模型](mechanical/concept/orbit/round-8/models/) · [三项运动仿真](mechanical/concept/orbit/round-8/sim/)**
+
+三板原理图及接口已做逐脚核对。底盘安全逻辑只在主机上测试过。三板完整 PCB、生产文件、实测和独立签核尚未完成，暂不投板。
+
 <table>
   <tr>
     <td rowspan="2" width="66%"><a href="mechanical/concept/orbit/round-8/cover.jpg"><img width="100%" src="mechanical/concept/orbit/round-8/cover.jpg" alt="艾克斯举掌叫梯：黑色上身、白色底盘、黑色三角履带与熊猫 X"></a></td>

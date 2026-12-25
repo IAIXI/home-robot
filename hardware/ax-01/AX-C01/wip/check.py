@@ -4,16 +4,23 @@ os.makedirs(WORK, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 import json, sys, collections, time
 from build import inv
-from design import parts
+from design import parts, PAGES
 
 sid = open(os.path.join(WORK, 'psid')).read().strip()
-js = '''await eda.dmt_Project.waitForReady();
-const info=await eda.dmt_Project.getCurrentProjectInfo();const b=info.data.find(x=>x.itemType==='Board');
+js = '''let b;
+for(let k=0;k<60;k++){
+ await eda.dmt_Project.waitForReady();
+ const info=await eda.dmt_Project.getCurrentProjectInfo();
+ b=info?.data?.find(x=>x.itemType==='Board');
+ if(b?.schematic?.page?.length===7)break;
+ await new Promise(r=>setTimeout(r,800));
+}
+if(b?.schematic?.page?.length!==7)throw Error('预计 7 页，工程未就绪');
 for(const page of b.schematic.page){const tab=await eda.dmt_EditorControl.openDocument(page.uuid);if(!tab||!(await eda.dmt_EditorControl.waitForDocumentReady(tab)))throw Error(page.name);}
 await eda.sch_Document.waitForAllDocsConsistent();
 const drc=await eda.sch_Drc.check(true,false,true);
 const net=JSON.parse(await eda.sch_Netlist.getNetlist("JLCEDA"));
-return JSON.stringify({drc,net});'''
+return JSON.stringify({drc,net,pages:b.schematic.page.map(p=>p.name)});'''
 v = json.loads(inv(sid, js))
 json.dump(v, open(os.path.join(WORK, 'check.json'), 'w'), ensure_ascii=False)
 drc = v['drc']
@@ -30,3 +37,6 @@ diff = [(k, want.get(k), actual.get(k)) for k in sorted(set(want) | set(actual))
 print('components', len(co), 'pins', len(actual), 'nets', len({n for n in actual.values() if n != 'NC'}), 'diffs', len(diff))
 for x in diff[:30]:
     print('  ', x)
+
+if drc or diff or len(co) != len(v['net']['components']) or v['pages'] != PAGES:
+    raise SystemExit('DRC、逐脚网络、位号唯一性或图页顺序不符')

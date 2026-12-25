@@ -1,0 +1,70 @@
+{
+  "old_pair": {
+    "min_edge_margin_mm": 3.5505,
+    "case": {
+      "heading": 0,
+      "dx_mm": -1.0,
+      "dy_mm": 1.0,
+      "yaw_deg": 2.0,
+      "pin": "GND",
+      "x_mm": 1.8369787478791189,
+      "y_mm": 23.950480351755797,
+      "pad_center_y_mm": 25
+    },
+    "count": 72324
+  },
+  "centered_pair": {
+    "min_edge_margin_mm": 3.5505,
+    "case": {
+      "heading": 0,
+      "dx_mm": -1.0,
+      "dy_mm": 1.0,
+      "yaw_deg": 2.0,
+      "pin": "GND",
+      "x_mm": 1.8369787478791189,
+      "y_mm": 23.950480351755797,
+      "pad_center_y_mm": 25
+    },
+    "count": 72324
+  },
+  "old_pins_centered_vehicle": {
+    "min_edge_margin_mm": -1.4465,
+    "case": {
+      "heading": 0,
+      "dx_mm": -1.0,
+      "dy_mm": 1.0,
+      "yaw_deg": 2.0,
+      "pin": "GND",
+      "x_mm": 1.662481264366614,
+      "y_mm": 18.95352621666032,
+      "pad_center_y_mm": 25
+    },
+    "count": 72324
+  },
+  "stack": [
+    {
+      "pcb_bottom_mm": 7,
+      "pcb_thickness_mm": 1.2,
+      "gap_to_cell_mm": 2.4,
+      "pogo_compression_mm": 3
+    },
+    {
+      "pcb_bottom_mm": 7,
+      "pcb_thickness_mm": 1.6,
+      "gap_to_cell_mm": 2.0,
+      "pogo_compression_mm": 3
+    },
+    {
+      "pcb_bottom_mm": 8,
+      "pcb_thickness_mm": 1.2,
+      "gap_to_cell_mm": 1.4,
+      "pogo_compression_mm": 2
+    },
+    {
+      "pcb_bottom_mm": 8,
+      "pcb_thickness_mm": 1.6,
+      "gap_to_cell_mm": 1.0,
+      "pogo_compression_mm": 2
+    }
+  ]
+}

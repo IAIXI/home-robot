@@ -1,0 +1,24 @@
+PASS chassis policy: faults, restarts, freshness, timing, rollover, power and charge
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+AX-H01 183 610 pins, 0 differences
+AX-T01 106 325 pins, 0 differences
+AX-C01 143 488 pins, 0 differences
+H.J8 ↔ T.J1 14/14
+T.J2 ↔ C.J5 8/8 including presence detection
+{
+  "fault_cases": 26,
+  "sample_hz": 50,
+  "peak_track_mm_s": 112.4866673777781,
+  "peak_arm_deg_s": 119.9857785362969,
+  "min_palm_gap_mm": 16.060015257087656,
+  "slope_deg": 7.903207733484589,
+  "shelf_overlap_mm": 75,
+  "legacy_stop_front_gap_mm": 0.28000000000000114,
+  "screw_revolutions": 94.5,
+  "travel_s": 19.5
+}
+PASS pad, contact and load estimates match recorded results

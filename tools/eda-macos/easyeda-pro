@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+app="/Applications/嘉立创EDA(专业版).app/Contents/Resources/app"
+export LCEDA_CLI_CTX="$(node -e '
+const fs=require("fs"),os=require("os"),path=require("path"),app=process.argv[1]
+const pkg=require(app+"/package.json")
+const matches=fs.readdirSync(os.tmpdir()).filter(name=>/^JLCEDAPro[0-9a-f]{8}\.sock$/.test(name)&&fs.statSync(path.join(os.tmpdir(),name)).isSocket()&&fs.statSync(path.join(os.tmpdir(),name)).uid===process.getuid())
+if(matches.length!==1) throw new Error("请先打开嘉立创 EDA 专业版，并确认只有一个客户端在运行")
+const version=pkg.version
+console.log(JSON.stringify({endpointName:matches[0].slice(0,-5),version,identity:{name:"JLCEDA Pro",version,binName:"easyeda-pro"},onlineService:"https://pro.lceda.cn",userDataDir:path.join(os.homedir(),"Documents","LCEDA-Pro"),entryArgs:[],logPath:path.join(os.tmpdir(),"lceda-axc01-cli.log")}))' "$app")"
+exec node "$app/cli-node.js" "$@"

@@ -1,4 +1,4 @@
-# AX-C01 A0 底盘板网表定义。键为符号引脚号，值为网络名；None 表示 No-Connect。
+# AX-C01 A1 底盘板网表定义。键为符号引脚号，值为网络名；None 表示 No-Connect。
 P1 = '01 电池保护与充电'
 P2 = '02 升压与上身供电'
 P3 = '03 主控与接口'
@@ -7,7 +7,7 @@ P4 = '04 电机与传感器'
 R = {  # 电阻
     '100R': 'C22775', '1k': 'C21190', '2k': 'C22975', '4k7': 'C23162', '5k1': 'C23186', '6k8': 'C23212',
     '10k': 'C25804', '22R': 'C23345', '33k': 'C4216', '47k': 'C25819', '56k': 'C23206', '100k': 'C14675',
-    '140k': 'C22875', '182k': 'C22894', '267k': 'C22963', '825R': 'C50214', '1M': 'C22935', 'R27': 'C47782',
+    '140k': 'C22875', '182k': 'C22894', '267k': 'C22963', '825R': 'C50214', '1M': 'C22935', 'R27': 'C2442604',
 }
 C = {
     '100n': 'C1591', '1u': 'C5673', '4u7': 'C19666', '10u': 'C15850', '22u0805': 'C45783', '22u1206': 'C12891',
@@ -35,7 +35,7 @@ r2('R2', '1k', P1, 'BP_CS', 'GND')
 add('Q1', 'C205986', P1, {'1': 'BAT_N', '2': 'BAT_N', '3': 'BAT_N', '4': 'DSG_G', '5': 'BP_FET_D', '6': 'BP_FET_D', '7': 'BP_FET_D', '8': 'BP_FET_D', '9': 'BP_FET_D'})
 add('Q2', 'C205986', P1, {'1': 'GND', '2': 'GND', '3': 'GND', '4': 'CHG_G', '5': 'BP_FET_D', '6': 'BP_FET_D', '7': 'BP_FET_D', '8': 'BP_FET_D', '9': 'BP_FET_D'})
 add('U2', 'C5455585', P1, {'1': 'SYS', '2': 'CHG_IN', '3': 'CHG_SW', '4': 'CHG_SW', '5': 'GND', '6': 'CHG_ENB', '7': 'CHG_NTC', '8': 'GND',
-                            '9': 'CHG_STAT_N', '10': 'GND', '11': 'CHG_ISET1', '12': 'CHG_ISET2', '13': 'GND', '14': 'VBAT', '15': 'SYS', '16': 'VBAT', '17': 'GND'})
+                            '9': 'CHG_STAT_N', '10': 'GND', '11': 'CHG_ISET1', '12': 'CHG_ISET2', '13': 'USB_DET', '14': 'VBAT', '15': 'SYS', '16': 'VBAT', '17': 'GND'})
 add('L2', 'C167957', P1, {'1': 'CHG_SW', '2': 'SYS'})
 c2('C2', '10u', P1, 'CHG_IN', 'GND')
 c2('C3', '10u', P1, 'CHG_IN', 'GND')
@@ -46,12 +46,19 @@ r2('R3', '825R', P1, 'CHG_ISET1', 'GND')
 r2('R4', '2k', P1, 'CHG_ISET2', 'GND')
 r2('R5', '10k', P1, 'CHG_IN', 'CHG_NTC')
 add('RT1', 'C13564', P1, {'1': 'CHG_NTC', '2': 'GND'})
-r2('R6', '100k', P1, 'CHG_ENB', 'GND')
+# 默认禁止充电。MCU 只驱动栅极，不能直接承受 5 V 上拉。
+r2('R6', '10k', P1, 'CHG_ENB', 'CHG_IN')
+add('Q5', 'C49195711', P1, {'1': 'CHG_ALLOW', '2': 'GND', '3': 'CHG_ENB'})
+r2('R64', '100k', P1, 'CHG_ALLOW', 'GND')
 r2('R7', '10k', P1, 'CHG_STAT_N', '3V3')
 add('U3', 'C3235557', P1, {'1': 'GND', '2': 'CHG_IN', '3': 'DOCK_5V', '4': 'DOCK_PR1', '5': 'DOCK_5V', '6': 'USB_VBUS', '7': 'CHG_IN', '8': 'DOCK_ST'})
 r2('R8', '33k', P1, 'DOCK_5V', 'DOCK_PR1')
 r2('R9', '10k', P1, 'DOCK_PR1', 'GND')
 r2('R10', '10k', P1, 'DOCK_ST', '3V3')
+# ST 开漏。VIN1 供电时释放，Q4 导通选 ISET1。VIN2 供电时 ST 低，R62 选 ISET2。
+add('Q4', 'C49195711', P1, {'1': 'DOCK_ST', '2': 'GND', '3': 'USB_DET'})
+r2('R62', '4k7', P1, 'CHG_IN', 'USB_DET')
+r2('R63', '100k', P1, 'DOCK_ST', 'GND')
 c2('C7', '1u', P1, 'DOCK_5V', 'GND')
 c2('C8', '1u', P1, 'USB_VBUS', 'GND')
 add('D1', 'C1979056', P1, {'1': 'DOCK_5V', '2': 'GND'})
@@ -94,6 +101,7 @@ r2('R21', '100k', P2, 'C_5V', 'C5V_ADC')
 r2('R22', '47k', P2, 'C5V_ADC', 'GND')
 r2('R23', '100k', P2, 'VBAT', 'VBAT_ADC')
 r2('R24', '100k', P2, 'VBAT_ADC', 'GND')
+c2('C39', '100n', P2, 'C5V_ADC', 'GND')
 c2('C24', '100n', P2, 'VBAT_ADC', 'GND')
 add('U7', 'C485517', P2, {'1': 'SYS', '2': 'GND', '3': 'SYS', '4': None, '5': '3V3'})
 c2('C25', '1u', P2, 'SYS', 'GND')
@@ -111,7 +119,7 @@ r2('R31', '10k', P2, 'PRESENT_IN', '3V3')
 esp = {'1': 'GND', '2': 'GND', '3': '3V3', '4': 'BOOT', '5': 'CLIFF_FL', '6': 'CLIFF_FR', '7': 'DOCK_ST', '8': 'CLIFF_RL', '9': 'CLIFF_RR',
        '10': 'VBAT_ADC', '11': 'C5V_ADC', '12': 'ENC_LA', '13': 'ENC_LB', '14': 'ENC_RA', '15': 'ENC_RB', '16': 'MOT_AIN1', '17': 'MOT_AIN2',
        '18': 'MOT_BIN1', '19': 'MOT_BIN2', '20': 'MOT_SLEEP_N', '21': 'MOT_FAULT_N', '22': 'I2C_SDA', '23': 'USB_DN', '24': 'USB_DP',
-       '25': 'I2C_SCL', '26': 'CHG_STAT_N', '27': 'C5V_EN', '28': 'TOF_XSHUT_F', '29': 'TOF_XSHUT_R', '30': 'CHG_ENB', '31': 'IR_RX_F',
+       '25': 'I2C_SCL', '26': 'CHG_STAT_N', '27': 'C5V_EN', '28': 'TOF_XSHUT_F', '29': 'TOF_XSHUT_R', '30': 'CHG_ALLOW', '31': 'IR_RX_F',
        '32': 'IR_RX_R', '33': 'CLIFF_LED_EN', '34': 'MCU_RXD1', '35': 'MCU_TXD1', '36': 'STOP_IN', '37': 'PRESENT_IN', '38': 'BOOST_EN',
        '39': 'DBG_TX', '40': 'DBG_RX', '41': 'STATUS_LED', '42': 'GND', '43': 'GND', '44': None, '45': 'ESP_EN'}
 for i in range(46, 61):
@@ -172,6 +180,16 @@ add('J11', HDR[6], P4, {'1': '3V3', '2': 'GND', '3': 'I2C_SCL', '4': 'I2C_SDA', 
 r2('R60', '4k7', P4, 'I2C_SDA', '3V3')
 r2('R61', '4k7', P4, 'I2C_SCL', '3V3')
 
+# 每页只放一个功能块，保证全部器件落在 A4 图框内。
+PAGES = ['01 电池保护与充电', '02 升压与上身供电', '03 欠压、电量检测与磁吸座', '04 主控', '05 输入选源、USB 与调试口',
+         '06 电机驱动与编码器', '07 防跌落、红外与测距']
+_move = {}
+for r in 'U6 R19 R20 C23 R21 R22 R23 R24 C24 C39 U7 C25 C26 J5 R25 R26 R27 R28 R29 R30 R31'.split(): _move[r] = PAGES[2]
+for r in 'U3 R8 R9 R10 Q4 R62 R63 C7 C8 D1 D2 J2 J3 J4 J6 R35 R36 U9 R37 R38 J7'.split(): _move[r] = PAGES[4]
+for r in 'Q3 R47 U11 U12 U13 U14 R48 R49 R50 R51 R52 R53 R54 R55 U15 U16 R56 R57 C37 C38 R58 R59 J10 J11 R60 R61'.split(): _move[r] = PAGES[6]
+_ren = {P1: PAGES[0], P2: PAGES[1], P3: PAGES[3], P4: PAGES[5]}
+parts[:] = [(r, c, _move.get(r, _ren[p]), pins, b) for r, c, p, pins, b in parts]
+
 if __name__ == '__main__':
     import collections
     refs = [p[0] for p in parts]
@@ -182,13 +200,5 @@ if __name__ == '__main__':
             if n: nets[n] += 1
     single = [n for n, k in nets.items() if k < 2]
     print(len(parts), 'parts', len(nets), 'nets', 'single-pin:', single)
-
-# 每页只放一个功能块，保证全部器件落在 A4 图框内。
-PAGES = ['01 电池保护与充电', '02 升压与上身供电', '03 欠压、电量检测与磁吸座', '04 主控', '05 USB 与调试口',
-         '06 电机驱动与编码器', '07 防跌落、红外与测距']
-_move = {}
-for r in 'U6 R19 R20 C23 R21 R22 R23 R24 C24 U7 C25 C26 J5 R25 R26 R27 R28 R29 R30 R31'.split(): _move[r] = PAGES[2]
-for r in 'J6 R35 R36 U9 R37 R38 J7'.split(): _move[r] = PAGES[4]
-for r in 'Q3 R47 U11 U12 U13 U14 R48 R49 R50 R51 R52 R53 R54 R55 U15 U16 R56 R57 C37 C38 R58 R59 J10 J11 R60 R61'.split(): _move[r] = PAGES[6]
-_ren = {P1: PAGES[0], P2: PAGES[1], P3: PAGES[3], P4: PAGES[5]}
-parts[:] = [(r, c, _move.get(r, _ren[p]), pins, b) for r, c, p, pins, b in parts]
+    if single or set(p[2] for p in parts) != set(PAGES):
+        raise ValueError('网络或图页不完整')

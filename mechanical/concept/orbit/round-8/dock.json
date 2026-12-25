@@ -1,0 +1,64 @@
+{
+  "0/-1": {
+    "first_hit_deg": -5.1,
+    "hit": [
+      "right",
+      "left"
+    ]
+  },
+  "0/1": {
+    "first_hit_deg": 5.1,
+    "hit": [
+      "right",
+      "left"
+    ]
+  },
+  "-1/-1": {
+    "first_hit_deg": -4.0,
+    "hit": [
+      "left"
+    ]
+  },
+  "-1/1": {
+    "first_hit_deg": 4.0,
+    "hit": [
+      "left"
+    ]
+  },
+  "1/-1": {
+    "first_hit_deg": -4.0,
+    "hit": [
+      "right"
+    ]
+  },
+  "1/1": {
+    "first_hit_deg": 4.0,
+    "hit": [
+      "right"
+    ]
+  },
+  "-2/-1": {
+    "first_hit_deg": -2.8,
+    "hit": [
+      "left"
+    ]
+  },
+  "-2/1": {
+    "first_hit_deg": 2.8,
+    "hit": [
+      "left"
+    ]
+  },
+  "2/-1": {
+    "first_hit_deg": -2.8,
+    "hit": [
+      "right"
+    ]
+  },
+  "2/1": {
+    "first_hit_deg": 2.8,
+    "hit": [
+      "right"
+    ]
+  }
+}
